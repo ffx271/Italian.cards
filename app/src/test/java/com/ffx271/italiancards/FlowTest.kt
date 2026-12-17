@@ -79,6 +79,13 @@ class FlowTest {
         compose.onNodeWithText("Choose a module").assertIsDisplayed()
     }
 
+    @Test @Config(qualifiers = "w360dp-h640dp-night-320dpi") fun menuOnASmallDarkPhone() {
+        startApp()
+        compose.onNodeWithContentDescription("Menu").performClick()
+        compose.onNodeWithText("About").assertIsDisplayed()
+        captureScreenRoboImage("build/screens/small-dark-menu.png")
+    }
+
     @Test fun menuOpensAbout() {
         startApp()
         compose.onNodeWithContentDescription("Menu").performClick()

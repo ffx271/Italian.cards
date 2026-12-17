@@ -147,7 +147,7 @@ private fun HomeScreen(
                 ) {
                     Text(
                         "Choose a module",
-                        style = MaterialTheme.typography.headlineLarge,
+                        style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.weight(1f).semantics { heading() },
                     )
                     IconButton(onClick = onVoice) {

@@ -74,7 +74,7 @@ jobs:
         run: |
           sudo apt-get install -y -q imagemagick >/dev/null
           cd app/build/screens
-          montage 1-home.png menu.png about.png -resize 390x -tile 3x -geometry +8+8 -background gray flow.jpg
+          montage menu.png about.png small-dark-menu.png -resize 390x -tile 3x -geometry +8+8 -background gray flow.jpg
           echo "@@menu"; base64 -w 4000 flow.jpg; echo "@@end"
 
   # Posts signed builds of main for direct download. Only this job can write to the repository.
