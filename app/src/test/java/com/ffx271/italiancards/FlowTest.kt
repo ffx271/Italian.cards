@@ -7,6 +7,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -88,12 +89,12 @@ class FlowTest {
         compose.setContent { ItalianCardsTheme { ItalianCardsApp(course, speaker) } }
         compose.onNodeWithText("Core verbs").performClick()
         swipeOn()
-        compose.onNodeWithText("Listen").performClick()
+        compose.onAllNodesWithText("Listen")[0].performClick()
         compose.onNodeWithText("Voice 2").performClick()
         captureScreenRoboImage("build/screens/voices.png")
         assertEquals("it-b", speaker.chosenVoice)
         compose.onNodeWithText("Done").performClick()
-        compose.onNodeWithText("Listen").performClick()
+        compose.onAllNodesWithText("Listen")[0].performClick()
         val spoken = engine.lastSpokenText
         assertTrue(spoken, course[1].topics.any { t -> t.examples.first().spoken == spoken })
         // The choice is remembered the next time the app opens.
