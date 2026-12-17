@@ -7,8 +7,11 @@ Tap **Listen** to hear an example in an Italian voice. The speaker icon on the f
 
 ## Install
 
-1. Open the latest successful run on the **Actions** tab and download `italian-cards-apk`.
-2. Unzip it and open `app-release.apk` on your phone. Allow installs from that source if asked.
+Open this link on your phone, then open the downloaded file. Allow installs from your browser if asked.
+
+**[Download the latest version](https://github.com/ffx271/Italian.cards/releases/latest/download/italian-cards.apk)**
+
+Every signed build of `main` is posted there, and installs over the previous one.
 
 ### Signing
 

@@ -15,8 +15,10 @@ android {
         applicationId = "com.ffx271.italiancards"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2"
+        // The GitHub build number, so each new build counts as an update.
+        val build = System.getenv("GITHUB_RUN_NUMBER") ?: "1"
+        versionCode = build.toInt()
+        versionName = "0.2.$build"
     }
     signingConfigs {
         if (signingKeystore != null) {
