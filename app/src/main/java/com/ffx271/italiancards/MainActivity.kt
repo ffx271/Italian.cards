@@ -1,9 +1,12 @@
 package com.ffx271.italiancards
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.LaunchedEffect
 
 class MainActivity : ComponentActivity() {
     private lateinit var speaker: Speaker
@@ -13,7 +16,16 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         speaker = Speaker(this)
         val course = loadCourse(this)
-        setContent { ItalianCardsTheme { ItalianCardsApp(course, speaker) } }
+        val settings = AppSettings(this)
+        setContent {
+            val dark = settings.theme.isDark()
+            // Keep the status bar icons readable when the app's theme differs from the phone's.
+            LaunchedEffect(dark) {
+                val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
+                enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
+            }
+            ItalianCardsTheme(dark) { ItalianCardsApp(course, speaker, settings) }
+        }
     }
 
     override fun onStart() {
