@@ -5,6 +5,8 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
 import androidx.compose.material3.Surface
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -91,6 +93,8 @@ class FlowTest {
         swipeOn()
         compose.onAllNodesWithText("Listen")[0].performClick()
         compose.onNodeWithText("Voice 2").performClick()
+        compose.onNodeWithText("Voice 2").assertIsSelected()
+        compose.onNodeWithText("Voice 1").assertIsNotSelected()
         captureScreenRoboImage("build/screens/voices.png")
         assertEquals("it-b", speaker.chosenVoice)
         compose.onNodeWithText("Done").performClick()
