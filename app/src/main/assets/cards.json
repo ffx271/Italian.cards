@@ -2832,6 +2832,2266 @@
           ]
         }
       ]
+    },
+    {
+      "id": 6,
+      "title": "Prepositions and review",
+      "summary": "Prepositions, c'è, niente, molto",
+      "topics": [
+        {
+          "id": "m6-1",
+          "lesson": 19,
+          "title": "The eight prepositions",
+          "body": "Small words with several jobs. Learn each one through its *typical uses*.",
+          "rows": [
+            [
+              "*di*",
+              "of, from"
+            ],
+            [
+              "*a*",
+              "to, at, in a city"
+            ],
+            [
+              "*in*",
+              "to, in a country"
+            ],
+            [
+              "*da*",
+              "from, since"
+            ],
+            [
+              "*con*",
+              "with"
+            ],
+            [
+              "*per*",
+              "for"
+            ],
+            [
+              "*su*",
+              "on"
+            ],
+            [
+              "*tra, fra*",
+              "between, in (time)"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Esco *con* i miei amici.",
+              "english": "I'm going out with my friends.",
+              "why": "Con stays separate from the article: con i."
+            },
+            {
+              "italian": "Questo regalo è *per* te.",
+              "english": "This present is for you.",
+              "why": "Per: who it is for."
+            },
+            {
+              "italian": "Vorrei una tazza *di* caffè.",
+              "english": "I would like a cup of coffee.",
+              "why": "Di: a cup of something."
+            }
+          ]
+        },
+        {
+          "id": "m6-2",
+          "lesson": 19,
+          "title": "City or country?",
+          "body": "*A* with cities. *In* with countries and regions.",
+          "rows": [
+            [
+              "city",
+              "*a Roma*"
+            ],
+            [
+              "country",
+              "*in Italia*"
+            ],
+            [
+              "region",
+              "*in Toscana*"
+            ],
+            [
+              "home",
+              "*a casa*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Vado *a Roma*, *in Italia*.",
+              "english": "I'm going to Rome, in Italy.",
+              "why": "City: a. Country: in."
+            },
+            {
+              "italian": "Viviamo *a Firenze* da sei mesi.",
+              "english": "We've been living in Florence for six months.",
+              "why": "English says in Florence. Italian says a Firenze."
+            },
+            {
+              "italian": "Abito *in Toscana*.",
+              "english": "I live in Tuscany.",
+              "why": "Regions work like countries: in."
+            }
+          ]
+        },
+        {
+          "id": "m6-3",
+          "lesson": 19,
+          "title": "Where are you from?",
+          "body": "The verb picks the preposition: *essere di*, *venire da*.",
+          "rows": [
+            [
+              "origin",
+              "*sono di Londra*"
+            ],
+            [
+              "coming from",
+              "*vengo da Londra*"
+            ],
+            [
+              "with essere",
+              "*di dove sei?*"
+            ],
+            [
+              "with venire",
+              "*da dove vieni?*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "È *di* Napoli, ma viene *da* Roma.",
+              "english": "She's from Naples, but she's coming from Rome.",
+              "why": "Essere takes di. Venire takes da."
+            },
+            {
+              "italian": "*Di dove* sono i tuoi amici?",
+              "english": "Where are your friends from?",
+              "why": "Dov'è already contains è, so with sono use dove."
+            },
+            {
+              "italian": "*Da dove* viene il tuo amico?",
+              "english": "Where does your friend come from?",
+              "why": "Venire: da dove."
+            }
+          ]
+        },
+        {
+          "id": "m6-4",
+          "lesson": 19,
+          "title": "Tra, per, da with time",
+          "body": "*Tra* looks forward, *per* says how long, *da* looks back.",
+          "rows": [
+            [
+              "when, from now",
+              "*tra un mese*"
+            ],
+            [
+              "how long",
+              "*per due settimane*"
+            ],
+            [
+              "since, until now",
+              "*da una settimana*"
+            ],
+            [
+              "time needed",
+              "*in un'ora*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Parto *tra* un mese, *per* due settimane.",
+              "english": "I'm leaving in a month, for two weeks.",
+              "why": "Tra is when. Per is how long."
+            },
+            {
+              "italian": "Sono qui *da* una settimana.",
+              "english": "I've been here for a week.",
+              "why": "Da: it started in the past and is still true."
+            },
+            {
+              "italian": "Ho finito *in* un'ora.",
+              "english": "I finished in an hour.",
+              "why": "In: how long something took."
+            }
+          ]
+        },
+        {
+          "id": "m6-5",
+          "lesson": 19,
+          "title": "“Have been doing”: present + da",
+          "body": "English says “have been living”. Italian uses the *simple present* with *da*.",
+          "rows": [
+            [
+              "for two years",
+              "*da due anni*"
+            ],
+            [
+              "since September",
+              "*da settembre*"
+            ],
+            [
+              "since eight",
+              "*dalle otto*"
+            ],
+            [
+              "since 2020",
+              "*dal 2020*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Vivo* qui *da* due anni.",
+              "english": "I've been living here for two years.",
+              "why": "Simple present, because I still live here."
+            },
+            {
+              "italian": "*Aspettiamo* l'autobus *da* venti minuti.",
+              "english": "We've been waiting for the bus for twenty minutes.",
+              "why": "Aspettiamo, not stiamo aspettando."
+            },
+            {
+              "italian": "Le mie sorelle *lavorano dalle* nove.",
+              "english": "My sisters have been working since nine.",
+              "why": "Clock times take the article: dalle nove."
+            }
+          ]
+        },
+        {
+          "id": "m6-6",
+          "lesson": 19,
+          "title": "Getting around",
+          "body": "*In* + vehicle, with no article.",
+          "rows": [
+            [
+              "by car",
+              "*in macchina*"
+            ],
+            [
+              "by train",
+              "*in treno*"
+            ],
+            [
+              "by plane",
+              "*in aereo*"
+            ],
+            [
+              "by bus",
+              "*in autobus*"
+            ],
+            [
+              "by bike",
+              "*in bici*"
+            ],
+            [
+              "on foot",
+              "*a piedi*"
+            ]
+          ],
+          "note": "*A piedi* is the exception.",
+          "examples": [
+            {
+              "italian": "Andiamo a Roma *in treno*.",
+              "english": "We're going to Rome by train.",
+              "why": "In treno: no article."
+            },
+            {
+              "italian": "Le mie amiche sono venute *in macchina*.",
+              "english": "My friends came by car.",
+              "why": "Transport takes in, not da."
+            },
+            {
+              "italian": "Tutti sono andati al mare *in bici*.",
+              "english": "Everyone went to the seaside by bike.",
+              "why": "In bici, not nella bici."
+            }
+          ]
+        },
+        {
+          "id": "m6-7",
+          "lesson": 19,
+          "title": "Da + a person = their place",
+          "body": "Use *da* for someone's home, shop or office.",
+          "rows": [
+            [
+              "at Sara's",
+              "*da Sara*"
+            ],
+            [
+              "at the doctor's",
+              "*dal dottore*"
+            ],
+            [
+              "at my friend's",
+              "*dal mio amico*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Stasera vado *da Sara*.",
+              "english": "Tonight I'm going to Sara's.",
+              "why": "Shorter than a casa di Sara."
+            },
+            {
+              "italian": "Vado *dal dottore* domani.",
+              "english": "I'm going to the doctor's tomorrow.",
+              "why": "Dal dottore, not al dottore."
+            },
+            {
+              "italian": "Stasera vado *dal mio amico* Luca.",
+              "english": "Tonight I'm going to my friend Luca's.",
+              "why": "Amico is not family, so it keeps the article."
+            }
+          ]
+        },
+        {
+          "id": "m6-8",
+          "lesson": 19,
+          "title": "Prepositions in questions",
+          "body": "The preposition goes *first*, before the question word. It never goes at the end.",
+          "rows": [
+            [
+              "with who",
+              "*con chi…?*"
+            ],
+            [
+              "to who",
+              "*a chi…?*"
+            ],
+            [
+              "for who",
+              "*per chi…?*"
+            ],
+            [
+              "from where",
+              "*da dove…?*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Con chi* esci stasera?",
+              "english": "Who are you going out with tonight?",
+              "why": "With comes first: con chi."
+            },
+            {
+              "italian": "*A chi* hai dato le chiavi?",
+              "english": "Who did you give the keys to?",
+              "why": "To comes first: a chi."
+            },
+            {
+              "italian": "*Per chi* è il regalo?",
+              "english": "Who is the present for?",
+              "why": "For comes first: per chi."
+            }
+          ]
+        },
+        {
+          "id": "m6-9",
+          "lesson": 20,
+          "title": "Merging a and di",
+          "body": "Before an article, *a* and *di* join it in one word. The article decides the ending.",
+          "rows": [
+            [
+              "",
+              "a",
+              "di"
+            ],
+            [
+              "il",
+              "*al*",
+              "*del*"
+            ],
+            [
+              "lo",
+              "*allo*",
+              "*dello*"
+            ],
+            [
+              "l'",
+              "*all'*",
+              "*dell'*"
+            ],
+            [
+              "la",
+              "*alla*",
+              "*della*"
+            ],
+            [
+              "i",
+              "*ai*",
+              "*dei*"
+            ],
+            [
+              "gli",
+              "*agli*",
+              "*degli*"
+            ],
+            [
+              "le",
+              "*alle*",
+              "*delle*"
+            ]
+          ],
+          "note": "*Con* and *per* stay separate: con il mio amico.",
+          "examples": [
+            {
+              "italian": "Ho dato le chiavi *agli* studenti.",
+              "english": "I gave the keys to the students.",
+              "why": "A + gli: agli."
+            },
+            {
+              "italian": "Domani andiamo *all'*aeroporto.",
+              "english": "Tomorrow we're going to the airport.",
+              "why": "A + l': double l and an apostrophe."
+            },
+            {
+              "italian": "Il colore *della* macchina è rosso.",
+              "english": "The colour of the car is red.",
+              "why": "Di + la: della. Rosso agrees with colore."
+            }
+          ]
+        },
+        {
+          "id": "m6-10",
+          "lesson": 20,
+          "title": "Merging da, in and su",
+          "body": "The same idea. *In* changes to ne-.",
+          "rows": [
+            [
+              "",
+              "da",
+              "in",
+              "su"
+            ],
+            [
+              "il",
+              "*dal*",
+              "*nel*",
+              "*sul*"
+            ],
+            [
+              "lo",
+              "*dallo*",
+              "*nello*",
+              "*sullo*"
+            ],
+            [
+              "l'",
+              "*dall'*",
+              "*nell'*",
+              "*sull'*"
+            ],
+            [
+              "la",
+              "*dalla*",
+              "*nella*",
+              "*sulla*"
+            ],
+            [
+              "i",
+              "*dai*",
+              "*nei*",
+              "*sui*"
+            ],
+            [
+              "gli",
+              "*dagli*",
+              "*negli*",
+              "*sugli*"
+            ],
+            [
+              "le",
+              "*dalle*",
+              "*nelle*",
+              "*sulle*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Il mio telefono è *nella* mia borsa.",
+              "english": "My phone is in my bag.",
+              "why": "In + la: nella."
+            },
+            {
+              "italian": "Torno *dall'*aeroporto.",
+              "english": "I'm coming back from the airport.",
+              "why": "Da + l': dall', not dal."
+            },
+            {
+              "italian": "Le chiavi sono *sul* tavolo.",
+              "english": "The keys are on the table.",
+              "why": "Su + il: sul."
+            }
+          ]
+        },
+        {
+          "id": "m6-11",
+          "lesson": 20,
+          "title": "When not to merge",
+          "body": "Merge only if the noun *really has an article*.",
+          "rows": [
+            [
+              "no article",
+              "article"
+            ],
+            [
+              "*a Roma*",
+              "*al cinema*"
+            ],
+            [
+              "*in Italia*",
+              "*negli Stati Uniti*"
+            ],
+            [
+              "*in questa città*",
+              "*nella città*"
+            ],
+            [
+              "*in cucina*",
+              "*nella cucina di mia madre*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Le loro figlie vivono *negli Stati Uniti*.",
+              "english": "Their daughters live in the United States.",
+              "why": "A plural country has an article: gli Stati Uniti."
+            },
+            {
+              "italian": "Nessuno vive più *in questa casa*.",
+              "english": "Nobody lives in this house anymore.",
+              "why": "Questa replaces the article, so nothing to merge."
+            },
+            {
+              "italian": "C'è molto traffico *in centro*.",
+              "english": "There's a lot of traffic in the centre.",
+              "why": "A fixed phrase: no article."
+            }
+          ]
+        },
+        {
+          "id": "m6-12",
+          "lesson": 21,
+          "title": "Family: merge or not?",
+          "body": "One relative has no article, so *nothing merges*. Several relatives keep it.",
+          "rows": [
+            [
+              "one",
+              "several"
+            ],
+            [
+              "*di mio fratello*",
+              "*dei miei fratelli*"
+            ],
+            [
+              "*a mia sorella*",
+              "*alle mie sorelle*"
+            ],
+            [
+              "*di tua nonna*",
+              "*dei tuoi nonni*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "La macchina *di mio fratello* è nel garage.",
+              "english": "My brother's car is in the garage.",
+              "why": "One brother: di, not del."
+            },
+            {
+              "italian": "La casa *dei miei nonni* è vicino al mare.",
+              "english": "My grandparents' house is near the sea.",
+              "why": "Plural: di + i = dei."
+            },
+            {
+              "italian": "Di dov'è *tua cugina*?",
+              "english": "Where is your cousin from?",
+              "why": "Cousins count as family: no article."
+            }
+          ]
+        },
+        {
+          "id": "m6-13",
+          "lesson": 21,
+          "title": "The article matches the next word",
+          "body": "Look at the word *right after* the article, not at the noun.",
+          "rows": [
+            [
+              "*gli* studenti",
+              "*i* nuovi studenti"
+            ],
+            [
+              "*gli* amici",
+              "*i* suoi amici"
+            ],
+            [
+              "*lo* zaino",
+              "*il* mio zaino"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Non sono mai uscito con *i suoi* amici.",
+              "english": "I've never gone out with his friends.",
+              "why": "Gli amici, but i suoi amici."
+            },
+            {
+              "italian": "Esco con *i miei nuovi* amici.",
+              "english": "I'm going out with my new friends.",
+              "why": "The next word is miei, so i."
+            },
+            {
+              "italian": "*I nuovi* studenti sono simpatici.",
+              "english": "The new students are nice.",
+              "why": "Gli studenti, but i nuovi studenti."
+            }
+          ]
+        },
+        {
+          "id": "m6-14",
+          "lesson": 21,
+          "title": "Something good, nothing new",
+          "body": "*Qualcosa* and *niente* are singular. Add *di* before an adjective, which always ends in -o (or -e).",
+          "rows": [
+            [
+              "something good",
+              "*qualcosa di buono*"
+            ],
+            [
+              "nothing new",
+              "*niente di nuovo*"
+            ],
+            [
+              "nothing difficult",
+              "*niente di difficile*"
+            ],
+            [
+              "no milk",
+              "*non c'è latte*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Meno male che c'è *qualcosa di buono* nel frigo!",
+              "english": "Thank goodness there's something good in the fridge!",
+              "why": "Always masculine: buono, never buona."
+            },
+            {
+              "italian": "Non c'è *niente di interessante* in questo libro.",
+              "english": "There isn't anything interesting in this book.",
+              "why": "Niente + di + adjective."
+            },
+            {
+              "italian": "*Non c'è latte* nel frigo.",
+              "english": "There isn't any milk in the fridge.",
+              "why": "No niente di before a plain noun."
+            }
+          ]
+        },
+        {
+          "id": "m6-15",
+          "lesson": 21,
+          "title": "There is or it is?",
+          "body": "If English says *there*, Italian needs *ci*.",
+          "rows": [
+            [
+              "there is",
+              "*c'è*"
+            ],
+            [
+              "it is, he is",
+              "*è*"
+            ],
+            [
+              "there are",
+              "*ci sono*"
+            ],
+            [
+              "they are",
+              "*sono*"
+            ],
+            [
+              "there's nobody",
+              "*non c'è nessuno*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Ci sono* molti musei negli Stati Uniti.",
+              "english": "There are many museums in the United States.",
+              "why": "Without ci it would mean they are many museums."
+            },
+            {
+              "italian": "Tuo fratello *è* a casa? No, *non c'è* nessuno.",
+              "english": "Is your brother at home? No, there's nobody.",
+              "why": "Your brother is: è. There is nobody: non c'è."
+            },
+            {
+              "italian": "*Non c'è* niente di nuovo nel giornale.",
+              "english": "There isn't anything new in the newspaper.",
+              "why": "There isn't: non c'è, not non è."
+            }
+          ]
+        },
+        {
+          "id": "m6-16",
+          "lesson": 21,
+          "title": "Gente, tutti, tutto",
+          "body": "*La gente* and *tutto* are singular. *Tutti* is plural.",
+          "rows": [
+            [
+              "people",
+              "*la gente è…*"
+            ],
+            [
+              "everything",
+              "*tutto è…*"
+            ],
+            [
+              "everyone",
+              "*tutti sono…*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*C'è molta gente* in piazza.",
+              "english": "There are a lot of people in the square.",
+              "why": "Gente is singular: c'è, not ci sono."
+            },
+            {
+              "italian": "*Tutti sono tornati* a casa a mezzanotte.",
+              "english": "Everyone went home at midnight.",
+              "why": "Tutti takes a plural verb and participle."
+            },
+            {
+              "italian": "*Tutto è* pronto.",
+              "english": "Everything is ready.",
+              "why": "Tutto takes a singular verb."
+            }
+          ]
+        },
+        {
+          "id": "m6-17",
+          "lesson": 21,
+          "title": "Le ho viste: the final check",
+          "body": "After *le* or *li*, the participle copies the last vowel.",
+          "rows": [
+            [
+              "*le*",
+              "*-e*",
+              "le chiavi"
+            ],
+            [
+              "*li*",
+              "*-i*",
+              "i biglietti"
+            ],
+            [
+              "*l'* (la)",
+              "*-a*",
+              "la pizza"
+            ],
+            [
+              "*l'* (lo)",
+              "*-o*",
+              "il libro"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Le lettere? *Le* ho *mandate* ai miei nonni.",
+              "english": "The letters? I sent them to my grandparents.",
+              "why": "Le: mandate."
+            },
+            {
+              "italian": "Gli studenti? *Li* ho *visti* in biblioteca.",
+              "english": "The students? I saw them at the library.",
+              "why": "Li: visti."
+            },
+            {
+              "italian": "Le finestre? Nessuno *le* ha *aperte*.",
+              "english": "The windows? Nobody has opened them.",
+              "why": "Le: aperte, whoever the subject is."
+            }
+          ]
+        },
+        {
+          "id": "m6-18",
+          "lesson": 21,
+          "title": "Verbs and their prepositions",
+          "body": "Some verbs don't take the preposition you expect from English.",
+          "rows": [
+            [
+              "wait for",
+              "*aspettare*, nothing added"
+            ],
+            [
+              "leave for",
+              "*partire per*"
+            ],
+            [
+              "go to",
+              "*andare a, in*"
+            ],
+            [
+              "near",
+              "*vicino a*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Ti aspetto* dalle sei.",
+              "english": "I've been waiting for you since six.",
+              "why": "Aspettare already means wait for."
+            },
+            {
+              "italian": "*Parto per* Parigi tra tre giorni.",
+              "english": "I'm leaving for Paris in three days.",
+              "why": "Partire per, but andare a Parigi."
+            },
+            {
+              "italian": "I miei genitori *partono per la* Spagna.",
+              "english": "My parents are leaving for Spain.",
+              "why": "After per, a country keeps its article."
+            }
+          ]
+        },
+        {
+          "id": "m6-19",
+          "lesson": 21,
+          "title": "Rooms and places: short forms",
+          "body": "Everyday places use *in* with no article.",
+          "rows": [
+            [
+              "kitchen",
+              "*in cucina*"
+            ],
+            [
+              "bathroom",
+              "*in bagno*"
+            ],
+            [
+              "bedroom",
+              "*in camera*"
+            ],
+            [
+              "office",
+              "*in ufficio*"
+            ],
+            [
+              "classroom",
+              "*in classe*"
+            ],
+            [
+              "centre",
+              "*in centro*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Tutti sono *in cucina*.",
+              "english": "Everyone is in the kitchen.",
+              "why": "In cucina, not nella cucina."
+            },
+            {
+              "italian": "Non c'è nessuno *in ufficio*.",
+              "english": "There isn't anybody in the office.",
+              "why": "In ufficio: no article."
+            },
+            {
+              "italian": "Ci sono molti bei negozi *in centro*.",
+              "english": "There are many beautiful shops in the centre.",
+              "why": "In centro is a fixed phrase."
+            }
+          ]
+        },
+        {
+          "id": "m6-20",
+          "lesson": 21,
+          "title": "Formal you",
+          "body": "*Lei* takes the same verb form as she. Possessives become suo, sua.",
+          "rows": [
+            [
+              "",
+              "informal",
+              "formal"
+            ],
+            [
+              "from where?",
+              "*di dove sei?*",
+              "*di dov'è?*"
+            ],
+            [
+              "waiting?",
+              "*chi aspetti?*",
+              "*chi aspetta?*"
+            ],
+            [
+              "your wife",
+              "*tua moglie*",
+              "*sua moglie*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Con chi *viaggia* in Italia?",
+              "english": "Who are you travelling to Italy with?",
+              "why": "Formal: viaggia, not viaggi."
+            },
+            {
+              "italian": "Di dov'è *sua* moglie?",
+              "english": "Where is your wife from?",
+              "why": "Formal your is sua. One relative: no article."
+            },
+            {
+              "italian": "Chi *aspetta*?",
+              "english": "Who are you waiting for?",
+              "why": "Formal: aspetta. No word for “for”."
+            }
+          ]
+        },
+        {
+          "id": "m6-21",
+          "lesson": 21,
+          "title": "Look-alike words",
+          "body": "One letter or accent changes the meaning.",
+          "rows": [
+            [
+              "*chi*",
+              "who"
+            ],
+            [
+              "*qui*",
+              "here"
+            ],
+            [
+              "*e*",
+              "and"
+            ],
+            [
+              "*è*",
+              "is"
+            ],
+            [
+              "*la*",
+              "the"
+            ],
+            [
+              "*là, lì*",
+              "there"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Chi* lavora *qui*?",
+              "english": "Who works here?",
+              "why": "Chi asks who. Qui is here."
+            },
+            {
+              "italian": "Marco *è* alto *e* simpatico.",
+              "english": "Marco is tall and nice.",
+              "why": "With the accent: is. Without: and."
+            },
+            {
+              "italian": "*La* macchina è *là*.",
+              "english": "The car is over there.",
+              "why": "With the accent: there."
+            }
+          ]
+        },
+        {
+          "id": "m6-22",
+          "lesson": 0,
+          "title": "Molto: many or very?",
+          "body": "Before a noun, *molto* means many or much and agrees. Anywhere else it means very or a lot and *never changes*.",
+          "rows": [
+            [
+              "many shops",
+              "*molti negozi*"
+            ],
+            [
+              "many people",
+              "*molta gente*"
+            ],
+            [
+              "very beautiful",
+              "*molto belle*"
+            ],
+            [
+              "I work a lot",
+              "*lavoro molto*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Ho *molte* amiche *molto* simpatiche.",
+              "english": "I have many very nice friends.",
+              "why": "Many agrees. Very doesn't."
+            },
+            {
+              "italian": "Le ragazze sono *molto* stanche.",
+              "english": "The girls are very tired.",
+              "why": "Very: molto, even for the girls."
+            },
+            {
+              "italian": "Mio fratello mangia *molto*.",
+              "english": "My brother eats a lot.",
+              "why": "After a verb: molto."
+            }
+          ]
+        },
+        {
+          "id": "m6-23",
+          "lesson": 0,
+          "title": "Tanto, troppo, poco",
+          "body": "They work just like *molto*: they agree before a noun and stay fixed elsewhere.",
+          "rows": [
+            [
+              "so much",
+              "*tanto*"
+            ],
+            [
+              "too much",
+              "*troppo*"
+            ],
+            [
+              "little, few",
+              "*poco*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Ho *troppi* compiti.",
+              "english": "I have too much homework.",
+              "why": "Before a noun: agrees with compiti."
+            },
+            {
+              "italian": "È *troppo* caro.",
+              "english": "It's too expensive.",
+              "why": "Before an adjective: fixed."
+            },
+            {
+              "italian": "Ci sono *tante* persone in piazza.",
+              "english": "There are so many people in the square.",
+              "why": "Before a noun: agrees with persone."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Past and future",
+      "summary": "Imperfect, piacere, future tense",
+      "topics": [
+        {
+          "id": "m7-1",
+          "lesson": 22,
+          "title": "The imperfect: endings",
+          "body": "Drop *-re* and add -vo, -vi, -va, -vamo, -vate, -vano. They are the same for every verb.",
+          "rows": [
+            [
+              "",
+              "parlare",
+              "dormire"
+            ],
+            [
+              "io",
+              "*parlavo*",
+              "*dormivo*"
+            ],
+            [
+              "tu",
+              "*parlavi*",
+              "*dormivi*"
+            ],
+            [
+              "lui, lei",
+              "*parlava*",
+              "*dormiva*"
+            ],
+            [
+              "noi",
+              "*parlavamo*",
+              "*dormivamo*"
+            ],
+            [
+              "voi",
+              "*parlavate*",
+              "*dormivate*"
+            ],
+            [
+              "loro",
+              "*parlavano*",
+              "*dormivano*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Andavo* al mare ogni estate.",
+              "english": "I used to go to the sea every summer.",
+              "why": "Andare is regular here: andavo."
+            },
+            {
+              "italian": "I bambini *dormivano*.",
+              "english": "The children were sleeping.",
+              "why": "Dormire: dormi + vano."
+            },
+            {
+              "italian": "*Pioveva*, così siamo rimasti a casa.",
+              "english": "It was raining, so we stayed at home.",
+              "why": "Piovere: piove + va."
+            }
+          ]
+        },
+        {
+          "id": "m7-2",
+          "lesson": 22,
+          "title": "The imperfect of essere",
+          "body": "The one truly irregular verb.",
+          "rows": [
+            [
+              "io",
+              "*ero*"
+            ],
+            [
+              "tu",
+              "*eri*"
+            ],
+            [
+              "lui, lei",
+              "*era*"
+            ],
+            [
+              "noi",
+              "*eravamo*"
+            ],
+            [
+              "voi",
+              "*eravate*"
+            ],
+            [
+              "loro",
+              "*erano*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Erano* le otto e non c'era nessuno.",
+              "english": "It was eight o'clock and there was nobody there.",
+              "why": "Erano, not eravano: there is no v."
+            },
+            {
+              "italian": "*Ero* stanco.",
+              "english": "I was tired.",
+              "why": "Io: ero."
+            },
+            {
+              "italian": "Quando *eravamo* bambini, abitavamo a Napoli.",
+              "english": "When we were children, we lived in Naples.",
+              "why": "Noi: eravamo."
+            }
+          ]
+        },
+        {
+          "id": "m7-3",
+          "lesson": 22,
+          "title": "Imperfect: longer stems",
+          "body": "The same three verbs as in the gerund. The endings are regular.",
+          "rows": [
+            [
+              "*fare*",
+              "*facevo*"
+            ],
+            [
+              "*bere*",
+              "*bevevo*"
+            ],
+            [
+              "*dire*",
+              "*dicevo*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Faceva* molto caldo.",
+              "english": "It was very hot.",
+              "why": "Fare: faceva."
+            },
+            {
+              "italian": "Da giovane *bevevo* molto caffè.",
+              "english": "When I was young I used to drink a lot of coffee.",
+              "why": "Bere: bevevo."
+            },
+            {
+              "italian": "Mio nonno *diceva* sempre la verità.",
+              "english": "My grandfather always told the truth.",
+              "why": "Dire: diceva."
+            }
+          ]
+        },
+        {
+          "id": "m7-4",
+          "lesson": 22,
+          "title": "Imperfect for habits",
+          "body": "If you could say *used to*, use the imperfect.",
+          "rows": [
+            [
+              "always",
+              "*sempre*"
+            ],
+            [
+              "usually",
+              "*di solito*"
+            ],
+            [
+              "every day",
+              "*ogni giorno*"
+            ],
+            [
+              "as a child",
+              "*da bambino*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Da bambino *giocavo* a calcio ogni giorno.",
+              "english": "As a child I used to play football every day.",
+              "why": "A habit: giocavo."
+            },
+            {
+              "italian": "D'estate *andavamo* sempre al mare.",
+              "english": "In summer we always went to the sea.",
+              "why": "Sempre points to the imperfect."
+            },
+            {
+              "italian": "Quando ero giovane, *giocavo* a tennis con i miei fratelli.",
+              "english": "When I was young, I used to play tennis with my brothers.",
+              "why": "A repeated past action."
+            }
+          ]
+        },
+        {
+          "id": "m7-5",
+          "lesson": 22,
+          "title": "Imperfect for background",
+          "body": "Use it for *what things were like*: weather, time, age, feelings and reasons.",
+          "rows": [
+            [
+              "age",
+              "*avevo dieci anni*"
+            ],
+            [
+              "time",
+              "*erano le otto*"
+            ],
+            [
+              "feeling",
+              "*ero stanco*"
+            ],
+            [
+              "weather",
+              "*faceva caldo*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Era* una bella giornata e *faceva* caldo.",
+              "english": "It was a lovely day and it was hot.",
+              "why": "Setting the scene."
+            },
+            {
+              "italian": "Non sono uscito perché *ero* stanco.",
+              "english": "I didn't go out because I was tired.",
+              "why": "The reason is background: ero."
+            },
+            {
+              "italian": "Non ho mangiato perché non *avevo* fame.",
+              "english": "I didn't eat because I wasn't hungry.",
+              "why": "A state: avevo fame."
+            }
+          ]
+        },
+        {
+          "id": "m7-6",
+          "lesson": 22,
+          "title": "Interrupted actions",
+          "body": "The longer action is *imperfect*. What interrupts it is *passato prossimo*.",
+          "rows": [
+            [
+              "while",
+              "*mentre* + imperfect"
+            ],
+            [
+              "when",
+              "*quando* + perfect"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Mangiavo* quando *ha telefonato* Marco.",
+              "english": "I was eating when Marco phoned.",
+              "why": "In progress, then interrupted."
+            },
+            {
+              "italian": "*Mentre cucinavo*, il telefono *ha squillato*.",
+              "english": "While I was cooking, the phone rang.",
+              "why": "While is mentre, with the imperfect."
+            },
+            {
+              "italian": "Mentre *guardavamo* il film, i bambini *si sono addormentati*.",
+              "english": "While we were watching the film, the children fell asleep.",
+              "why": "Falling asleep is the event."
+            }
+          ]
+        },
+        {
+          "id": "m7-7",
+          "lesson": 22,
+          "title": "Scenery or plot?",
+          "body": "Imperfect is the *scenery*. Passato prossimo is the *plot*: what happened.",
+          "rows": [
+            [
+              "scenery",
+              "*sempre, ogni giorno, mentre*"
+            ],
+            [
+              "plot",
+              "*ieri, una volta, all'improvviso, poi*"
+            ],
+            [
+              "whole period",
+              "*è stata bellissima*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Quando *ero* piccolo, *sono andato* in Italia una volta.",
+              "english": "When I was little, I went to Italy once.",
+              "why": "Being little is scenery. Going once is plot."
+            },
+            {
+              "italian": "L'estate scorsa *è stata* bellissima.",
+              "english": "Last summer was wonderful.",
+              "why": "The period as a whole, finished: è stata."
+            },
+            {
+              "italian": "L'estate scorsa *faceva* molto caldo.",
+              "english": "Last summer it was very hot.",
+              "why": "Describing what it was like: faceva."
+            }
+          ]
+        },
+        {
+          "id": "m7-8",
+          "lesson": 22,
+          "title": "Mangiavo or stavo mangiando?",
+          "body": "*Stavo* + gerund only means “I was in the middle of it”. The imperfect does that and more.",
+          "rows": [
+            [
+              "in progress",
+              "*both work*"
+            ],
+            [
+              "used to",
+              "*mangiavo* only"
+            ],
+            [
+              "states",
+              "*ero, avevo, sapevo* only"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Cosa *stavi facendo* alle otto?",
+              "english": "What were you doing at eight?",
+              "why": "One moment in progress: stavi + gerund."
+            },
+            {
+              "italian": "*Stavo leggendo* il giornale quando mia sorella è arrivata.",
+              "english": "I was reading the newspaper when my sister arrived.",
+              "why": "Leggevo works here too."
+            },
+            {
+              "italian": "*Sapevo* la risposta.",
+              "english": "I knew the answer.",
+              "why": "A state: never stavo sapendo."
+            }
+          ]
+        },
+        {
+          "id": "m7-9",
+          "lesson": 22,
+          "title": "Weather or person?",
+          "body": "Weather uses *fare*. A person's feeling uses *avere*.",
+          "rows": [
+            [
+              "it was hot",
+              "*faceva caldo*"
+            ],
+            [
+              "it was cold",
+              "*faceva freddo*"
+            ],
+            [
+              "I was cold",
+              "*avevo freddo*"
+            ],
+            [
+              "it was sunny",
+              "*c'era il sole*"
+            ],
+            [
+              "headache",
+              "*avevo mal di testa*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Faceva* freddo e pioveva.",
+              "english": "It was cold and it was raining.",
+              "why": "The weather: faceva, not aveva."
+            },
+            {
+              "italian": "I bambini *avevano* caldo.",
+              "english": "The children were hot.",
+              "why": "People: avevano. And caldo means hot."
+            },
+            {
+              "italian": "Sono andato dal dottore perché *avevo mal di testa*.",
+              "english": "I went to the doctor's because I had a headache.",
+              "why": "A condition: avevo, with no un."
+            }
+          ]
+        },
+        {
+          "id": "m7-10",
+          "lesson": 22,
+          "title": "There was, there were",
+          "body": "*C'è* becomes *c'era*. *Ci sono* becomes *c'erano*.",
+          "rows": [
+            [
+              "there was",
+              "*c'era*"
+            ],
+            [
+              "there were",
+              "*c'erano*"
+            ],
+            [
+              "there was nobody",
+              "*non c'era nessuno*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*C'era* molta gente in piazza.",
+              "english": "There were a lot of people in the square.",
+              "why": "Gente is singular: c'era."
+            },
+            {
+              "italian": "*C'era* qualcuno a casa? No, *non c'era* nessuno.",
+              "english": "Was anybody at home? No, there was nobody.",
+              "why": "The past of non c'è nessuno."
+            },
+            {
+              "italian": "*C'erano* due gatti sul letto.",
+              "english": "There were two cats on the bed.",
+              "why": "Plural: c'erano."
+            }
+          ]
+        },
+        {
+          "id": "m7-11",
+          "lesson": 22,
+          "title": "As a child",
+          "body": "*Da* + noun or adjective means “as a” or “when I was”.",
+          "rows": [
+            [
+              "as a child",
+              "*da bambino, da bambina*"
+            ],
+            [
+              "when little",
+              "*da piccolo, da piccola*"
+            ],
+            [
+              "when young",
+              "*da giovane*"
+            ],
+            [
+              "like a child",
+              "*come un bambino*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Da bambino* ero molto timido.",
+              "english": "As a child I was very shy.",
+              "why": "Da bambino, not come un bambino."
+            },
+            {
+              "italian": "*Da bambina*, a mia sorella piacevano le bambole.",
+              "english": "As a child, my sister liked dolls.",
+              "why": "It agrees: bambina for a girl."
+            },
+            {
+              "italian": "*Da bambino* andavo a casa di mia zia ogni estate.",
+              "english": "As a child I used to go to my aunt's house every summer.",
+              "why": "To someone's house: a casa di."
+            }
+          ]
+        },
+        {
+          "id": "m7-12",
+          "lesson": 23,
+          "title": "To me, to you, to him",
+          "body": "Indirect pronouns mean *to someone*. They go before the verb, or on the end of an infinitive.",
+          "rows": [
+            [
+              "to me",
+              "*mi*"
+            ],
+            [
+              "to you",
+              "*ti*"
+            ],
+            [
+              "to him",
+              "*gli*"
+            ],
+            [
+              "to her",
+              "*le*"
+            ],
+            [
+              "to you, formal",
+              "*Le*"
+            ],
+            [
+              "to us",
+              "*ci*"
+            ],
+            [
+              "to you, plural",
+              "*vi*"
+            ],
+            [
+              "to them",
+              "*gli*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Gli* scrivo.",
+              "english": "I write to him.",
+              "why": "Scrivere a Marco: gli. It can also mean to them."
+            },
+            {
+              "italian": "*Le* telefono.",
+              "english": "I'll phone her.",
+              "why": "Telefonare a Sara: le."
+            },
+            {
+              "italian": "Puoi dir*mi* l'ora?",
+              "english": "Can you tell me the time?",
+              "why": "Attached to the infinitive: dire + mi."
+            }
+          ]
+        },
+        {
+          "id": "m7-13",
+          "lesson": 23,
+          "title": "Le: them or to her?",
+          "body": "*Le* can mean them or to her. The participle agrees only when it means *them*.",
+          "rows": [
+            [
+              "*le ho viste*",
+              "I saw them"
+            ],
+            [
+              "*le ho telefonato*",
+              "I phoned her"
+            ],
+            [
+              "*le ho scritte*",
+              "I wrote them"
+            ],
+            [
+              "*le ho scritto*",
+              "I wrote to her"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Le* ho *telefonato* ieri.",
+              "english": "I phoned her yesterday.",
+              "why": "To her: no agreement, telefonato."
+            },
+            {
+              "italian": "Le chiavi? *Le* ho *date* a lei ieri.",
+              "english": "The keys? I gave them to her yesterday.",
+              "why": "Them: agreement, date."
+            },
+            {
+              "italian": "*Gli* ho *dato* il libro.",
+              "english": "I gave them the book.",
+              "why": "To them: gli, with no agreement."
+            }
+          ]
+        },
+        {
+          "id": "m7-14",
+          "lesson": 23,
+          "title": "Verbs that need a",
+          "body": "With these verbs the person is always *to* someone, so use mi, ti, gli, le.",
+          "rows": [
+            [
+              "phone",
+              "*telefonare a*"
+            ],
+            [
+              "write",
+              "*scrivere a*"
+            ],
+            [
+              "answer",
+              "*rispondere a*"
+            ],
+            [
+              "ask",
+              "*chiedere a*"
+            ],
+            [
+              "tell",
+              "*dire a*"
+            ],
+            [
+              "give",
+              "*dare a*"
+            ],
+            [
+              "call",
+              "*chiamare*, no a"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Ho telefonato a Marco, ma non *mi ha risposto*.",
+              "english": "I phoned Marco, but he didn't answer me.",
+              "why": "Rispondere a: mi means to me."
+            },
+            {
+              "italian": "*Le telefono* stasera.",
+              "english": "I'll phone her tonight.",
+              "why": "Telefonare a: le."
+            },
+            {
+              "italian": "*La chiamo* stasera.",
+              "english": "I'll call her tonight.",
+              "why": "Chiamare has no a: la."
+            }
+          ]
+        },
+        {
+          "id": "m7-15",
+          "lesson": 23,
+          "title": "Piacere: to like",
+          "body": "The thing you like is the *subject*. Pizza is pleasing to me.",
+          "rows": [
+            [
+              "one thing",
+              "*mi piace*"
+            ],
+            [
+              "a verb",
+              "*mi piace*"
+            ],
+            [
+              "several things",
+              "*mi piacciono*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Mi piace* la pizza.",
+              "english": "I like pizza.",
+              "why": "One thing: piace."
+            },
+            {
+              "italian": "*Le piacciono* i gatti.",
+              "english": "She likes cats.",
+              "why": "Several things: piacciono."
+            },
+            {
+              "italian": "*Ti piace* cucinare?",
+              "english": "Do you like cooking?",
+              "why": "A verb: piace, with no a before it."
+            }
+          ]
+        },
+        {
+          "id": "m7-16",
+          "lesson": 23,
+          "title": "Who likes it?",
+          "body": "The person needs a *pronoun*, or *a* + name. Never lui piace.",
+          "rows": [
+            [
+              "he",
+              "*gli piace*"
+            ],
+            [
+              "Marco",
+              "*a Marco piace*"
+            ],
+            [
+              "my mother",
+              "*a mia madre piace*"
+            ],
+            [
+              "my parents",
+              "*ai miei genitori piace*"
+            ],
+            [
+              "stressed",
+              "*a me piace*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*A mio padre* piace il calcio.",
+              "english": "My father likes football.",
+              "why": "One relative: a, not al."
+            },
+            {
+              "italian": "*Alle mie sorelle* piace cucinare.",
+              "english": "My sisters like cooking.",
+              "why": "Plural relatives: alle mie."
+            },
+            {
+              "italian": "*A me* piace il tè, *a lui* piace il caffè.",
+              "english": "I like tea, he likes coffee.",
+              "why": "Stressed forms for a contrast."
+            }
+          ]
+        },
+        {
+          "id": "m7-17",
+          "lesson": 23,
+          "title": "Where does non go?",
+          "body": "*Before* a pronoun. *After* a person with a.",
+          "rows": [
+            [
+              "pronoun",
+              "*non mi piace*"
+            ],
+            [
+              "a + person",
+              "*a Marco non piace*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Non mi* piace il freddo.",
+              "english": "I don't like the cold.",
+              "why": "Non mi, never mi non."
+            },
+            {
+              "italian": "A mia sorella *non* piacciono i cani.",
+              "english": "My sister doesn't like dogs.",
+              "why": "After the person, right before the verb."
+            },
+            {
+              "italian": "A mia madre piacciono i fiori, ma *non le* piacciono i gatti.",
+              "english": "My mother likes flowers, but she doesn't like cats.",
+              "why": "Repeat the person as a pronoun: le."
+            }
+          ]
+        },
+        {
+          "id": "m7-18",
+          "lesson": 23,
+          "title": "I liked it: one occasion",
+          "body": "Use *essere* + piaciuto, agreeing with *the thing*, not the person.",
+          "rows": [
+            [
+              "il film",
+              "*mi è piaciuto*"
+            ],
+            [
+              "la pizza",
+              "*mi è piaciuta*"
+            ],
+            [
+              "i musei",
+              "*mi sono piaciuti*"
+            ],
+            [
+              "le foto",
+              "*mi sono piaciute*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Ti è piaciuto* il film? Sì, *mi è piaciuto* molto.",
+              "english": "Did you like the film? Yes, I liked it very much.",
+              "why": "Only the pronoun changes: ti, mi."
+            },
+            {
+              "italian": "*Le sono piaciuti* i musei.",
+              "english": "She liked the museums.",
+              "why": "Plural thing: both parts are plural."
+            },
+            {
+              "italian": "*Non ci è piaciuto* l'albergo.",
+              "english": "We didn't like the hotel.",
+              "why": "One hotel: è, even though we are several."
+            }
+          ]
+        },
+        {
+          "id": "m7-19",
+          "lesson": 23,
+          "title": "I used to like it",
+          "body": "For habits and childhood, use the *imperfect*. It is one word, always with a v.",
+          "rows": [
+            [
+              "one thing",
+              "*mi piaceva*"
+            ],
+            [
+              "several things",
+              "*mi piacevano*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Da bambino *mi piaceva* il gelato.",
+              "english": "As a child I liked ice cream.",
+              "why": "Childhood: piaceva."
+            },
+            {
+              "italian": "*Non mi piacevano* le verdure.",
+              "english": "I didn't like vegetables.",
+              "why": "Several things: piacevano."
+            },
+            {
+              "italian": "Ai miei nonni *piaceva* viaggiare, ma *non gli piacevano* gli aerei.",
+              "english": "My grandparents used to like travelling, but they didn't like planes.",
+              "why": "A verb: piaceva. Planes: piacevano."
+            }
+          ]
+        },
+        {
+          "id": "m7-20",
+          "lesson": 24,
+          "title": "The future: endings",
+          "body": "Drop the final -e and add *-ò, -ai, -à, -emo, -ete, -anno*. In -are verbs, the a becomes *e*.",
+          "rows": [
+            [
+              "",
+              "parlare",
+              "dormire"
+            ],
+            [
+              "io",
+              "*parlerò*",
+              "*dormirò*"
+            ],
+            [
+              "tu",
+              "*parlerai*",
+              "*dormirai*"
+            ],
+            [
+              "lui, lei",
+              "*parlerà*",
+              "*dormirà*"
+            ],
+            [
+              "noi",
+              "*parleremo*",
+              "*dormiremo*"
+            ],
+            [
+              "voi",
+              "*parlerete*",
+              "*dormirete*"
+            ],
+            [
+              "loro",
+              "*parleranno*",
+              "*dormiranno*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "L'anno prossimo *torneremo*.",
+              "english": "Next year we'll return.",
+              "why": "Tornare: torner-, with an e."
+            },
+            {
+              "italian": "Domani *cucinerò* la cena.",
+              "english": "Tomorrow I'll make dinner.",
+              "why": "Cucinare: cucinerò, not cucinarò."
+            },
+            {
+              "italian": "*Scriverò* una lettera a mia nonna.",
+              "english": "I'll write a letter to my grandmother.",
+              "why": "Scrivere only loses its -e."
+            }
+          ]
+        },
+        {
+          "id": "m7-21",
+          "lesson": 24,
+          "title": "Future: spelling changes",
+          "body": "Some verbs change spelling to *keep their sound*.",
+          "rows": [
+            [
+              "*cercare*",
+              "*cercherò*"
+            ],
+            [
+              "*pagare*",
+              "*pagherò*"
+            ],
+            [
+              "*mangiare*",
+              "*mangerò*"
+            ],
+            [
+              "*cominciare*",
+              "*comincerò*"
+            ]
+          ],
+          "note": "-care and -gare add h. -ciare and -giare drop the i.",
+          "examples": [
+            {
+              "italian": "*Mangeremo* al ristorante.",
+              "english": "We'll eat at the restaurant.",
+              "why": "-giare drops the i."
+            },
+            {
+              "italian": "*Pagherò* io il conto.",
+              "english": "I'll pay the bill.",
+              "why": "-gare adds h to keep the hard g."
+            },
+            {
+              "italian": "Il film *comincerà* alle otto.",
+              "english": "The film will start at eight.",
+              "why": "-ciare drops the i."
+            }
+          ]
+        },
+        {
+          "id": "m7-22",
+          "lesson": 24,
+          "title": "Future: short stems",
+          "body": "These verbs lose a vowel or keep their a. The *endings stay the same*.",
+          "rows": [
+            [
+              "*essere*",
+              "*sarò*"
+            ],
+            [
+              "*avere*",
+              "*avrò*"
+            ],
+            [
+              "*andare*",
+              "*andrò*"
+            ],
+            [
+              "*fare*",
+              "*farò*"
+            ],
+            [
+              "*stare*",
+              "*starò*"
+            ],
+            [
+              "*dare*",
+              "*darò*"
+            ],
+            [
+              "*vedere*",
+              "*vedrò*"
+            ],
+            [
+              "*sapere*",
+              "*saprò*"
+            ],
+            [
+              "*potere*",
+              "*potrò*"
+            ],
+            [
+              "*dovere*",
+              "*dovrò*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "L'anno prossimo *andremo* in Italia e *vedremo* Roma.",
+              "english": "Next year we'll go to Italy and see Rome.",
+              "why": "Andr- and vedr-."
+            },
+            {
+              "italian": "*Potrà* venire venerdì, ma *dovrà* partire presto.",
+              "english": "She'll be able to come on Friday, but she'll have to leave early.",
+              "why": "Potr- and dovr-. This Friday: no article."
+            },
+            {
+              "italian": "Domani *farò* la spesa.",
+              "english": "Tomorrow I'll do the shopping.",
+              "why": "Fare keeps its a: farò."
+            }
+          ]
+        },
+        {
+          "id": "m7-23",
+          "lesson": 24,
+          "title": "Future: double r",
+          "body": "Four common verbs have *-rr-*.",
+          "rows": [
+            [
+              "*venire*",
+              "*verrò*"
+            ],
+            [
+              "*volere*",
+              "*vorrò*"
+            ],
+            [
+              "*bere*",
+              "*berrò*"
+            ],
+            [
+              "*rimanere*",
+              "*rimarrò*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Se pioverà, *rimarrò* a casa.",
+              "english": "If it rains, I'll stay at home.",
+              "why": "Rimanere: rimarrò."
+            },
+            {
+              "italian": "*Verranno* in treno.",
+              "english": "They'll come by train.",
+              "why": "Venire: verranno."
+            },
+            {
+              "italian": "*Berrò* solo acqua.",
+              "english": "I'll only drink water.",
+              "why": "Bere: berrò."
+            }
+          ]
+        },
+        {
+          "id": "m7-24",
+          "lesson": 24,
+          "title": "Plans and promises",
+          "body": "Use the future for plans, predictions and promises. For something near and fixed, the *present* is common.",
+          "rows": [
+            [
+              "plan",
+              "*andrò in Italia*"
+            ],
+            [
+              "prediction",
+              "*pioverà*"
+            ],
+            [
+              "promise",
+              "*ti chiamerò*"
+            ],
+            [
+              "fixed, soon",
+              "*domani parto*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Ti chiamerò* stasera.",
+              "english": "I'll call you tonight.",
+              "why": "A promise."
+            },
+            {
+              "italian": "Domani *pioverà*.",
+              "english": "Tomorrow it will rain.",
+              "why": "A prediction."
+            },
+            {
+              "italian": "Domani *parto* per Roma.",
+              "english": "Tomorrow I'm leaving for Rome.",
+              "why": "Near and fixed: the present is enough."
+            }
+          ]
+        },
+        {
+          "id": "m7-25",
+          "lesson": 24,
+          "title": "Guessing with the future",
+          "body": "The future can mean *probably*, about right now. Leave out probabilmente.",
+          "rows": [
+            [
+              "I know",
+              "*è al lavoro*"
+            ],
+            [
+              "I'm guessing",
+              "*sarà al lavoro*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Dov'è Marco? *Sarà* al lavoro.",
+              "english": "Where's Marco? He's probably at work.",
+              "why": "A guess: sarà."
+            },
+            {
+              "italian": "Che ore sono? *Saranno* le otto.",
+              "english": "What time is it? It's probably around eight.",
+              "why": "Plural, like sono le otto."
+            },
+            {
+              "italian": "Dove sono i bambini? *Saranno* in giardino.",
+              "english": "Where are the children? They're probably in the garden.",
+              "why": "In giardino: no article."
+            }
+          ]
+        },
+        {
+          "id": "m7-26",
+          "lesson": 24,
+          "title": "After quando and se",
+          "body": "English says “when I arrive”. Italian uses the *future in both halves*.",
+          "rows": [
+            [
+              "when",
+              "*quando arriverò*"
+            ],
+            [
+              "if",
+              "*se pioverà*"
+            ],
+            [
+              "in speech",
+              "*se piove, rimango*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Quando arriverò* a Roma, *ti chiamerò*.",
+              "english": "When I arrive in Rome, I'll call you.",
+              "why": "Two futures."
+            },
+            {
+              "italian": "*Quando arriveremo*, ti chiameremo.",
+              "english": "When we arrive, we'll phone you.",
+              "why": "Arriveremo, not arriviamo."
+            },
+            {
+              "italian": "*Se pioverà*, rimarrò a casa.",
+              "english": "If it rains, I'll stay at home.",
+              "why": "After se, the present is also common."
+            }
+          ]
+        },
+        {
+          "id": "m7-27",
+          "lesson": 24,
+          "title": "Written accents",
+          "body": "On longer words, an accent means the stress is on the *last syllable*. On short words it separates look-alikes.",
+          "rows": [
+            [
+              "*parlo*",
+              "I speak (PAR-lo)"
+            ],
+            [
+              "*parlò*",
+              "he spoke (par-LÒ)"
+            ],
+            [
+              "*da, dà*",
+              "from, gives"
+            ],
+            [
+              "*perché*",
+              "closed e: é"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Sarò* a casa alle otto.",
+              "english": "I'll be at home at eight.",
+              "why": "Say sa-RÒ. Always write this accent."
+            },
+            {
+              "italian": "Marco *parlerà* con il professore.",
+              "english": "Marco will speak to the teacher.",
+              "why": "Say par-le-RÀ."
+            },
+            {
+              "italian": "Marco *dà* il libro *a* Sara.",
+              "english": "Marco gives the book to Sara.",
+              "why": "Dà, with an accent, is from dare."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

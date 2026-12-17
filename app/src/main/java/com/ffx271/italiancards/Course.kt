@@ -9,6 +9,7 @@ data class Module(val id: Int, val title: String, val summary: String, val topic
 
 data class Topic(
     val id: String,
+    /** 0 for a supplementary lesson without a number. */
     val lesson: Int,
     val title: String,
     val body: String,

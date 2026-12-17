@@ -149,7 +149,7 @@ private fun ExplanationCard(module: Module, topic: Topic) {
     FullCard(colors.surfaceContainerLowest, colors.onSurface) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(
-                "Module ${module.id}, Lesson ${topic.lesson}",
+                "Module ${module.id}, " + if (topic.lesson == 0) "extra lesson" else "Lesson ${topic.lesson}",
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.primary,
             )

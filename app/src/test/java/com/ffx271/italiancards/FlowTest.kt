@@ -151,6 +151,6 @@ class EveryTopicTest(private val module: Int) {
     companion object {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "module {0}")
-        fun modules() = (0..4).map { arrayOf<Any>(it) }
+        fun modules() = (0..6).map { arrayOf<Any>(it) }
     }
 }
