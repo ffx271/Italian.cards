@@ -15,11 +15,29 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew --stacktrace assembleDebug testDebugUnitTest lintDebug
+      - name: Prepare the signing key
+        env:
+          KS_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/signing.jks"
+            echo "APP_KEYSTORE=$RUNNER_TEMP/signing.jks" >> "$GITHUB_ENV"
+            echo "Signing with the personal key"
+          else
+            echo "::warning::No SIGNING_KEYSTORE_B64 secret, so this APK has a throwaway key"
+          fi
+      - run: ./gradlew --stacktrace assembleRelease testDebugUnitTest lintDebug
+        env:
+          APP_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+          # The key shared with cdcat. Change this if you sign with a different key.
+          APP_KEY_ALIAS: cdcat
+      - name: Delete the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/signing.jks"
       - uses: actions/upload-artifact@v4
         with:
           name: italian-cards-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/release/app-release.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with:

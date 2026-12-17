@@ -8,9 +8,17 @@ Tap **Listen** to hear an example in an Italian voice. The speaker icon on the f
 ## Install
 
 1. Open the latest successful run on the **Actions** tab and download `italian-cards-apk`.
-2. Unzip it and open `app-debug.apk` on your phone. Allow installs from that source if asked.
+2. Unzip it and open `app-release.apk` on your phone. Allow installs from that source if asked.
 
-Each build is signed with a new test key, so uninstall the old version before you install a newer one.
+### Signing
+
+Android only updates an installed app if the new version has the same signing key. The build uses the same key as `cdcat`,
+from two repository secrets (**Settings → Secrets and variables → Actions**):
+
+- `SIGNING_KEYSTORE_B64`: the output of `base64 -w0 cdcat.jks` (macOS: `base64 -i cdcat.jks`)
+- `SIGNING_PASSWORD`: the keystore password
+
+Without them, each build gets a throwaway key and you have to uninstall the old version first. Never commit the key.
 
 ## Change the cards
 

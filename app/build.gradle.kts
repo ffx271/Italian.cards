@@ -4,6 +4,9 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// Set by the GitHub build when the signing secrets exist. See the README.
+val signingKeystore: String? = System.getenv("APP_KEYSTORE")
+
 android {
     namespace = "com.ffx271.italiancards"
     compileSdk = 35
@@ -14,6 +17,22 @@ android {
         targetSdk = 35
         versionCode = 2
         versionName = "0.2"
+    }
+    signingConfigs {
+        if (signingKeystore != null) {
+            create("personal") {
+                storeFile = file(signingKeystore)
+                storePassword = System.getenv("APP_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("APP_KEY_ALIAS")
+                keyPassword = System.getenv("APP_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            // Without the secrets, fall back to a throwaway debug key so the build still works.
+            signingConfig = signingConfigs.getByName(if (signingKeystore != null) "personal" else "debug")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
