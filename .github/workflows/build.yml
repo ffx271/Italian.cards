@@ -17,20 +17,40 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Prepare the signing key
         env:
-          KS_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+          KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          if [ -n "$KS_B64" ]; then
-            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/signing.jks"
-            echo "APP_KEYSTORE=$RUNNER_TEMP/signing.jks" >> "$GITHUB_ENV"
-            echo "Signing with the personal key"
-          else
-            echo "::warning::No SIGNING_KEYSTORE_B64 secret, so this APK has a throwaway key"
+          if [ -z "$KS_B64" ]; then
+            echo "::warning::No KEYSTORE_BASE64 secret, so this APK has a throwaway key"
+            exit 0
           fi
+          KS="$RUNNER_TEMP/signing.jks"
+          echo "$KS_B64" | base64 -d > "$KS" || { echo "::error::KEYSTORE_BASE64 is not valid base64"; exit 1; }
+          # Stops here with a clear message if the file or password is wrong.
+          if ! LIST=$(keytool -list -keystore "$KS" -storepass:env KS_PASS 2>&1); then
+            echo "$LIST" | head -3
+            echo "::error::Could not open the keystore. Check KEYSTORE_BASE64 and KEYSTORE_PASSWORD"
+            exit 1
+          fi
+          ALIAS=$(echo "$LIST" | grep PrivateKeyEntry | head -1 | cut -d, -f1)
+          [ -n "$ALIAS" ] || { echo "::error::The keystore holds no private key"; exit 1; }
+          echo "APP_KEYSTORE=$KS" >> "$GITHUB_ENV"
+          echo "APP_KEY_ALIAS=$ALIAS" >> "$GITHUB_ENV"
+          echo "Signing with the personal key"
       - run: ./gradlew --stacktrace assembleRelease testDebugUnitTest lintDebug
         env:
-          APP_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          # The key shared with cdcat. Change this if you sign with a different key.
-          APP_KEY_ALIAS: cdcat
+          APP_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      - name: Check the APK is signed with that key
+        if: env.APP_KEYSTORE != ''
+        env:
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          fingerprint() { tr -d ': ' | tr 'A-F' 'a-f' | grep -oE '[0-9a-f]{64}' | head -1; }
+          WANT=$(keytool -list -v -keystore "$APP_KEYSTORE" -alias "$APP_KEY_ALIAS" -storepass:env KS_PASS | grep 'SHA256:' | sed 's/.*SHA256://' | fingerprint)
+          SIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          GOT=$("$SIGNER" verify --print-certs app/build/outputs/apk/release/app-release.apk | grep 'SHA-256' | sed 's/.*digest://' | fingerprint)
+          [ -n "$WANT" ] && [ "$WANT" = "$GOT" ] || { echo "::error::The APK is not signed with the personal key"; exit 1; }
+          echo "Signature matches the personal key"
       - name: Delete the signing key
         if: always()
         run: rm -f "$RUNNER_TEMP/signing.jks"

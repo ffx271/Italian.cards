@@ -12,11 +12,11 @@ Tap **Listen** to hear an example in an Italian voice. The speaker icon on the f
 
 ### Signing
 
-Android only updates an installed app if the new version has the same signing key. The build uses the same key as `cdcat`,
-from two repository secrets (**Settings → Secrets and variables → Actions**):
+Android only updates an installed app if the new version has the same signing key. The key comes from two repository
+secrets (**Settings → Secrets and variables → Actions**):
 
-- `SIGNING_KEYSTORE_B64`: the output of `base64 -w0 cdcat.jks` (macOS: `base64 -i cdcat.jks`)
-- `SIGNING_PASSWORD`: the keystore password
+- `KEYSTORE_BASE64`: the keystore file as base64 text
+- `KEYSTORE_PASSWORD`: its password, used for both the keystore and the key
 
 Without them, each build gets a throwaway key and you have to uninstall the old version first. Never commit the key.
 
