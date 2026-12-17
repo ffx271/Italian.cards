@@ -27,3 +27,11 @@ jobs:
           path: |
             app/build/screens
             app/build/reports
+      - name: Temporary - screenshots in the log
+        if: always()
+        run: |
+          cd app/build/screens
+          montage *.png -resize 390x -tile 6x -geometry +8+8 -background gray flow.jpg || sudo apt-get install -y -q imagemagick >/dev/null
+          montage $(ls *.png) -resize 390x -tile 6x -geometry +8+8 -background gray flow.jpg
+          for m in 1 2 3 4 5; do montage $(ls -v topics/m$m-*.png) -resize 300x -tile 6x -geometry +6+6 -background gray t$m.jpg; done
+          for f in flow t1 t2 t3 t4 t5; do mogrify -quality 60 $f.jpg; echo "@@$f"; base64 -w 4000 $f.jpg; echo "@@end"; done
