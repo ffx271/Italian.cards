@@ -35,6 +35,13 @@ private val Dark = darkColorScheme(
 )
 
 @Composable
-fun ItalianCardsTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) Dark else Light, content = content)
+fun ItalianCardsTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = if (dark) Dark else Light, content = content)
+}
+
+@Composable
+fun ThemeChoice.isDark(): Boolean = when (this) {
+    ThemeChoice.Light -> false
+    ThemeChoice.Dark -> true
+    ThemeChoice.SameAsPhone -> isSystemInDarkTheme()
 }

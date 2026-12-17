@@ -52,10 +52,11 @@ import androidx.compose.ui.unit.dp
 private const val SAMPLE = "Ciao! Andiamo a prendere un caffè?"
 
 @Composable
-fun ItalianCardsApp(course: List<Module>, speaker: Speaker) {
+fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSettings) {
     var topicId by rememberSaveable { mutableStateOf<String?>(null) }
     var seen by rememberSaveable { mutableStateOf(listOf<String>()) }
     var pickingVoice by rememberSaveable { mutableStateOf(false) }
+    var pickingTheme by rememberSaveable { mutableStateOf(false) }
     var showingAbout by rememberSaveable { mutableStateOf(false) }
 
     val module = course.find { m -> m.topics.any { it.id == topicId } }
@@ -81,6 +82,7 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker) {
             course = course,
             onModule = ::open,
             onSurprise = { open(course.random()) },
+            onTheme = { pickingTheme = true },
             onVoice = { pickingVoice = true },
             onAbout = { showingAbout = true },
         )
@@ -104,6 +106,7 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker) {
         }
     }
 
+    if (pickingTheme) ThemeDialog(settings) { pickingTheme = false }
     if (showingAbout) AboutDialog { showingAbout = false }
 
     if (pickingVoice) {
@@ -119,6 +122,7 @@ private fun HomeScreen(
     course: List<Module>,
     onModule: (Module) -> Unit,
     onSurprise: () -> Unit,
+    onTheme: () -> Unit,
     onVoice: () -> Unit,
     onAbout: () -> Unit,
 ) {
@@ -150,10 +154,7 @@ private fun HomeScreen(
                         style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.weight(1f).semantics { heading() },
                     )
-                    IconButton(onClick = onVoice) {
-                        Icon(painterResource(R.drawable.ic_speaker), contentDescription = "Choose the voice")
-                    }
-                    HomeMenu(onAbout)
+                    HomeMenu(onTheme, onVoice, onAbout)
                 }
             }
             items(course, key = { it.id }) { module -> ModuleRow(module) { onModule(module) } }
@@ -161,24 +162,42 @@ private fun HomeScreen(
     }
 }
 
-/** The front page menu. Add new options here as further DropdownMenuItems. */
+/** The front page menu. Add new options here. */
 @Composable
-private fun HomeMenu(onAbout: () -> Unit) {
+private fun HomeMenu(onTheme: () -> Unit, onVoice: () -> Unit, onAbout: () -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
             Icon(painterResource(R.drawable.ic_menu), contentDescription = "Menu")
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(
-                text = { Text("About") },
-                onClick = {
-                    open = false
-                    onAbout()
-                },
-            )
+            listOf("Theme" to onTheme, "Voice" to onVoice, "About" to onAbout).forEach { (label, action) ->
+                DropdownMenuItem(
+                    text = { Text(label) },
+                    onClick = {
+                        open = false
+                        action()
+                    },
+                )
+            }
         }
     }
+}
+
+@Composable
+private fun ThemeDialog(settings: AppSettings, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Choose a theme") },
+        text = {
+            Column(Modifier.selectableGroup()) {
+                ThemeChoice.entries.forEach { choice ->
+                    ChoiceRow(choice.label, selected = choice == settings.theme) { settings.chooseTheme(choice) }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } },
+    )
 }
 
 @Composable
@@ -257,9 +276,9 @@ private fun VoiceDialog(speaker: Speaker, onDismiss: () -> Unit) {
                     Text("Tap a voice to hear it. Your last choice is saved.")
                     LazyColumn(Modifier.padding(top = 8.dp).selectableGroup()) {
                         items(speaker.voices, key = { it.id }) { voice ->
-                            VoiceRow(
+                            ChoiceRow(
                                 label = "Voice ${speaker.voices.indexOf(voice) + 1}",
-                                needsInternet = voice.needsInternet,
+                                detail = if (voice.needsInternet) "Needs internet" else null,
                                 selected = voice.id == speaker.chosenVoice,
                             ) {
                                 speaker.choose(voice.id)
@@ -283,7 +302,7 @@ private fun VoiceDialog(speaker: Speaker, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun VoiceRow(label: String, needsInternet: Boolean, selected: Boolean, onClick: () -> Unit) {
+private fun ChoiceRow(label: String, selected: Boolean, detail: String? = null, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -294,7 +313,7 @@ private fun VoiceRow(label: String, needsInternet: Boolean, selected: Boolean, o
         RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 12.dp))
         Column {
             Text(label, style = MaterialTheme.typography.bodyLarge)
-            if (needsInternet) Text("Needs internet", style = MaterialTheme.typography.bodySmall)
+            if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall)
         }
     }
 }

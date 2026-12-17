@@ -3,7 +3,10 @@ package com.ffx271.italiancards
 import android.content.Context
 import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -27,6 +30,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -48,7 +52,8 @@ class FlowTest {
 
     private fun shot(name: String) = compose.onRoot().captureRoboImage("build/screens/$name.png")
     private fun startApp() = compose.setContent {
-        ItalianCardsTheme { ItalianCardsApp(course, Speaker(context)) }
+        val settings = remember { AppSettings(context) }
+        ItalianCardsTheme(settings.theme.isDark()) { ItalianCardsApp(course, Speaker(context), settings) }
     }
     private fun swipeOn() { compose.onRoot().performTouchInput { swipeLeft(width * 0.8f, width * 0.2f) }; compose.waitForIdle() }
     private fun card(n: Int) = compose.onNodeWithContentDescription("Card $n of 4").assertIsDisplayed()
@@ -86,6 +91,40 @@ class FlowTest {
         captureScreenRoboImage("build/screens/small-dark-menu.png")
     }
 
+    @Test fun themeChoiceChangesTheAppAndIsRemembered() {
+        val settings = AppSettings(context)
+        assertEquals(ThemeChoice.SameAsPhone, settings.theme)
+        var background = Color.Unspecified
+        compose.setContent {
+            ItalianCardsTheme(settings.theme.isDark()) {
+                background = MaterialTheme.colorScheme.background
+                ItalianCardsApp(course, Speaker(context), settings)
+            }
+        }
+        compose.waitForIdle()
+        val light = background
+        compose.onNodeWithContentDescription("Menu").performClick()
+        compose.onNodeWithText("Theme").performClick()
+        compose.onNodeWithText("Same as phone").assertIsSelected()
+        compose.onNodeWithText("Dark").performClick()
+        compose.onNodeWithText("Dark").assertIsSelected()
+        captureScreenRoboImage("build/screens/theme.png")
+        assertTrue(background != light)
+        assertEquals(ThemeChoice.Dark, AppSettings(context).theme)
+        compose.onNodeWithText("Light").performClick()
+        compose.waitForIdle()
+        assertEquals(light, background)
+        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithContentDescription("Menu").performClick()
+        compose.onNodeWithText("Voice").performClick()
+        compose.onNodeWithText("Choose a voice").assertIsDisplayed()
+    }
+
+    @Test fun theActivityStarts() {
+        val activity = Robolectric.buildActivity(MainActivity::class.java).setup()
+        activity.pause().stop().destroy()
+    }
+
     @Test fun menuOpensAbout() {
         startApp()
         compose.onNodeWithContentDescription("Menu").performClick()
@@ -110,7 +149,7 @@ class FlowTest {
         val engine = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance())
         if (speaker.state != SpeechState.Ready) engine.onInitListener.onInit(TextToSpeech.SUCCESS)
         assertEquals(SpeechState.Ready, speaker.state)
-        compose.setContent { ItalianCardsTheme { ItalianCardsApp(course, speaker) } }
+        compose.setContent { ItalianCardsTheme { ItalianCardsApp(course, speaker, AppSettings(context)) } }
         compose.onNodeWithText("Core verbs").performClick()
         swipeOn()
         compose.onAllNodesWithText("Listen")[0].performClick()
