@@ -1,0 +1,4 @@
+<resources>
+    <color name="icon_background">#2F5D46</color>
+    <style name="Theme.ItalianCards" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

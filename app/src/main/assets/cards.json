@@ -1,0 +1,2815 @@
+{
+  "modules": [
+    {
+      "id": 1,
+      "title": "Foundations",
+      "summary": "Sounds, nouns, articles, pronouns",
+      "topics": [
+        {
+          "id": "m1-1",
+          "lesson": 1,
+          "title": "Hard and soft C and G",
+          "body": "C and G are hard before *a*, *o*, *u* and soft before *e*, *i*.",
+          "rows": [
+            [
+              "ca, co, cu",
+              "k, as in cat"
+            ],
+            [
+              "ce, ci",
+              "ch, as in cheese"
+            ],
+            [
+              "ga, go, gu",
+              "g, as in go"
+            ],
+            [
+              "ge, gi",
+              "j, as in jam"
+            ]
+          ],
+          "note": "An h makes them hard again: *che*, *chi*, *ghiaccio*.",
+          "examples": [
+            {
+              "italian": "La *casa* è grande.",
+              "english": "The house is big.",
+              "why": "C before a is hard, like k."
+            },
+            {
+              "italian": "La *cena* è pronta.",
+              "english": "Dinner is ready.",
+              "why": "C before e is soft, like ch."
+            },
+            {
+              "italian": "Vorrei un *gelato*.",
+              "english": "I would like an ice cream.",
+              "why": "G before e is soft, like j."
+            }
+          ]
+        },
+        {
+          "id": "m1-2",
+          "lesson": 1,
+          "title": "GL, GN and silent H",
+          "body": "Three spellings that don't sound the way they look.",
+          "rows": [
+            [
+              "gli",
+              "like lli in million"
+            ],
+            [
+              "gn",
+              "like ny in canyon"
+            ],
+            [
+              "h",
+              "always silent"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Gli *gnocchi* sono buoni.",
+              "english": "The gnocchi are good.",
+              "why": "GN sounds like ny."
+            },
+            {
+              "italian": "Dov'è il *bagno*?",
+              "english": "Where is the bathroom?",
+              "why": "GN again: ba-nyo."
+            },
+            {
+              "italian": "*Hanno* una casa al mare.",
+              "english": "They have a house by the sea.",
+              "why": "The h in hanno is silent."
+            }
+          ]
+        },
+        {
+          "id": "m1-3",
+          "lesson": 1,
+          "title": "Double consonants",
+          "body": "Hold a double consonant longer. It can change the meaning.",
+          "rows": [
+            [
+              "pala",
+              "shovel"
+            ],
+            [
+              "palla",
+              "ball"
+            ],
+            [
+              "nono",
+              "ninth"
+            ],
+            [
+              "nonno",
+              "grandfather"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Il *nonno* legge il giornale.",
+              "english": "Grandfather reads the newspaper.",
+              "why": "Double n: hold it. With one n, nono means ninth."
+            },
+            {
+              "italian": "Il bambino ha una *palla*.",
+              "english": "The child has a ball.",
+              "why": "Double l. With one l, pala means shovel."
+            },
+            {
+              "italian": "Abito al *nono* piano.",
+              "english": "I live on the ninth floor.",
+              "why": "Single n: keep it short."
+            }
+          ]
+        },
+        {
+          "id": "m1-4",
+          "lesson": 1,
+          "title": "Where the stress falls",
+          "body": "Most words are stressed on the *second-to-last* syllable. A written accent means the stress is on the last one.",
+          "rows": [
+            [
+              "ra-GAZ-zo",
+              "boy"
+            ],
+            [
+              "bel-LIS-si-mo",
+              "very beautiful (an exception)"
+            ],
+            [
+              "cit-TÀ",
+              "city"
+            ],
+            [
+              "caf-FÈ",
+              "coffee"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Il *ragazzo* è italiano.",
+              "english": "The boy is Italian.",
+              "why": "Stress on the second-to-last syllable: ra-GAZ-zo."
+            },
+            {
+              "italian": "La *città* è bella.",
+              "english": "The city is beautiful.",
+              "why": "The written accent puts the stress at the end."
+            },
+            {
+              "italian": "Prendo un *caffè*.",
+              "english": "I'll have a coffee.",
+              "why": "Stress at the end again: caf-FÈ."
+            }
+          ]
+        },
+        {
+          "id": "m1-5",
+          "lesson": 2,
+          "title": "Noun endings",
+          "body": "Every noun is masculine or feminine. The ending usually tells you which, and how to make the plural.",
+          "rows": [
+            [
+              "-o → -i",
+              "libro → libri",
+              "usually masculine"
+            ],
+            [
+              "-a → -e",
+              "casa → case",
+              "usually feminine"
+            ],
+            [
+              "-e → -i",
+              "notte → notti",
+              "either"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "I *libri* sono sul tavolo.",
+              "english": "The books are on the table.",
+              "why": "Masculine: libro becomes libri."
+            },
+            {
+              "italian": "Le *case* sono vecchie.",
+              "english": "The houses are old.",
+              "why": "Feminine: casa becomes case."
+            },
+            {
+              "italian": "Le *notti* sono fredde.",
+              "english": "The nights are cold.",
+              "why": "Nouns in -e take -i: notte becomes notti."
+            }
+          ]
+        },
+        {
+          "id": "m1-6",
+          "lesson": 2,
+          "title": "Nouns that break the pattern",
+          "body": "Some endings mislead you, so learn each noun *with its article*.",
+          "rows": [
+            [
+              "il problema",
+              "masculine, ends in -a"
+            ],
+            [
+              "i problemi",
+              "plural"
+            ],
+            [
+              "la mano",
+              "feminine, ends in -o"
+            ],
+            [
+              "le mani",
+              "plural"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Abbiamo *un problema*.",
+              "english": "We have a problem.",
+              "why": "Problema is masculine: un, not una."
+            },
+            {
+              "italian": "*La mano* è fredda.",
+              "english": "The hand is cold.",
+              "why": "Mano is feminine, so fredda."
+            },
+            {
+              "italian": "Ho *le mani* fredde.",
+              "english": "My hands are cold.",
+              "why": "The plural of la mano is le mani."
+            }
+          ]
+        },
+        {
+          "id": "m1-7",
+          "lesson": 2,
+          "title": "Nouns that never change",
+          "body": "Nouns ending in an accented vowel or a consonant are the same in the plural. Only the article changes.",
+          "rows": [
+            [
+              "la città",
+              "le città"
+            ],
+            [
+              "il caffè",
+              "i caffè"
+            ],
+            [
+              "l'università",
+              "le università"
+            ],
+            [
+              "il film",
+              "i film"
+            ],
+            [
+              "lo sport",
+              "gli sport"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Due *caffè*, per favore.",
+              "english": "Two coffees, please.",
+              "why": "Caffè never changes."
+            },
+            {
+              "italian": "Roma e Firenze sono due *città* bellissime.",
+              "english": "Rome and Florence are two beautiful cities.",
+              "why": "Città stays the same. The adjective shows the plural."
+            },
+            {
+              "italian": "Questa settimana ho visto due *film*.",
+              "english": "This week I saw two films.",
+              "why": "Film stays the same in the plural."
+            }
+          ]
+        },
+        {
+          "id": "m1-8",
+          "lesson": 3,
+          "title": "The: definite articles",
+          "body": "The article depends on gender and on the *first sound* of the next word.",
+          "rows": [
+            [
+              "il → i",
+              "most consonants",
+              "il libro"
+            ],
+            [
+              "lo → gli",
+              "s + consonant, z, gn, ps",
+              "lo zaino"
+            ],
+            [
+              "l' → gli",
+              "vowel, masculine",
+              "l'amico"
+            ],
+            [
+              "la → le",
+              "consonant, feminine",
+              "la casa"
+            ],
+            [
+              "l' → le",
+              "vowel, feminine",
+              "l'amica"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Lo studente* legge.",
+              "english": "The student is reading.",
+              "why": "Studente starts with s + consonant: lo."
+            },
+            {
+              "italian": "*Gli amici* arrivano alle otto.",
+              "english": "The friends arrive at eight.",
+              "why": "Masculine plural before a vowel: gli. It never shortens."
+            },
+            {
+              "italian": "*L'acqua* è fredda.",
+              "english": "The water is cold.",
+              "why": "La becomes l' before a vowel."
+            }
+          ]
+        },
+        {
+          "id": "m1-9",
+          "lesson": 3,
+          "title": "A, an: indefinite articles",
+          "body": "Only the feminine takes an apostrophe before a vowel.",
+          "rows": [
+            [
+              "un",
+              "most masculine nouns",
+              "un amico"
+            ],
+            [
+              "uno",
+              "s + consonant, z, gn, ps",
+              "uno zaino"
+            ],
+            [
+              "una",
+              "feminine, consonant",
+              "una casa"
+            ],
+            [
+              "un'",
+              "feminine, vowel",
+              "un'amica"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Marco è *un amico*.",
+              "english": "Marco is a friend.",
+              "why": "Masculine: no apostrophe."
+            },
+            {
+              "italian": "Sara è *un'amica*.",
+              "english": "Sara is a friend.",
+              "why": "Feminine before a vowel: apostrophe."
+            },
+            {
+              "italian": "Compro *uno zaino* nuovo.",
+              "english": "I'm buying a new backpack.",
+              "why": "Uno before z."
+            }
+          ]
+        },
+        {
+          "id": "m1-10",
+          "lesson": 4,
+          "title": "Subject pronouns",
+          "body": "Italian usually drops the pronoun, because the verb ending already shows who it is.",
+          "rows": [
+            [
+              "io",
+              "I"
+            ],
+            [
+              "tu",
+              "you, informal"
+            ],
+            [
+              "lui, lei",
+              "he, she"
+            ],
+            [
+              "Lei",
+              "you, formal"
+            ],
+            [
+              "noi",
+              "we"
+            ],
+            [
+              "voi",
+              "you, plural"
+            ],
+            [
+              "loro",
+              "they"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Parlo* italiano.",
+              "english": "I speak Italian.",
+              "why": "The -o already means I, so io isn't needed."
+            },
+            {
+              "italian": "*Lei* parla e *lui* ascolta.",
+              "english": "She talks and he listens.",
+              "why": "Keep the pronoun to make a contrast."
+            },
+            {
+              "italian": "*Lei* è italiana, signora?",
+              "english": "Are you Italian, madam?",
+              "why": "Formal you is Lei, with the lei verb form."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Core verbs",
+      "summary": "Present tense, stare + gerund",
+      "topics": [
+        {
+          "id": "m2-1",
+          "lesson": 5,
+          "title": "Essere: to be",
+          "body": "Use *essere* for who you are, what you are like and where you are.",
+          "rows": [
+            [
+              "io",
+              "sono"
+            ],
+            [
+              "tu",
+              "sei"
+            ],
+            [
+              "lui, lei",
+              "è"
+            ],
+            [
+              "noi",
+              "siamo"
+            ],
+            [
+              "voi",
+              "siete"
+            ],
+            [
+              "loro",
+              "sono"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Sono* americano.",
+              "english": "I am American.",
+              "why": "Io and loro share the form sono."
+            },
+            {
+              "italian": "*Siamo* a casa.",
+              "english": "We are at home.",
+              "why": "Noi: siamo."
+            },
+            {
+              "italian": "Ragazzi, *siete* stanchi?",
+              "english": "Guys, are you tired?",
+              "why": "Talking to several people: siete."
+            }
+          ]
+        },
+        {
+          "id": "m2-2",
+          "lesson": 5,
+          "title": "Avere: to have",
+          "body": "The *h* is silent in ho, hai, ha and hanno.",
+          "rows": [
+            [
+              "io",
+              "ho"
+            ],
+            [
+              "tu",
+              "hai"
+            ],
+            [
+              "lui, lei",
+              "ha"
+            ],
+            [
+              "noi",
+              "abbiamo"
+            ],
+            [
+              "voi",
+              "avete"
+            ],
+            [
+              "loro",
+              "hanno"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Ho* due fratelli.",
+              "english": "I have two brothers.",
+              "why": "Io: ho, said like o."
+            },
+            {
+              "italian": "*Avete* tempo?",
+              "english": "Do you have time?",
+              "why": "Voi: avete."
+            },
+            {
+              "italian": "*Hanno* una macchina rossa.",
+              "english": "They have a red car.",
+              "why": "Loro: hanno, with a silent h."
+            }
+          ]
+        },
+        {
+          "id": "m2-3",
+          "lesson": 5,
+          "title": "Avere for feelings and age",
+          "body": "Italian *has* hunger, cold and years. Don't use essere here.",
+          "rows": [
+            [
+              "ho fame",
+              "I'm hungry"
+            ],
+            [
+              "ho sete",
+              "I'm thirsty"
+            ],
+            [
+              "ho freddo",
+              "I'm cold"
+            ],
+            [
+              "ho caldo",
+              "I'm hot"
+            ],
+            [
+              "ho paura",
+              "I'm afraid"
+            ],
+            [
+              "ho sonno",
+              "I'm sleepy"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Ho fame*, mangiamo!",
+              "english": "I'm hungry, let's eat!",
+              "why": "Literally: I have hunger."
+            },
+            {
+              "italian": "*Hai freddo*?",
+              "english": "Are you cold?",
+              "why": "Hai freddo, not sei freddo."
+            },
+            {
+              "italian": "Mio figlio *ha dieci anni*.",
+              "english": "My son is ten.",
+              "why": "Age uses avere."
+            }
+          ]
+        },
+        {
+          "id": "m2-4",
+          "lesson": 6,
+          "title": "Verbs in -are: parlare",
+          "body": "Drop *-are* and add the endings.",
+          "rows": [
+            [
+              "io",
+              "parlo"
+            ],
+            [
+              "tu",
+              "parli"
+            ],
+            [
+              "lui, lei",
+              "parla"
+            ],
+            [
+              "noi",
+              "parliamo"
+            ],
+            [
+              "voi",
+              "parlate"
+            ],
+            [
+              "loro",
+              "parlano"
+            ]
+          ],
+          "note": "Also: mangiare, lavorare, abitare, ascoltare, comprare.",
+          "examples": [
+            {
+              "italian": "*Abito* in centro.",
+              "english": "I live in the centre.",
+              "why": "Abitare: io ends in -o."
+            },
+            {
+              "italian": "*Lavoriamo* anche il sabato.",
+              "english": "We work on Saturdays too.",
+              "why": "Noi always ends in -iamo."
+            },
+            {
+              "italian": "*Ascoltano* la musica.",
+              "english": "They are listening to music.",
+              "why": "Loro ends in -ano for -are verbs."
+            }
+          ]
+        },
+        {
+          "id": "m2-5",
+          "lesson": 6,
+          "title": "Verbs in -ere: leggere",
+          "body": "Drop *-ere* and add the endings.",
+          "rows": [
+            [
+              "io",
+              "leggo"
+            ],
+            [
+              "tu",
+              "leggi"
+            ],
+            [
+              "lui, lei",
+              "legge"
+            ],
+            [
+              "noi",
+              "leggiamo"
+            ],
+            [
+              "voi",
+              "leggete"
+            ],
+            [
+              "loro",
+              "leggono"
+            ]
+          ],
+          "note": "Also: vedere, scrivere, prendere, vivere, chiudere.",
+          "examples": [
+            {
+              "italian": "*Leggo* un libro.",
+              "english": "I'm reading a book.",
+              "why": "Io ends in -o."
+            },
+            {
+              "italian": "*Prendi* l'autobus?",
+              "english": "Are you taking the bus?",
+              "why": "Tu always ends in -i."
+            },
+            {
+              "italian": "*Vivono* a Roma.",
+              "english": "They live in Rome.",
+              "why": "Loro ends in -ono for -ere verbs."
+            }
+          ]
+        },
+        {
+          "id": "m2-6",
+          "lesson": 6,
+          "title": "Verbs in -ire: dormire",
+          "body": "Drop *-ire* and add the endings.",
+          "rows": [
+            [
+              "io",
+              "dormo"
+            ],
+            [
+              "tu",
+              "dormi"
+            ],
+            [
+              "lui, lei",
+              "dorme"
+            ],
+            [
+              "noi",
+              "dormiamo"
+            ],
+            [
+              "voi",
+              "dormite"
+            ],
+            [
+              "loro",
+              "dormono"
+            ]
+          ],
+          "note": "Also: partire, sentire, aprire, seguire.",
+          "examples": [
+            {
+              "italian": "*Dormo* otto ore.",
+              "english": "I sleep eight hours.",
+              "why": "Io ends in -o."
+            },
+            {
+              "italian": "Il treno *parte* alle nove.",
+              "english": "The train leaves at nine.",
+              "why": "Partire: lui, lei ends in -e."
+            },
+            {
+              "italian": "*Sentite* la musica?",
+              "english": "Can you hear the music?",
+              "why": "Voi ends in -ite."
+            }
+          ]
+        },
+        {
+          "id": "m2-7",
+          "lesson": 6,
+          "title": "Verbs in -ire with -isc-: capire",
+          "body": "Some -ire verbs add *-isc-*, but never with noi and voi.",
+          "rows": [
+            [
+              "io",
+              "capisco"
+            ],
+            [
+              "tu",
+              "capisci"
+            ],
+            [
+              "lui, lei",
+              "capisce"
+            ],
+            [
+              "noi",
+              "capiamo"
+            ],
+            [
+              "voi",
+              "capite"
+            ],
+            [
+              "loro",
+              "capiscono"
+            ]
+          ],
+          "note": "Also: finire, preferire, pulire.",
+          "examples": [
+            {
+              "italian": "Non *capisco*.",
+              "english": "I don't understand.",
+              "why": "Io takes -isc-."
+            },
+            {
+              "italian": "*Preferisci* il tè o il caffè?",
+              "english": "Do you prefer tea or coffee?",
+              "why": "Tu takes -isc-."
+            },
+            {
+              "italian": "*Finiamo* alle cinque.",
+              "english": "We finish at five.",
+              "why": "Noi never takes -isc-."
+            }
+          ]
+        },
+        {
+          "id": "m2-8",
+          "lesson": 7,
+          "title": "Andare and venire",
+          "body": "To go and to come. Both are irregular except with noi and voi.",
+          "rows": [
+            [
+              "io",
+              "vado",
+              "vengo"
+            ],
+            [
+              "tu",
+              "vai",
+              "vieni"
+            ],
+            [
+              "lui, lei",
+              "va",
+              "viene"
+            ],
+            [
+              "noi",
+              "andiamo",
+              "veniamo"
+            ],
+            [
+              "voi",
+              "andate",
+              "venite"
+            ],
+            [
+              "loro",
+              "vanno",
+              "vengono"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Vado* al lavoro in treno.",
+              "english": "I go to work by train.",
+              "why": "Andare: vado."
+            },
+            {
+              "italian": "*Vieni* con noi?",
+              "english": "Are you coming with us?",
+              "why": "Venire: tu vieni."
+            },
+            {
+              "italian": "*Vengono* a cena stasera.",
+              "english": "They are coming to dinner tonight.",
+              "why": "The -g- returns with loro: vengono."
+            }
+          ]
+        },
+        {
+          "id": "m2-9",
+          "lesson": 7,
+          "title": "Fare and dare",
+          "body": "To do or make, and to give.",
+          "rows": [
+            [
+              "io",
+              "faccio",
+              "do"
+            ],
+            [
+              "tu",
+              "fai",
+              "dai"
+            ],
+            [
+              "lui, lei",
+              "fa",
+              "dà"
+            ],
+            [
+              "noi",
+              "facciamo",
+              "diamo"
+            ],
+            [
+              "voi",
+              "fate",
+              "date"
+            ],
+            [
+              "loro",
+              "fanno",
+              "danno"
+            ]
+          ],
+          "note": "*Dà* has an accent to tell it apart from da (from).",
+          "examples": [
+            {
+              "italian": "*Faccio* la spesa il sabato.",
+              "english": "I do the shopping on Saturdays.",
+              "why": "Fare la spesa: to do the food shopping."
+            },
+            {
+              "italian": "Che cosa *fate* domani?",
+              "english": "What are you doing tomorrow?",
+              "why": "Voi: fate."
+            },
+            {
+              "italian": "Ti *do* il mio numero.",
+              "english": "I'll give you my number.",
+              "why": "Dare: io do."
+            }
+          ]
+        },
+        {
+          "id": "m2-10",
+          "lesson": 7,
+          "title": "Uscire and stare",
+          "body": "To go out, and to stay or to be doing.",
+          "rows": [
+            [
+              "io",
+              "esco",
+              "sto"
+            ],
+            [
+              "tu",
+              "esci",
+              "stai"
+            ],
+            [
+              "lui, lei",
+              "esce",
+              "sta"
+            ],
+            [
+              "noi",
+              "usciamo",
+              "stiamo"
+            ],
+            [
+              "voi",
+              "uscite",
+              "state"
+            ],
+            [
+              "loro",
+              "escono",
+              "stanno"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Esco* alle otto.",
+              "english": "I go out at eight.",
+              "why": "Uscire changes u to e: esco."
+            },
+            {
+              "italian": "*Usciamo* stasera?",
+              "english": "Shall we go out tonight?",
+              "why": "Noi keeps the u: usciamo."
+            },
+            {
+              "italian": "I bambini *stanno* bene.",
+              "english": "The children are well.",
+              "why": "Stare is used for how you are."
+            }
+          ]
+        },
+        {
+          "id": "m2-11",
+          "lesson": 8,
+          "title": "Happening now: stare + gerund",
+          "body": "Conjugate *stare*, then add the gerund, which never changes.",
+          "rows": [
+            [
+              "-are → -ando",
+              "parlando"
+            ],
+            [
+              "-ere → -endo",
+              "leggendo"
+            ],
+            [
+              "-ire → -endo",
+              "dormendo"
+            ]
+          ],
+          "note": "For habits and plans, use the simple present instead.",
+          "examples": [
+            {
+              "italian": "*Sto mangiando*.",
+              "english": "I'm eating.",
+              "why": "Mangiare: mangiando."
+            },
+            {
+              "italian": "La bambina *sta dormendo*.",
+              "english": "The little girl is sleeping.",
+              "why": "Dormire: dormendo. The gerund doesn't agree."
+            },
+            {
+              "italian": "*Stanno scrivendo* una lettera.",
+              "english": "They are writing a letter.",
+              "why": "Scrivere: scrivendo."
+            }
+          ]
+        },
+        {
+          "id": "m2-12",
+          "lesson": 8,
+          "title": "Irregular gerunds",
+          "body": "Three common verbs use a longer stem.",
+          "rows": [
+            [
+              "fare",
+              "facendo"
+            ],
+            [
+              "bere",
+              "bevendo"
+            ],
+            [
+              "dire",
+              "dicendo"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Che cosa *state facendo*?",
+              "english": "What are you all doing?",
+              "why": "Fare: facendo."
+            },
+            {
+              "italian": "*Sto bevendo* un caffè.",
+              "english": "I'm drinking a coffee.",
+              "why": "Bere: bevendo."
+            },
+            {
+              "italian": "Che cosa *stai dicendo*?",
+              "english": "What are you saying?",
+              "why": "Dire: dicendo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Description",
+      "summary": "Adjectives, colours, possessives",
+      "topics": [
+        {
+          "id": "m3-1",
+          "lesson": 9,
+          "title": "Adjectives in -o",
+          "body": "Four forms, matching the noun in *gender and number*.",
+          "rows": [
+            [
+              "",
+              "masculine",
+              "feminine"
+            ],
+            [
+              "one",
+              "alto",
+              "alta"
+            ],
+            [
+              "several",
+              "alti",
+              "alte"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Sara è *alta*.",
+              "english": "Sara is tall.",
+              "why": "Feminine singular: -a."
+            },
+            {
+              "italian": "Le mie amiche sono *simpatiche*.",
+              "english": "My friends are nice.",
+              "why": "Feminine plural: -e. The h keeps the hard sound."
+            },
+            {
+              "italian": "I ragazzi sono *alti*.",
+              "english": "The boys are tall.",
+              "why": "Masculine plural: -i."
+            }
+          ]
+        },
+        {
+          "id": "m3-2",
+          "lesson": 9,
+          "title": "Adjectives in -e",
+          "body": "Only two forms. Masculine and feminine are the same.",
+          "rows": [
+            [
+              "one",
+              "intelligente"
+            ],
+            [
+              "several",
+              "intelligenti"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Anna è una ragazza *intelligente*.",
+              "english": "Anna is an intelligent girl.",
+              "why": "Singular: -e, masculine or feminine."
+            },
+            {
+              "italian": "Le case sono *grandi*.",
+              "english": "The houses are big.",
+              "why": "Feminine plural is still -i, not -e."
+            },
+            {
+              "italian": "I tuoi amici sono *gentili*.",
+              "english": "Your friends are kind.",
+              "why": "Masculine plural: -i."
+            }
+          ]
+        },
+        {
+          "id": "m3-3",
+          "lesson": 9,
+          "title": "Mixed groups",
+          "body": "One man in the group is enough to make the adjective *masculine plural*.",
+          "rows": [
+            [
+              "all men",
+              "stanchi"
+            ],
+            [
+              "mixed",
+              "stanchi"
+            ],
+            [
+              "all women",
+              "stanche"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Marco e Sara sono *stanchi*.",
+              "english": "Marco and Sara are tired.",
+              "why": "Mixed group: -i."
+            },
+            {
+              "italian": "Sara e Anna sono *stanche*.",
+              "english": "Sara and Anna are tired.",
+              "why": "All women: -e."
+            },
+            {
+              "italian": "Mio fratello e le mie sorelle sono *alti*.",
+              "english": "My brother and my sisters are tall.",
+              "why": "One brother makes the group masculine."
+            }
+          ]
+        },
+        {
+          "id": "m3-4",
+          "lesson": 9,
+          "title": "Before or after the noun?",
+          "body": "Adjectives normally come *after* the noun. A few short, common ones often come before.",
+          "rows": [
+            [
+              "after",
+              "rosso, italiano, interessante"
+            ],
+            [
+              "often before",
+              "bello, brutto, grande, piccolo, giovane, vecchio, buono, cattivo"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Ho una macchina *rossa*.",
+              "english": "I have a red car.",
+              "why": "Colours always follow the noun."
+            },
+            {
+              "italian": "Abitano in una *piccola* casa.",
+              "english": "They live in a small house.",
+              "why": "Piccolo often comes first."
+            },
+            {
+              "italian": "È un libro *interessante*.",
+              "english": "It's an interesting book.",
+              "why": "The usual place: after the noun."
+            }
+          ]
+        },
+        {
+          "id": "m3-5",
+          "lesson": 9,
+          "title": "Bello before a noun",
+          "body": "Before a noun, *bello* copies the endings of il, lo, la.",
+          "rows": [
+            [
+              "il",
+              "bel giardino"
+            ],
+            [
+              "lo",
+              "bello specchio"
+            ],
+            [
+              "l'",
+              "bell'albero"
+            ],
+            [
+              "la",
+              "bella casa"
+            ],
+            [
+              "i",
+              "bei fiori"
+            ],
+            [
+              "gli",
+              "begli occhi"
+            ],
+            [
+              "le",
+              "belle case"
+            ]
+          ],
+          "note": "After essere it behaves normally: il giardino è bello.",
+          "examples": [
+            {
+              "italian": "Avete un *bel* giardino.",
+              "english": "You have a lovely garden.",
+              "why": "Il giardino: bel giardino."
+            },
+            {
+              "italian": "Hai dei *begli* occhi.",
+              "english": "You have beautiful eyes.",
+              "why": "Gli occhi: begli occhi."
+            },
+            {
+              "italian": "Che *bei* fiori!",
+              "english": "What lovely flowers!",
+              "why": "I fiori: bei fiori."
+            }
+          ]
+        },
+        {
+          "id": "m3-6",
+          "lesson": 9,
+          "title": "Buono before a noun",
+          "body": "In the singular, *buono* copies un, uno, una.",
+          "rows": [
+            [
+              "un",
+              "buon amico"
+            ],
+            [
+              "uno",
+              "buono studente"
+            ],
+            [
+              "una",
+              "buona idea"
+            ],
+            [
+              "un'",
+              "buon'amica"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Marco è un *buon* amico.",
+              "english": "Marco is a good friend.",
+              "why": "Un amico: buon amico."
+            },
+            {
+              "italian": "Luca è un *buono* studente.",
+              "english": "Luca is a good student.",
+              "why": "Uno studente: buono studente."
+            },
+            {
+              "italian": "È una *buona* idea.",
+              "english": "It's a good idea.",
+              "why": "Feminine: buona. The form buon'idea also exists."
+            }
+          ]
+        },
+        {
+          "id": "m3-7",
+          "lesson": 10,
+          "title": "Colours",
+          "body": "Most colours agree like other adjectives. *Blu*, *rosa* and *viola* never change.",
+          "rows": [
+            [
+              "four forms",
+              "rosso, nero, bianco, giallo, azzurro, grigio"
+            ],
+            [
+              "two forms",
+              "verde, verdi"
+            ],
+            [
+              "never change",
+              "blu, rosa, viola"
+            ]
+          ],
+          "note": "Arancione is often left unchanged too, though you will also see arancioni.",
+          "examples": [
+            {
+              "italian": "Le scarpe *blu* sono nuove.",
+              "english": "The blue shoes are new.",
+              "why": "Blu never changes."
+            },
+            {
+              "italian": "I fiori sono *bianchi*.",
+              "english": "The flowers are white.",
+              "why": "Bianco agrees, and adds h: bianchi."
+            },
+            {
+              "italian": "Ho comprato due borse *rosa*.",
+              "english": "I bought two pink bags.",
+              "why": "Rosa never changes."
+            }
+          ]
+        },
+        {
+          "id": "m3-8",
+          "lesson": 10,
+          "title": "Nationalities and jobs",
+          "body": "No capital letter, and no article after essere.",
+          "rows": [
+            [
+              "-o, four forms",
+              "italiano, americano, messicano"
+            ],
+            [
+              "-e, two forms",
+              "francese, inglese, cinese"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Le studentesse sono *francesi*.",
+              "english": "The students are French.",
+              "why": "Francese: plural in -i for everyone."
+            },
+            {
+              "italian": "Maria è *messicana*.",
+              "english": "Maria is Mexican.",
+              "why": "Feminine singular: -a, small m."
+            },
+            {
+              "italian": "Anna è *studentessa*.",
+              "english": "Anna is a student.",
+              "why": "No article before the job."
+            }
+          ]
+        },
+        {
+          "id": "m3-9",
+          "lesson": 10,
+          "title": "Plurals of words in -co",
+          "body": "The feminine always adds h: *-che*. The masculine is either -chi or -ci.",
+          "rows": [
+            [
+              "stanco",
+              "stanchi",
+              "stanche"
+            ],
+            [
+              "bianco",
+              "bianchi",
+              "bianche"
+            ],
+            [
+              "simpatico",
+              "simpatici",
+              "simpatiche"
+            ],
+            [
+              "medico",
+              "medici",
+              ""
+            ]
+          ],
+          "note": "*Simpatico* means nice. Sympathetic is comprensivo.",
+          "examples": [
+            {
+              "italian": "I bambini sono *stanchi*.",
+              "english": "The children are tired.",
+              "why": "Short word: -chi."
+            },
+            {
+              "italian": "I tuoi amici sono *simpatici*.",
+              "english": "Your friends are nice.",
+              "why": "Longer words in -ico: usually -ci."
+            },
+            {
+              "italian": "Le tue amiche sono *simpatiche*.",
+              "english": "Your friends are nice.",
+              "why": "Feminine: always -che."
+            }
+          ]
+        },
+        {
+          "id": "m3-10",
+          "lesson": 11,
+          "title": "My, your, his, her",
+          "body": "Possessives agree with *the thing owned*, not the owner, and normally take an article.",
+          "rows": [
+            [
+              "my",
+              "il mio, la mia",
+              "i miei, le mie"
+            ],
+            [
+              "your",
+              "il tuo, la tua",
+              "i tuoi, le tue"
+            ],
+            [
+              "his, her",
+              "il suo, la sua",
+              "i suoi, le sue"
+            ],
+            [
+              "our",
+              "il nostro, la nostra",
+              "i nostri, le nostre"
+            ],
+            [
+              "your (pl.)",
+              "il vostro, la vostra",
+              "i vostri, le vostre"
+            ],
+            [
+              "their",
+              "il loro, la loro",
+              "i loro, le loro"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Il mio* libro è nuovo.",
+              "english": "My book is new.",
+              "why": "Libro is masculine: il mio."
+            },
+            {
+              "italian": "*La tua* casa è bella.",
+              "english": "Your house is beautiful.",
+              "why": "Casa is feminine: la tua."
+            },
+            {
+              "italian": "*I suoi* amici sono italiani.",
+              "english": "His friends are Italian.",
+              "why": "Could also mean her friends: it agrees with amici."
+            }
+          ]
+        },
+        {
+          "id": "m3-11",
+          "lesson": 11,
+          "title": "Possessives with family",
+          "body": "Drop the article with *one* family member. Keep it for everything else.",
+          "rows": [
+            [
+              "one relative",
+              "mia madre"
+            ],
+            [
+              "several",
+              "i miei fratelli"
+            ],
+            [
+              "with loro",
+              "il loro padre"
+            ],
+            [
+              "with adjective",
+              "il mio vecchio zio"
+            ],
+            [
+              "diminutive",
+              "il mio fratellino"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Mia madre* lavora a Roma.",
+              "english": "My mother works in Rome.",
+              "why": "One relative: no article."
+            },
+            {
+              "italian": "*I miei fratelli* sono alti.",
+              "english": "My brothers are tall.",
+              "why": "Plural: the article returns."
+            },
+            {
+              "italian": "*Il loro padre* è medico.",
+              "english": "Their father is a doctor.",
+              "why": "Loro always keeps the article."
+            }
+          ]
+        },
+        {
+          "id": "m3-12",
+          "lesson": 11,
+          "title": "Suo or loro?",
+          "body": "*Suo* has one owner. *Loro* has several, and never changes.",
+          "rows": [
+            [
+              "one owner",
+              "il suo, la sua, i suoi, le sue"
+            ],
+            [
+              "several owners",
+              "il loro, la loro, i loro, le loro"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Marco cerca *le sue* chiavi.",
+              "english": "Marco is looking for his keys.",
+              "why": "One owner: le sue."
+            },
+            {
+              "italian": "Marco e Anna cercano *le loro* chiavi.",
+              "english": "Marco and Anna are looking for their keys.",
+              "why": "Two owners: le loro."
+            },
+            {
+              "italian": "Il tuo libro è interessante, ma *il mio* è noioso.",
+              "english": "Your book is interesting, but mine is boring.",
+              "why": "The noun can go. The article stays."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Numbers and everyday",
+      "summary": "Numbers, time, expressions",
+      "topics": [
+        {
+          "id": "m4-1",
+          "lesson": 12,
+          "title": "Numbers 1 to 20",
+          "body": "Watch the switch after sixteen: *sedici*, then *diciassette*.",
+          "rows": [
+            [
+              "1–5",
+              "uno, due, tre, quattro, cinque"
+            ],
+            [
+              "6–10",
+              "sei, sette, otto, nove, dieci"
+            ],
+            [
+              "11–16",
+              "undici, dodici, tredici, quattordici, quindici, sedici"
+            ],
+            [
+              "17–20",
+              "diciassette, diciotto, diciannove, venti"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Abito al numero *undici*.",
+              "english": "I live at number eleven.",
+              "why": "Undici: the ten comes last."
+            },
+            {
+              "italian": "La classe ha *diciassette* studenti.",
+              "english": "The class has seventeen students.",
+              "why": "From seventeen on, the ten comes first."
+            },
+            {
+              "italian": "Costa *sedici* euro.",
+              "english": "It costs sixteen euros.",
+              "why": "Euro never changes in the plural."
+            }
+          ]
+        },
+        {
+          "id": "m4-2",
+          "lesson": 12,
+          "title": "Bigger numbers",
+          "body": "Write them as *one word*. Drop the vowel of the ten before uno and otto.",
+          "rows": [
+            [
+              "21, 28",
+              "ventuno, ventotto"
+            ],
+            [
+              "23",
+              "ventitré"
+            ],
+            [
+              "30, 40, 50",
+              "trenta, quaranta, cinquanta"
+            ],
+            [
+              "60, 70",
+              "sessanta, settanta"
+            ],
+            [
+              "80, 90",
+              "ottanta, novanta"
+            ],
+            [
+              "100, 200",
+              "cento, duecento"
+            ],
+            [
+              "1000, 2000",
+              "mille, duemila"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Mia sorella ha *ventotto* anni.",
+              "english": "My sister is twenty-eight.",
+              "why": "Venti + otto loses the i."
+            },
+            {
+              "italian": "Ci sono *ventitré* studenti.",
+              "english": "There are twenty-three students.",
+              "why": "Tre takes an accent at the end."
+            },
+            {
+              "italian": "La bicicletta costa *duemila* euro.",
+              "english": "The bicycle costs two thousand euros.",
+              "why": "Mille becomes -mila."
+            }
+          ]
+        },
+        {
+          "id": "m4-3",
+          "lesson": 12,
+          "title": "There is, there are",
+          "body": "*C'è* for one, *ci sono* for several.",
+          "rows": [
+            [
+              "there is",
+              "c'è"
+            ],
+            [
+              "there are",
+              "ci sono"
+            ],
+            [
+              "there isn't",
+              "non c'è"
+            ],
+            [
+              "there aren't",
+              "non ci sono"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*C'è* un problema.",
+              "english": "There is a problem.",
+              "why": "One thing: c'è."
+            },
+            {
+              "italian": "*Ci sono* due problemi.",
+              "english": "There are two problems.",
+              "why": "Several: ci sono."
+            },
+            {
+              "italian": "*Non c'è* latte in frigo.",
+              "english": "There is no milk in the fridge.",
+              "why": "Non goes in front: non c'è."
+            }
+          ]
+        },
+        {
+          "id": "m4-4",
+          "lesson": 13,
+          "title": "Days of the week",
+          "body": "No article for one day. *Article* for every week.",
+          "rows": [
+            [
+              "lunedì",
+              "Monday"
+            ],
+            [
+              "martedì",
+              "Tuesday"
+            ],
+            [
+              "mercoledì",
+              "Wednesday"
+            ],
+            [
+              "giovedì",
+              "Thursday"
+            ],
+            [
+              "venerdì",
+              "Friday"
+            ],
+            [
+              "sabato",
+              "Saturday"
+            ],
+            [
+              "domenica",
+              "Sunday"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Lunedì* vado a Milano.",
+              "english": "On Monday I'm going to Milan.",
+              "why": "This Monday only: no article."
+            },
+            {
+              "italian": "*Il lunedì* vado in palestra.",
+              "english": "On Mondays I go to the gym.",
+              "why": "Every Monday: il lunedì."
+            },
+            {
+              "italian": "*La domenica* dormo fino a tardi.",
+              "english": "On Sundays I sleep late.",
+              "why": "Domenica is the only feminine day."
+            }
+          ]
+        },
+        {
+          "id": "m4-5",
+          "lesson": 13,
+          "title": "Dates and seasons",
+          "body": "*Il* + number + month, with no di. Only the first is different: il primo.",
+          "rows": [
+            [
+              "15 March",
+              "il quindici marzo"
+            ],
+            [
+              "1 May",
+              "il primo maggio"
+            ],
+            [
+              "in spring",
+              "in primavera"
+            ],
+            [
+              "in summer",
+              "in estate"
+            ],
+            [
+              "in autumn",
+              "in autunno"
+            ],
+            [
+              "in winter",
+              "in inverno"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Oggi è *il quindici marzo*.",
+              "english": "Today is the fifteenth of March.",
+              "why": "No di before the month."
+            },
+            {
+              "italian": "La festa è *il primo maggio*.",
+              "english": "The holiday is the first of May.",
+              "why": "Il primo, not il uno."
+            },
+            {
+              "italian": "*In estate* andiamo al mare.",
+              "english": "In summer we go to the seaside.",
+              "why": "Seasons take in, with no article."
+            }
+          ]
+        },
+        {
+          "id": "m4-6",
+          "lesson": 13,
+          "title": "Telling the time",
+          "body": "*Sono le* for most hours, *è* for one o'clock, noon and midnight.",
+          "rows": [
+            [
+              "3:00",
+              "sono le tre"
+            ],
+            [
+              "1:00",
+              "è l'una"
+            ],
+            [
+              "3:15",
+              "sono le tre e un quarto"
+            ],
+            [
+              "3:30",
+              "sono le tre e mezza"
+            ],
+            [
+              "3:45",
+              "sono le quattro meno un quarto"
+            ],
+            [
+              "12:00",
+              "è mezzogiorno"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Sono le tre* e mezza.",
+              "english": "It's half past three.",
+              "why": "Half past: e mezza."
+            },
+            {
+              "italian": "*È l'una* e un quarto.",
+              "english": "It's a quarter past one.",
+              "why": "One o'clock is singular: è l'una."
+            },
+            {
+              "italian": "Il film comincia *alle otto*.",
+              "english": "The film starts at eight.",
+              "why": "At a time: alle. At one: all'una."
+            }
+          ]
+        },
+        {
+          "id": "m4-7",
+          "lesson": 14,
+          "title": "Greetings",
+          "body": "Choose *tu* forms with friends and *Lei* forms with strangers.",
+          "rows": [
+            [
+              "",
+              "informal",
+              "formal"
+            ],
+            [
+              "hello",
+              "ciao",
+              "buongiorno, buonasera"
+            ],
+            [
+              "how are you?",
+              "come stai?",
+              "come sta?"
+            ],
+            [
+              "your name?",
+              "come ti chiami?",
+              "come si chiama?"
+            ],
+            [
+              "excuse me",
+              "scusa",
+              "scusi"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Ciao Marco, *come stai*?",
+              "english": "Hi Marco, how are you?",
+              "why": "Friend: tu form, stai."
+            },
+            {
+              "italian": "Buongiorno signora, *come sta*?",
+              "english": "Good morning madam, how are you?",
+              "why": "Stranger: Lei form, sta."
+            },
+            {
+              "italian": "*Mi chiamo* Luca, piacere!",
+              "english": "My name is Luca, nice to meet you!",
+              "why": "Literally: I call myself Luca."
+            }
+          ]
+        },
+        {
+          "id": "m4-8",
+          "lesson": 14,
+          "title": "Everyday expressions",
+          "body": "Short reactions you can use on their own.",
+          "rows": [
+            [
+              "meno male!",
+              "thank goodness!"
+            ],
+            [
+              "che peccato!",
+              "what a shame!"
+            ],
+            [
+              "davvero?",
+              "really?"
+            ],
+            [
+              "magari!",
+              "if only!"
+            ],
+            [
+              "dai!",
+              "come on!"
+            ],
+            [
+              "allora…",
+              "so, well then…"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Meno male che* sei qui!",
+              "english": "Thank goodness you're here!",
+              "why": "Always add che before a full clause."
+            },
+            {
+              "italian": "*Che peccato*, il museo è chiuso.",
+              "english": "What a shame, the museum is closed.",
+              "why": "Che + noun: what a…"
+            },
+            {
+              "italian": "*Davvero*? Che bello!",
+              "english": "Really? How lovely!",
+              "why": "Che + adjective: how…"
+            }
+          ]
+        },
+        {
+          "id": "m4-9",
+          "lesson": 14,
+          "title": "Ordering and asking for help",
+          "body": "*Vorrei* is the polite way to ask for something.",
+          "rows": [
+            [
+              "vorrei…",
+              "I would like…"
+            ],
+            [
+              "prendo…",
+              "I'll have…"
+            ],
+            [
+              "il conto",
+              "the bill"
+            ],
+            [
+              "quant'è?",
+              "how much is it?"
+            ],
+            [
+              "può ripetere?",
+              "can you repeat that?"
+            ],
+            [
+              "non lo so",
+              "I don't know"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Vorrei* un caffè, per favore.",
+              "english": "I would like a coffee, please.",
+              "why": "Politer than voglio."
+            },
+            {
+              "italian": "*Il conto*, per favore.",
+              "english": "The bill, please.",
+              "why": "All you need at the end of a meal."
+            },
+            {
+              "italian": "Scusi, *può ripetere*?",
+              "english": "Excuse me, can you repeat that?",
+              "why": "Scusi and può are both formal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "More grammar",
+      "summary": "Modals, reflexives, perfect tense",
+      "topics": [
+        {
+          "id": "m5-1",
+          "lesson": 15,
+          "title": "Potere and volere",
+          "body": "Can and want. The next verb stays in the *infinitive*.",
+          "rows": [
+            [
+              "io",
+              "posso",
+              "voglio"
+            ],
+            [
+              "tu",
+              "puoi",
+              "vuoi"
+            ],
+            [
+              "lui, lei",
+              "può",
+              "vuole"
+            ],
+            [
+              "noi",
+              "possiamo",
+              "vogliamo"
+            ],
+            [
+              "voi",
+              "potete",
+              "volete"
+            ],
+            [
+              "loro",
+              "possono",
+              "vogliono"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Posso* entrare?",
+              "english": "May I come in?",
+              "why": "Posso + infinitive."
+            },
+            {
+              "italian": "Non *vogliamo* uscire.",
+              "english": "We don't want to go out.",
+              "why": "Non goes before the modal."
+            },
+            {
+              "italian": "*Potete* aspettare?",
+              "english": "Can you wait?",
+              "why": "Voi: potete."
+            }
+          ]
+        },
+        {
+          "id": "m5-2",
+          "lesson": 15,
+          "title": "Dovere and sapere",
+          "body": "Must, and to know or to know how to.",
+          "rows": [
+            [
+              "io",
+              "devo",
+              "so"
+            ],
+            [
+              "tu",
+              "devi",
+              "sai"
+            ],
+            [
+              "lui, lei",
+              "deve",
+              "sa"
+            ],
+            [
+              "noi",
+              "dobbiamo",
+              "sappiamo"
+            ],
+            [
+              "voi",
+              "dovete",
+              "sapete"
+            ],
+            [
+              "loro",
+              "devono",
+              "sanno"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Devo* lavorare domani.",
+              "english": "I have to work tomorrow.",
+              "why": "Devo + infinitive."
+            },
+            {
+              "italian": "*Dobbiamo* partire adesso.",
+              "english": "We have to leave now.",
+              "why": "Noi changes the stem: dobbiamo."
+            },
+            {
+              "italian": "*Sanno* dove abito.",
+              "english": "They know where I live.",
+              "why": "Sapere is also for knowing facts."
+            }
+          ]
+        },
+        {
+          "id": "m5-3",
+          "lesson": 15,
+          "title": "Sapere or potere?",
+          "body": "Both can mean can. *Sapere* is a skill you learned. *Potere* is permission or possibility.",
+          "rows": [
+            [
+              "so nuotare",
+              "I know how to swim"
+            ],
+            [
+              "posso nuotare",
+              "I'm able or allowed to swim"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*So* nuotare, ma oggi non *posso*.",
+              "english": "I can swim, but today I can't.",
+              "why": "Skill first, then possibility."
+            },
+            {
+              "italian": "*Sai* cucinare?",
+              "english": "Can you cook?",
+              "why": "A skill: sapere."
+            },
+            {
+              "italian": "*Posso* aprire la finestra?",
+              "english": "May I open the window?",
+              "why": "Permission: potere."
+            }
+          ]
+        },
+        {
+          "id": "m5-4",
+          "lesson": 15,
+          "title": "Pronouns with modals",
+          "body": "Attach the pronoun to the infinitive, which drops its final -e, or put it before the modal.",
+          "rows": [
+            [
+              "attached",
+              "posso aiutarti"
+            ],
+            [
+              "before",
+              "ti posso aiutare"
+            ],
+            [
+              "never between",
+              "voglio lo vedere ✗"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Posso *aiutarti*?",
+              "english": "Can I help you?",
+              "why": "Aiutare loses -e, then adds ti."
+            },
+            {
+              "italian": "*Ti* posso aiutare?",
+              "english": "Can I help you?",
+              "why": "Same meaning, pronoun first."
+            },
+            {
+              "italian": "Voglio *vederlo*.",
+              "english": "I want to see him.",
+              "why": "Vedere loses -e, then adds lo."
+            }
+          ]
+        },
+        {
+          "id": "m5-5",
+          "lesson": 15,
+          "title": "Reflexive verbs",
+          "body": "Infinitives in *-si*. The pronoun goes before the verb and matches the subject.",
+          "rows": [
+            [
+              "io",
+              "mi",
+              "alzo"
+            ],
+            [
+              "tu",
+              "ti",
+              "alzi"
+            ],
+            [
+              "lui, lei",
+              "si",
+              "alza"
+            ],
+            [
+              "noi",
+              "ci",
+              "alziamo"
+            ],
+            [
+              "voi",
+              "vi",
+              "alzate"
+            ],
+            [
+              "loro",
+              "si",
+              "alzano"
+            ]
+          ],
+          "note": "Also: vestirsi, lavarsi, divertirsi, chiamarsi, sedersi.",
+          "examples": [
+            {
+              "italian": "*Mi alzo* alle sette.",
+              "english": "I get up at seven.",
+              "why": "Alzarsi: io takes mi."
+            },
+            {
+              "italian": "*Si chiama* Giulia.",
+              "english": "Her name is Giulia.",
+              "why": "Chiamarsi: lei takes si."
+            },
+            {
+              "italian": "I bambini *si divertono*.",
+              "english": "The children are having fun.",
+              "why": "Divertirsi: loro takes si."
+            }
+          ]
+        },
+        {
+          "id": "m5-6",
+          "lesson": 15,
+          "title": "Reflexives with modals",
+          "body": "Attach the pronoun to the infinitive. It still matches the *subject*.",
+          "rows": [
+            [
+              "io",
+              "voglio alzarmi"
+            ],
+            [
+              "tu",
+              "vuoi alzarti"
+            ],
+            [
+              "lui, lei",
+              "vuole alzarsi"
+            ],
+            [
+              "noi",
+              "vogliamo alzarci"
+            ],
+            [
+              "voi",
+              "volete alzarvi"
+            ],
+            [
+              "loro",
+              "vogliono alzarsi"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Voglio *alzarmi* presto.",
+              "english": "I want to get up early.",
+              "why": "Io: alzarmi, not alzarsi."
+            },
+            {
+              "italian": "Devi *vestirti* adesso!",
+              "english": "You have to get dressed now!",
+              "why": "Tu: vestirti."
+            },
+            {
+              "italian": "Dobbiamo *svegliarci* alle sei.",
+              "english": "We have to wake up at six.",
+              "why": "Noi: svegliarci."
+            }
+          ]
+        },
+        {
+          "id": "m5-7",
+          "lesson": 15,
+          "title": "Reflexives in the past",
+          "body": "Pronoun + *essere* + participle, and the participle agrees.",
+          "rows": [
+            [
+              "io",
+              "mi sono alzato/a"
+            ],
+            [
+              "tu",
+              "ti sei alzato/a"
+            ],
+            [
+              "lui, lei",
+              "si è alzato/a"
+            ],
+            [
+              "noi",
+              "ci siamo alzati/e"
+            ],
+            [
+              "voi",
+              "vi siete alzati/e"
+            ],
+            [
+              "loro",
+              "si sono alzati/e"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Le ragazze *si sono alzate* presto.",
+              "english": "The girls got up early.",
+              "why": "Never drop the pronoun: si sono alzate."
+            },
+            {
+              "italian": "Anna *si è vestita* in fretta.",
+              "english": "Anna got dressed quickly.",
+              "why": "Feminine singular: -a."
+            },
+            {
+              "italian": "Marco e Sara *si sono divertiti*.",
+              "english": "Marco and Sara had fun.",
+              "why": "Mixed group: -i."
+            }
+          ]
+        },
+        {
+          "id": "m5-8",
+          "lesson": 16,
+          "title": "Perfect tense with avere",
+          "body": "For completed actions: *avere* + past participle.",
+          "rows": [
+            [
+              "-are → -ato",
+              "parlato"
+            ],
+            [
+              "-ere → -uto",
+              "ricevuto"
+            ],
+            [
+              "-ire → -ito",
+              "dormito"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Ho mangiato* una pizza.",
+              "english": "I ate a pizza.",
+              "why": "Mangiare: mangiato."
+            },
+            {
+              "italian": "*Hai ricevuto* la mia mail?",
+              "english": "Did you get my email?",
+              "why": "Ricevere: ricevuto."
+            },
+            {
+              "italian": "Non *abbiamo dormito* bene.",
+              "english": "We didn't sleep well.",
+              "why": "Non goes before avere."
+            }
+          ]
+        },
+        {
+          "id": "m5-9",
+          "lesson": 16,
+          "title": "Irregular participles",
+          "body": "The most common verbs are irregular, so learn these by heart.",
+          "rows": [
+            [
+              "fare",
+              "fatto"
+            ],
+            [
+              "dire",
+              "detto"
+            ],
+            [
+              "leggere",
+              "letto"
+            ],
+            [
+              "scrivere",
+              "scritto"
+            ],
+            [
+              "vedere",
+              "visto"
+            ],
+            [
+              "prendere",
+              "preso"
+            ],
+            [
+              "mettere",
+              "messo"
+            ],
+            [
+              "aprire",
+              "aperto"
+            ],
+            [
+              "chiedere",
+              "chiesto"
+            ],
+            [
+              "bere",
+              "bevuto"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Che cosa *hai fatto* ieri?",
+              "english": "What did you do yesterday?",
+              "why": "Fare: fatto."
+            },
+            {
+              "italian": "*Hanno preso* il treno.",
+              "english": "They took the train.",
+              "why": "Prendere: preso."
+            },
+            {
+              "italian": "*Ho scritto* una lettera.",
+              "english": "I wrote a letter.",
+              "why": "Scrivere: scritto."
+            }
+          ]
+        },
+        {
+          "id": "m5-10",
+          "lesson": 16,
+          "title": "Agreement after lo, la, li, le",
+          "body": "With avere the participle normally stays in -o. It agrees when *lo, la, li, le* comes first.",
+          "rows": [
+            [
+              "lo",
+              "l'ho visto"
+            ],
+            [
+              "la",
+              "l'ho vista"
+            ],
+            [
+              "li",
+              "li ho visti"
+            ],
+            [
+              "le",
+              "le ho viste"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Le chiavi? *Le ho viste* sul tavolo.",
+              "english": "The keys? I saw them on the table.",
+              "why": "Le chiavi: viste."
+            },
+            {
+              "italian": "I libri? *Li ho letti* tutti.",
+              "english": "The books? I've read them all.",
+              "why": "I libri: letti."
+            },
+            {
+              "italian": "La pizza? *L'ho mangiata* io.",
+              "english": "The pizza? I ate it.",
+              "why": "La pizza: mangiata."
+            }
+          ]
+        },
+        {
+          "id": "m5-11",
+          "lesson": 17,
+          "title": "Perfect tense with essere",
+          "body": "Verbs of motion and change take *essere*. The participle agrees with the subject.",
+          "rows": [
+            [
+              "io",
+              "sono",
+              "andato/a"
+            ],
+            [
+              "tu",
+              "sei",
+              "andato/a"
+            ],
+            [
+              "lui, lei",
+              "è",
+              "andato/a"
+            ],
+            [
+              "noi",
+              "siamo",
+              "andati/e"
+            ],
+            [
+              "voi",
+              "siete",
+              "andati/e"
+            ],
+            [
+              "loro",
+              "sono",
+              "andati/e"
+            ]
+          ],
+          "note": "Also: venire, entrare, arrivare, tornare, nascere, rimanere, essere, stare.",
+          "examples": [
+            {
+              "italian": "Maria è *andata* a Firenze.",
+              "english": "Maria went to Florence.",
+              "why": "Feminine singular: -a."
+            },
+            {
+              "italian": "Marco e Sara sono *partiti* ieri.",
+              "english": "Marco and Sara left yesterday.",
+              "why": "Mixed group: -i."
+            },
+            {
+              "italian": "Le ragazze sono *uscite* presto.",
+              "english": "The girls went out early.",
+              "why": "Feminine plural: -e."
+            }
+          ]
+        },
+        {
+          "id": "m5-12",
+          "lesson": 17,
+          "title": "Avere or essere?",
+          "body": "Ask whether the verb has a *direct object*.",
+          "rows": [
+            [
+              "direct object",
+              "avere"
+            ],
+            [
+              "motion or change",
+              "essere"
+            ],
+            [
+              "reflexive",
+              "essere"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Ho comprato* il pane.",
+              "english": "I bought the bread.",
+              "why": "Bought what? The bread: avere."
+            },
+            {
+              "italian": "*Siamo andati* al mercato.",
+              "english": "We went to the market.",
+              "why": "Motion, no direct object: essere."
+            },
+            {
+              "italian": "L'estate scorsa *è stata* bellissima.",
+              "english": "Last summer was wonderful.",
+              "why": "A finished period: è stata, not era."
+            }
+          ]
+        },
+        {
+          "id": "m5-13",
+          "lesson": 18,
+          "title": "Never, no longer, not yet",
+          "body": "*Non* goes before the verb and the negative word after it. In the perfect it sits in the middle.",
+          "rows": [
+            [
+              "non… mai",
+              "never"
+            ],
+            [
+              "non… più",
+              "no longer"
+            ],
+            [
+              "non… ancora",
+              "not yet"
+            ],
+            [
+              "non… neanche",
+              "not even"
+            ]
+          ],
+          "note": "*Sei mai stato in Italia?* means have you ever been to Italy? No non.",
+          "examples": [
+            {
+              "italian": "*Non* vado *mai* al cinema.",
+              "english": "I never go to the cinema.",
+              "why": "Non + verb + mai."
+            },
+            {
+              "italian": "*Non* lavoro *più* lì.",
+              "english": "I no longer work there.",
+              "why": "Non + verb + più."
+            },
+            {
+              "italian": "*Non* ho *ancora* finito.",
+              "english": "I haven't finished yet.",
+              "why": "Perfect: between avere and finito."
+            }
+          ]
+        },
+        {
+          "id": "m5-14",
+          "lesson": 18,
+          "title": "Nobody and nothing",
+          "body": "Before the verb, no non. After the verb, *non* is needed.",
+          "rows": [
+            [
+              "nessuno viene",
+              "nobody is coming"
+            ],
+            [
+              "non viene nessuno",
+              "nobody is coming"
+            ],
+            [
+              "non vedo niente",
+              "I see nothing"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Nessuno* mi ha chiamato.",
+              "english": "Nobody called me.",
+              "why": "Nessuno comes first: no non."
+            },
+            {
+              "italian": "*Non* ho visto *nessuno*.",
+              "english": "I didn't see anybody.",
+              "why": "Nessuno after the verb: add non."
+            },
+            {
+              "italian": "*Non* c'è *niente di* interessante.",
+              "english": "There is nothing interesting.",
+              "why": "Niente + di + adjective."
+            }
+          ]
+        },
+        {
+          "id": "m5-15",
+          "lesson": 18,
+          "title": "Question words",
+          "body": "Question word, then verb, then subject.",
+          "rows": [
+            [
+              "che cosa",
+              "what"
+            ],
+            [
+              "chi",
+              "who"
+            ],
+            [
+              "dove",
+              "where"
+            ],
+            [
+              "quando",
+              "when"
+            ],
+            [
+              "come",
+              "how"
+            ],
+            [
+              "perché",
+              "why, because"
+            ],
+            [
+              "quanto/a, quanti/e",
+              "how much, how many"
+            ],
+            [
+              "quale, quali",
+              "which"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Dove* sono andati i tuoi genitori?",
+              "english": "Where did your parents go?",
+              "why": "The subject comes last."
+            },
+            {
+              "italian": "*Quanti* anni hai?",
+              "english": "How old are you?",
+              "why": "Quanto agrees: anni is masculine plural."
+            },
+            {
+              "italian": "*Quale* preferisci?",
+              "english": "Which one do you prefer?",
+              "why": "Several: quali."
+            }
+          ]
+        },
+        {
+          "id": "m5-16",
+          "lesson": 18,
+          "title": "Chi or che?",
+          "body": "*Chi* asks who, or means whoever. *Che* links back to a noun just before it.",
+          "rows": [
+            [
+              "question",
+              "chi"
+            ],
+            [
+              "whoever",
+              "chi"
+            ],
+            [
+              "after a noun",
+              "che"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Chi* parla italiano?",
+              "english": "Who speaks Italian?",
+              "why": "A question: chi, with a singular verb."
+            },
+            {
+              "italian": "La ragazza *che* parla è mia sorella.",
+              "english": "The girl who is speaking is my sister.",
+              "why": "After the noun ragazza: che."
+            },
+            {
+              "italian": "*Chi* studia impara.",
+              "english": "Whoever studies, learns.",
+              "why": "No noun before it: chi."
+            }
+          ]
+        },
+        {
+          "id": "m5-17",
+          "lesson": 18,
+          "title": "Tutto, tutta, tutti, tutte",
+          "body": "With a noun it agrees, and the article follows. Alone, *tutto* is everything and *tutti* is everyone.",
+          "rows": [
+            [
+              "tutto il giorno",
+              "all day"
+            ],
+            [
+              "tutta la settimana",
+              "all week"
+            ],
+            [
+              "tutti i giorni",
+              "every day"
+            ],
+            [
+              "tutte le sere",
+              "every evening"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Ho lavorato *tutta* la settimana.",
+              "english": "I worked all week.",
+              "why": "Settimana is feminine: tutta."
+            },
+            {
+              "italian": "Sono arrivati *tutti*.",
+              "english": "Everyone has arrived.",
+              "why": "Alone, tutti takes a plural verb."
+            },
+            {
+              "italian": "Ho mangiato *tutto*.",
+              "english": "I ate everything.",
+              "why": "Alone, tutto means everything."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

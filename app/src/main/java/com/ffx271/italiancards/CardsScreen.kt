@@ -1,0 +1,286 @@
+package com.ffx271.italiancards
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.flow.drop
+
+/** One topic: an explanation card, then its examples, all swipeable in both directions. */
+@Composable
+fun CardsScreen(
+    module: Module,
+    topic: Topic,
+    onListen: (Example) -> Unit,
+    onCardChanged: () -> Unit,
+    onNextTopic: () -> Unit,
+    onClose: () -> Unit,
+) {
+    val pager = rememberPagerState { topic.examples.size + 1 }
+    LaunchedEffect(pager) { snapshotFlow { pager.settledPage }.drop(1).collect { onCardChanged() } }
+
+    Scaffold { insets ->
+        Column(Modifier.fillMaxSize().padding(insets)) {
+            TopBar(pager.currentPage, pager.pageCount, onClose)
+            HorizontalPager(
+                state = pager,
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(horizontal = 16.dp),
+                pageSpacing = 8.dp,
+            ) { page ->
+                if (page == 0) {
+                    ExplanationCard(module, topic)
+                } else {
+                    ExampleCard(
+                        example = topic.examples[page - 1],
+                        number = page,
+                        count = topic.examples.size,
+                        onListen = onListen,
+                        onNextTopic = onNextTopic,
+                        onClose = onClose,
+                    )
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+        }
+    }
+}
+
+@Composable
+private fun TopBar(page: Int, count: Int, onClose: () -> Unit) {
+    Box(Modifier.fillMaxWidth().padding(8.dp)) {
+        IconButton(onClick = onClose) {
+            Icon(painterResource(R.drawable.ic_close), contentDescription = "Back to modules")
+        }
+        Row(
+            modifier = Modifier
+                .align(Alignment.Center)
+                .clearAndSetSemantics { contentDescription = "Card ${page + 1} of $count" },
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            repeat(count) { i ->
+                val on = i == page
+                Box(
+                    Modifier
+                        .height(8.dp)
+                        .width(if (on) 24.dp else 8.dp)
+                        .background(
+                            if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                            CircleShape,
+                        ),
+                )
+            }
+        }
+    }
+}
+
+/** A full-height card. The content scrolls if it doesn't fit, such as with large text. */
+@Composable
+private fun FullCard(color: Color, contentColor: Color, content: @Composable ColumnScope.() -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(28.dp),
+        color = color,
+        contentColor = contentColor,
+        modifier = Modifier.fillMaxSize(),
+    ) {
+        BoxWithConstraints {
+            Column(
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .fillMaxWidth()
+                    .heightIn(min = maxHeight)
+                    .padding(24.dp),
+                verticalArrangement = Arrangement.SpaceBetween,
+                content = content,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ExplanationCard(module: Module, topic: Topic) {
+    val colors = MaterialTheme.colorScheme
+    FullCard(colors.surfaceContainerLowest, colors.onSurface) {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(
+                "Module ${module.id}, Lesson ${topic.lesson}",
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.primary,
+            )
+            Text(
+                topic.title,
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(emphasised(topic.body), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Normal)
+            RuleTable(topic.rows)
+            if (topic.note.isNotEmpty()) {
+                Text(
+                    emphasised(topic.note),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = colors.onSurfaceVariant,
+                )
+            }
+        }
+        Text(
+            "Swipe for examples",
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.onSurfaceVariant,
+            modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 24.dp),
+        )
+    }
+}
+
+@Composable
+private fun RuleTable(rows: List<List<String>>) {
+    val columns = rows.first().size
+    // Give longer columns more room, within limits so no column gets squeezed.
+    val weights = List(columns) { c -> rows.maxOf { it[c].length }.coerceIn(7, 16).toFloat() }
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            rows.forEach { row ->
+                // Read each row as one item in TalkBack.
+                Row(
+                    Modifier.semantics(mergeDescendants = true) {},
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    row.forEachIndexed { c, cell ->
+                        Text(
+                            cell,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = if (c == 1) FontWeight.Bold else FontWeight.Normal,
+                            modifier = Modifier.weight(weights[c]),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExampleCard(
+    example: Example,
+    number: Int,
+    count: Int,
+    onListen: (Example) -> Unit,
+    onNextTopic: () -> Unit,
+    onClose: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    val soft = colors.onPrimaryContainer.copy(alpha = 0.85f)
+    FullCard(colors.primaryContainer, colors.onPrimaryContainer) {
+        Text("Example $number of $count", style = MaterialTheme.typography.labelLarge, color = soft)
+        Column(
+            modifier = Modifier.padding(vertical = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            Text(
+                emphasised(example.italian, colors.tertiary, ITALIAN),
+                style = MaterialTheme.typography.displaySmall,
+                fontWeight = FontWeight.Medium,
+            )
+            Text(example.english, style = MaterialTheme.typography.titleLarge, color = soft)
+            Button(
+                onClick = { onListen(example) },
+                colors = ButtonDefaults.buttonColors(colors.tertiary, colors.onTertiary),
+                modifier = Modifier.heightIn(min = 56.dp),
+            ) {
+                Icon(painterResource(R.drawable.ic_speaker), contentDescription = null, Modifier.size(24.dp))
+                Spacer(Modifier.width(12.dp))
+                Text("Listen", style = MaterialTheme.typography.titleMedium)
+            }
+            Text(example.why, style = MaterialTheme.typography.bodyLarge)
+        }
+        if (number == count) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = onNextTopic,
+                    colors = ButtonDefaults.buttonColors(colors.onPrimaryContainer, colors.primaryContainer),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                ) { Text("Next topic", style = MaterialTheme.typography.titleMedium) }
+                TextButton(
+                    onClick = onClose,
+                    colors = ButtonDefaults.textButtonColors(contentColor = colors.onPrimaryContainer),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) { Text("Back to modules", style = MaterialTheme.typography.titleMedium) }
+            }
+        } else {
+            Text(
+                "Swipe for the next one",
+                style = MaterialTheme.typography.bodyMedium,
+                color = soft,
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+            )
+        }
+    }
+}
+
+private val ITALIAN = LocaleList("it-IT")
+
+/** Turns *marked* words bold, or coloured when [color] is given. */
+private fun emphasised(text: String, color: Color? = null, locale: LocaleList? = null): AnnotatedString =
+    buildAnnotatedString {
+        withStyle(SpanStyle(localeList = locale)) {
+            text.split("*").forEachIndexed { i, part ->
+                when {
+                    i % 2 == 0 -> append(part)
+                    color != null -> withStyle(SpanStyle(color = color)) { append(part) }
+                    else -> withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(part) }
+                }
+            }
+        }
+    }

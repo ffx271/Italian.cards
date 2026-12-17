@@ -1,0 +1,117 @@
+package com.ffx271.italiancards
+
+import android.content.Context
+import androidx.compose.material3.Surface
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
+import com.github.takahirom.roborazzi.captureRoboImage
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+private const val PHONE = "w390dp-h844dp-420dpi"
+private const val SMALL = "w360dp-h640dp-320dpi"
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = PHONE)
+class FlowTest {
+    @get:Rule val compose = createComposeRule()
+    private val context: Context = RuntimeEnvironment.getApplication()
+    private val course = loadCourse(context)
+
+    private fun shot(name: String) = compose.onRoot().captureRoboImage("build/screens/$name.png")
+    private fun startApp() = compose.setContent {
+        ItalianCardsTheme { ItalianCardsApp(course, Speaker(context)) }
+    }
+    private fun swipeOn() { compose.onRoot().performTouchInput { swipeLeft() }; compose.waitForIdle() }
+    private fun card(n: Int) = compose.onNodeWithContentDescription("Card $n of 4").assertIsDisplayed()
+
+    @Test fun walkThroughATopicAndBack() {
+        startApp()
+        shot("1-home")
+        compose.onNodeWithText("More grammar").performClick()
+        card(1)
+        compose.onNodeWithText("Module 5, Lesson", substring = true).assertIsDisplayed()
+        swipeOn(); card(2)
+        compose.onRoot().performTouchInput { swipeRight() }; compose.waitForIdle(); card(1)
+        swipeOn(); swipeOn(); swipeOn(); card(4)
+        shot("4-last-example")
+        compose.onNodeWithText("Next topic").performClick()
+        card(1)
+        compose.onNodeWithText("Module 5, Lesson", substring = true).assertIsDisplayed()
+        swipeOn(); swipeOn(); swipeOn()
+        compose.onNodeWithText("Back to modules").performClick()
+        compose.onNodeWithText("Choose a module").assertIsDisplayed()
+    }
+
+    @Test fun surpriseMeOpensATopicAndCloseReturns() {
+        startApp()
+        compose.onNodeWithText("Surprise me").performClick()
+        card(1)
+        compose.onNodeWithContentDescription("Back to modules").performClick()
+        compose.onNodeWithText("Choose a module").assertIsDisplayed()
+    }
+
+    @Test @Config(qualifiers = "w390dp-h844dp-night-420dpi") fun darkTheme() {
+        showTopic("m5-11")
+        shot("dark-explanation")
+        swipeOn()
+        shot("dark-example")
+    }
+
+    @Test @Config(qualifiers = SMALL) fun smallPhoneLastCard() {
+        showTopic("m3-12")
+        swipeOn(); swipeOn(); swipeOn()
+        compose.onNodeWithText("Next topic").assertExists()
+        shot("small-last-example")
+    }
+
+    private fun showTopic(id: String) {
+        val module = course.first { m -> m.topics.any { it.id == id } }
+        val topic = module.topics.first { it.id == id }
+        compose.setContent {
+            ItalianCardsTheme { Surface { CardsScreen(module, topic, {}, {}, {}, {}) } }
+        }
+    }
+}
+
+/** Draws every explanation card, so a table that wraps badly is easy to spot. */
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = PHONE)
+class EveryTopicTest(private val module: Int) {
+    @get:Rule val compose = createComposeRule()
+
+    @Test fun drawExplanations() {
+        val m = loadCourse(RuntimeEnvironment.getApplication())[module]
+        val current = androidx.compose.runtime.mutableStateOf(m.topics.first())
+        compose.setContent {
+            ItalianCardsTheme { CardsScreen(m, current.value, {}, {}, {}, {}) }
+        }
+        m.topics.forEach { t ->
+            compose.runOnIdle { current.value = t }
+            compose.onNodeWithText(t.title).assertExists()
+            compose.onNode(isRoot()).captureRoboImage("build/screens/topics/${t.id}.png")
+        }
+    }
+
+    companion object {
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "module {0}")
+        fun modules() = (0..4).map { arrayOf<Any>(it) }
+    }
+}

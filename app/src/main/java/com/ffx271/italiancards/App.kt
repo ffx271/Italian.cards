@@ -1,0 +1,243 @@
+package com.ffx271.italiancards
+
+import android.content.Intent
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FabPosition
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+
+private const val SAMPLE = "Ciao! Andiamo a prendere un caffè?"
+
+@Composable
+fun ItalianCardsApp(course: List<Module>, speaker: Speaker) {
+    var topicId by rememberSaveable { mutableStateOf<String?>(null) }
+    var seen by rememberSaveable { mutableStateOf(listOf<String>()) }
+    var pickingVoice by rememberSaveable { mutableStateOf(false) }
+
+    val module = course.find { m -> m.topics.any { it.id == topicId } }
+    val topic = module?.topics?.find { it.id == topicId }
+
+    fun open(m: Module) {
+        val ids = m.topics.map { it.id }.toSet()
+        // Every topic in this module has been shown: start a new round.
+        val round = if (seen.containsAll(ids)) seen - ids else seen
+        val next = pickTopic(m, round.toSet(), topicId)
+        seen = round + next.id
+        topicId = next.id
+        speaker.stop()
+    }
+
+    fun goHome() {
+        speaker.stop()
+        topicId = null
+    }
+
+    if (module == null || topic == null) {
+        HomeScreen(
+            course = course,
+            onModule = ::open,
+            onSurprise = { open(course.random()) },
+            onVoice = { pickingVoice = true },
+        )
+    } else {
+        BackHandler { goHome() }
+        key(topic.id) {
+            CardsScreen(
+                module = module,
+                topic = topic,
+                onListen = { example ->
+                    if (speaker.state != SpeechState.Ready || speaker.needsVoiceChoice) {
+                        pickingVoice = true
+                    } else {
+                        speaker.speak(example.spoken)
+                    }
+                },
+                onCardChanged = speaker::stop,
+                onNextTopic = { open(module) },
+                onClose = ::goHome,
+            )
+        }
+    }
+
+    if (pickingVoice) {
+        VoiceDialog(speaker) {
+            speaker.stop()
+            pickingVoice = false
+        }
+    }
+}
+
+@Composable
+private fun HomeScreen(
+    course: List<Module>,
+    onModule: (Module) -> Unit,
+    onSurprise: () -> Unit,
+    onVoice: () -> Unit,
+) {
+    Scaffold(
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = onSurprise,
+                icon = { Icon(painterResource(R.drawable.ic_shuffle), contentDescription = null) },
+                text = { Text("Surprise me") },
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+            )
+        },
+        floatingActionButtonPosition = FabPosition.Center,
+    ) { insets ->
+        LazyColumn(
+            modifier = Modifier.fillMaxSize().padding(insets),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 96.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "Choose a module",
+                        style = MaterialTheme.typography.headlineLarge,
+                        modifier = Modifier.weight(1f).semantics { heading() },
+                    )
+                    IconButton(onClick = onVoice) {
+                        Icon(painterResource(R.drawable.ic_speaker), contentDescription = "Choose the voice")
+                    }
+                }
+            }
+            items(course, key = { it.id }) { module -> ModuleRow(module) { onModule(module) } }
+        }
+    }
+}
+
+@Composable
+private fun ModuleRow(module: Module, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 80.dp),
+    ) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Surface(
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(40.dp),
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text("${module.id}", style = MaterialTheme.typography.titleMedium)
+                }
+            }
+            Spacer(Modifier.width(16.dp))
+            Column {
+                Text(module.title, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    module.summary,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun VoiceDialog(speaker: Speaker, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val unavailable = speaker.state == SpeechState.Unavailable
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(if (unavailable) "No Italian voice found" else "Choose a voice") },
+        text = {
+            when {
+                unavailable -> Text(
+                    "Install Italian voice data in your phone's text-to-speech settings, then come back.",
+                )
+                speaker.state == SpeechState.Starting -> Text("Getting the voices ready…")
+                speaker.voices.isEmpty() -> Text("Your phone will use its standard Italian voice.")
+                else -> Column {
+                    Text("Tap a voice to hear it. Your last choice is saved.")
+                    LazyColumn(Modifier.padding(top = 8.dp).selectableGroup()) {
+                        items(speaker.voices, key = { it.id }) { voice ->
+                            VoiceRow(
+                                label = "Voice ${speaker.voices.indexOf(voice) + 1}",
+                                needsInternet = voice.needsInternet,
+                                selected = voice.id == speaker.chosenVoice,
+                            ) {
+                                speaker.choose(voice.id)
+                                speaker.speak(SAMPLE, voice.id)
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(if (unavailable) "Close" else "Done") } },
+        dismissButton = if (!unavailable) null else {
+            {
+                TextButton(onClick = {
+                    runCatching { context.startActivity(Intent("com.android.settings.TTS_SETTINGS")) }
+                    onDismiss()
+                }) { Text("Open settings") }
+            }
+        },
+    )
+}
+
+@Composable
+private fun VoiceRow(label: String, needsInternet: Boolean, selected: Boolean, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 12.dp))
+        Column {
+            Text(label, style = MaterialTheme.typography.bodyLarge)
+            if (needsInternet) Text("Needs internet", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}

@@ -1,0 +1,23 @@
+# Italian Cards
+
+A small Android app for revising Italian grammar (A1–A2), one swipeable card at a time.
+
+Pick a module, or tap **Surprise me**. You get one topic: an explanation card, then three examples.
+Tap **Listen** to hear an example in an Italian voice. The speaker icon on the first screen changes the voice.
+
+## Install
+
+1. Open the latest successful run on the **Actions** tab and download `italian-cards-apk`.
+2. Unzip it and open `app-debug.apk` on your phone. Allow installs from that source if asked.
+
+Each build is signed with a new test key, so uninstall the old version before you install a newer one.
+
+## Change the cards
+
+All the text is in [`app/src/main/assets/cards.json`](app/src/main/assets/cards.json).
+Put `*asterisks*` around words to highlight them. In a topic, every row needs the same number of columns.
+
+## Build
+
+Open the folder in Android Studio, or run `./gradlew assembleDebug testDebugUnitTest`.
+The tests check every card, walk through the app, and save screenshots in `app/build/screens`.
