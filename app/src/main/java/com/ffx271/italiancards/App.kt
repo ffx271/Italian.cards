@@ -21,6 +21,8 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Icon
@@ -41,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -53,6 +56,7 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker) {
     var topicId by rememberSaveable { mutableStateOf<String?>(null) }
     var seen by rememberSaveable { mutableStateOf(listOf<String>()) }
     var pickingVoice by rememberSaveable { mutableStateOf(false) }
+    var showingAbout by rememberSaveable { mutableStateOf(false) }
 
     val module = course.find { m -> m.topics.any { it.id == topicId } }
     val topic = module?.topics?.find { it.id == topicId }
@@ -78,6 +82,7 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker) {
             onModule = ::open,
             onSurprise = { open(course.random()) },
             onVoice = { pickingVoice = true },
+            onAbout = { showingAbout = true },
         )
     } else {
         BackHandler { goHome() }
@@ -99,6 +104,8 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker) {
         }
     }
 
+    if (showingAbout) AboutDialog { showingAbout = false }
+
     if (pickingVoice) {
         VoiceDialog(speaker) {
             speaker.stop()
@@ -113,6 +120,7 @@ private fun HomeScreen(
     onModule: (Module) -> Unit,
     onSurprise: () -> Unit,
     onVoice: () -> Unit,
+    onAbout: () -> Unit,
 ) {
     Scaffold(
         floatingActionButton = {
@@ -139,16 +147,64 @@ private fun HomeScreen(
                 ) {
                     Text(
                         "Choose a module",
-                        style = MaterialTheme.typography.headlineLarge,
+                        style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.weight(1f).semantics { heading() },
                     )
                     IconButton(onClick = onVoice) {
                         Icon(painterResource(R.drawable.ic_speaker), contentDescription = "Choose the voice")
                     }
+                    HomeMenu(onAbout)
                 }
             }
             items(course, key = { it.id }) { module -> ModuleRow(module) { onModule(module) } }
         }
+    }
+}
+
+/** The front page menu. Add new options here as further DropdownMenuItems. */
+@Composable
+private fun HomeMenu(onAbout: () -> Unit) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { open = true }) {
+            Icon(painterResource(R.drawable.ic_menu), contentDescription = "Menu")
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(
+                text = { Text("About") },
+                onClick = {
+                    open = false
+                    onAbout()
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun AboutDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.app_name)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                AboutRow("Version", BuildConfig.VERSION_NAME)
+                AboutRow("Built", BuildConfig.BUILD_DATE)
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
+    )
+}
+
+@Composable
+private fun AboutRow(label: String, value: String) {
+    Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
+        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.width(96.dp))
+        Text(
+            value,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
     }
 }
 
