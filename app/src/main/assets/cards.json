@@ -3911,7 +3911,7 @@
           "id": "m7-1",
           "lesson": 22,
           "title": "The imperfect: endings",
-          "body": "Drop *-re* and add -vo, -vi, -va, -vamo, -vate, -vano. They are the same for every verb.",
+          "body": "Drop *-re* and add -vo, -vi, -va, -vamo, -vate, -vano. Only essere is different.",
           "rows": [
             [
               "",
@@ -4147,12 +4147,16 @@
           "body": "The longer action is *imperfect*. What interrupts it is *passato prossimo*.",
           "rows": [
             [
-              "while",
-              "*mentre* + imperfect"
+              "in progress",
+              "*mangiavo*"
             ],
             [
-              "when",
-              "*quando* + perfect"
+              "interruption",
+              "*ha telefonato*"
+            ],
+            [
+              "while",
+              "*mentre* + imperfect"
             ]
           ],
           "note": "",
@@ -4831,7 +4835,7 @@
           "id": "m7-22",
           "lesson": 24,
           "title": "Future: short stems",
-          "body": "These verbs lose a vowel or keep their a. The *endings stay the same*.",
+          "body": "Most lose a vowel, and the rest just need learning. The *endings stay the same*.",
           "rows": [
             [
               "*essere*",
