@@ -118,7 +118,8 @@ private fun HomeScreen(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = onSurprise,
-                icon = { Icon(painterResource(R.drawable.ic_shuffle), contentDescription = null) },
+                // Material hides the button's text from screen readers, so the icon carries the label.
+                icon = { Icon(painterResource(R.drawable.ic_shuffle), contentDescription = "Surprise me") },
                 text = { Text("Surprise me") },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,

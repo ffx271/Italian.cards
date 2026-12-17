@@ -20,7 +20,7 @@ class CourseTest {
         topics.forEach { t ->
             assertTrue(t.id, t.examples.isNotEmpty() && t.rows.isNotEmpty())
             assertEquals(t.id, 1, t.rows.map { it.size }.toSet().size)
-            (listOf(t.body, t.note) + t.examples.map { it.italian })
+            (listOf(t.body, t.note) + t.rows.flatten() + t.examples.map { it.italian })
                 .forEach { s -> assertEquals(s, 0, s.count { it == '*' } % 2) }
             t.examples.forEach { assertTrue(it.italian, '*' in it.italian && '*' !in it.spoken) }
         }

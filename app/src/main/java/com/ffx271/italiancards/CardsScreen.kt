@@ -49,6 +49,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.flow.drop
 
 /** One topic: an explanation card, then its examples, all swipeable in both directions. */
@@ -158,7 +159,7 @@ private fun ExplanationCard(module: Module, topic: Topic) {
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.semantics { heading() },
             )
-            Text(emphasised(topic.body), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Normal)
+            Text(emphasised(topic.body), style = MaterialTheme.typography.bodyLarge, fontSize = 18.sp, lineHeight = 26.sp)
             RuleTable(topic.rows)
             if (topic.note.isNotEmpty()) {
                 Text(
@@ -181,7 +182,7 @@ private fun ExplanationCard(module: Module, topic: Topic) {
 private fun RuleTable(rows: List<List<String>>) {
     val columns = rows.first().size
     // Give longer columns more room, within limits so no column gets squeezed.
-    val weights = List(columns) { c -> rows.maxOf { it[c].length }.coerceIn(7, 16).toFloat() }
+    val weights = List(columns) { c -> rows.maxOf { it[c].replace("*", "").length }.coerceIn(7, 16).toFloat() }
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.secondaryContainer,
@@ -189,7 +190,7 @@ private fun RuleTable(rows: List<List<String>>) {
     ) {
         Column(
             Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             rows.forEach { row ->
                 // Read each row as one item in TalkBack.
@@ -199,9 +200,8 @@ private fun RuleTable(rows: List<List<String>>) {
                 ) {
                     row.forEachIndexed { c, cell ->
                         Text(
-                            cell,
+                            emphasised(cell),
                             style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = if (c == 1) FontWeight.Bold else FontWeight.Normal,
                             modifier = Modifier.weight(weights[c]),
                         )
                     }

@@ -12,19 +12,19 @@
           "body": "C and G are hard before *a*, *o*, *u* and soft before *e*, *i*.",
           "rows": [
             [
-              "ca, co, cu",
+              "*ca, co, cu*",
               "k, as in cat"
             ],
             [
-              "ce, ci",
+              "*ce, ci*",
               "ch, as in cheese"
             ],
             [
-              "ga, go, gu",
+              "*ga, go, gu*",
               "g, as in go"
             ],
             [
-              "ge, gi",
+              "*ge, gi*",
               "j, as in jam"
             ]
           ],
@@ -54,15 +54,15 @@
           "body": "Three spellings that don't sound the way they look.",
           "rows": [
             [
-              "gli",
+              "*gli*",
               "like lli in million"
             ],
             [
-              "gn",
+              "*gn*",
               "like ny in canyon"
             ],
             [
-              "h",
+              "*h*",
               "always silent"
             ]
           ],
@@ -92,19 +92,19 @@
           "body": "Hold a double consonant longer. It can change the meaning.",
           "rows": [
             [
-              "pala",
+              "*pala*",
               "shovel"
             ],
             [
-              "palla",
+              "*palla*",
               "ball"
             ],
             [
-              "nono",
+              "*nono*",
               "ninth"
             ],
             [
-              "nonno",
+              "*nonno*",
               "grandfather"
             ]
           ],
@@ -134,19 +134,19 @@
           "body": "Most words are stressed on the *second-to-last* syllable. A written accent means the stress is on the last one.",
           "rows": [
             [
-              "ra-GAZ-zo",
+              "*ra-GAZ-zo*",
               "boy"
             ],
             [
-              "bel-LIS-si-mo",
+              "*bel-LIS-si-mo*",
               "very beautiful (an exception)"
             ],
             [
-              "cit-TÀ",
+              "*cit-TÀ*",
               "city"
             ],
             [
-              "caf-FÈ",
+              "*caf-FÈ*",
               "coffee"
             ]
           ],
@@ -177,21 +177,18 @@
           "rows": [
             [
               "-o → -i",
-              "libro → libri",
-              "usually masculine"
+              "*libro → libri*"
             ],
             [
               "-a → -e",
-              "casa → case",
-              "usually feminine"
+              "*casa → case*"
             ],
             [
               "-e → -i",
-              "notte → notti",
-              "either"
+              "*notte → notti*"
             ]
           ],
-          "note": "",
+          "note": "-o is usually masculine and -a usually feminine. -e can be either.",
           "examples": [
             {
               "italian": "I *libri* sono sul tavolo.",
@@ -217,19 +214,19 @@
           "body": "Some endings mislead you, so learn each noun *with its article*.",
           "rows": [
             [
-              "il problema",
+              "*il problema*",
               "masculine, ends in -a"
             ],
             [
-              "i problemi",
+              "*i problemi*",
               "plural"
             ],
             [
-              "la mano",
+              "*la mano*",
               "feminine, ends in -o"
             ],
             [
-              "le mani",
+              "*le mani*",
               "plural"
             ]
           ],
@@ -259,24 +256,24 @@
           "body": "Nouns ending in an accented vowel or a consonant are the same in the plural. Only the article changes.",
           "rows": [
             [
-              "la città",
-              "le città"
+              "*la città*",
+              "*le città*"
             ],
             [
-              "il caffè",
-              "i caffè"
+              "*il caffè*",
+              "*i caffè*"
             ],
             [
-              "l'università",
-              "le università"
+              "*l'università*",
+              "*le università*"
             ],
             [
-              "il film",
-              "i film"
+              "*il film*",
+              "*i film*"
             ],
             [
-              "lo sport",
-              "gli sport"
+              "*lo sport*",
+              "*gli sport*"
             ]
           ],
           "note": "",
@@ -305,32 +302,27 @@
           "body": "The article depends on gender and on the *first sound* of the next word.",
           "rows": [
             [
-              "il → i",
-              "most consonants",
-              "il libro"
+              "*il libro*",
+              "*i libri*"
             ],
             [
-              "lo → gli",
-              "s + consonant, z, gn, ps",
-              "lo zaino"
+              "*lo zaino*",
+              "*gli zaini*"
             ],
             [
-              "l' → gli",
-              "vowel, masculine",
-              "l'amico"
+              "*l'amico*",
+              "*gli amici*"
             ],
             [
-              "la → le",
-              "consonant, feminine",
-              "la casa"
+              "*la casa*",
+              "*le case*"
             ],
             [
-              "l' → le",
-              "vowel, feminine",
-              "l'amica"
+              "*l'amica*",
+              "*le amiche*"
             ]
           ],
-          "note": "",
+          "note": "Use *lo* and *gli* before s + consonant, z, gn and ps. Use *gli* before vowels too.",
           "examples": [
             {
               "italian": "*Lo studente* legge.",
@@ -356,24 +348,20 @@
           "body": "Only the feminine takes an apostrophe before a vowel.",
           "rows": [
             [
-              "un",
-              "most masculine nouns",
-              "un amico"
+              "*un amico*",
+              "most masculine nouns"
             ],
             [
-              "uno",
-              "s + consonant, z, gn, ps",
-              "uno zaino"
+              "*uno zaino*",
+              "before s + consonant, z, gn, ps"
             ],
             [
-              "una",
-              "feminine, consonant",
-              "una casa"
+              "*una casa*",
+              "feminine, before a consonant"
             ],
             [
-              "un'",
-              "feminine, vowel",
-              "un'amica"
+              "*un'amica*",
+              "feminine, before a vowel"
             ]
           ],
           "note": "",
@@ -402,31 +390,31 @@
           "body": "Italian usually drops the pronoun, because the verb ending already shows who it is.",
           "rows": [
             [
-              "io",
+              "*io*",
               "I"
             ],
             [
-              "tu",
+              "*tu*",
               "you, informal"
             ],
             [
-              "lui, lei",
+              "*lui, lei*",
               "he, she"
             ],
             [
-              "Lei",
+              "*Lei*",
               "you, formal"
             ],
             [
-              "noi",
+              "*noi*",
               "we"
             ],
             [
-              "voi",
+              "*voi*",
               "you, plural"
             ],
             [
-              "loro",
+              "*loro*",
               "they"
             ]
           ],
@@ -464,27 +452,27 @@
           "rows": [
             [
               "io",
-              "sono"
+              "*sono*"
             ],
             [
               "tu",
-              "sei"
+              "*sei*"
             ],
             [
               "lui, lei",
-              "è"
+              "*è*"
             ],
             [
               "noi",
-              "siamo"
+              "*siamo*"
             ],
             [
               "voi",
-              "siete"
+              "*siete*"
             ],
             [
               "loro",
-              "sono"
+              "*sono*"
             ]
           ],
           "note": "",
@@ -514,27 +502,27 @@
           "rows": [
             [
               "io",
-              "ho"
+              "*ho*"
             ],
             [
               "tu",
-              "hai"
+              "*hai*"
             ],
             [
               "lui, lei",
-              "ha"
+              "*ha*"
             ],
             [
               "noi",
-              "abbiamo"
+              "*abbiamo*"
             ],
             [
               "voi",
-              "avete"
+              "*avete*"
             ],
             [
               "loro",
-              "hanno"
+              "*hanno*"
             ]
           ],
           "note": "",
@@ -563,27 +551,27 @@
           "body": "Italian *has* hunger, cold and years. Don't use essere here.",
           "rows": [
             [
-              "ho fame",
+              "*ho fame*",
               "I'm hungry"
             ],
             [
-              "ho sete",
+              "*ho sete*",
               "I'm thirsty"
             ],
             [
-              "ho freddo",
+              "*ho freddo*",
               "I'm cold"
             ],
             [
-              "ho caldo",
+              "*ho caldo*",
               "I'm hot"
             ],
             [
-              "ho paura",
+              "*ho paura*",
               "I'm afraid"
             ],
             [
-              "ho sonno",
+              "*ho sonno*",
               "I'm sleepy"
             ]
           ],
@@ -614,27 +602,27 @@
           "rows": [
             [
               "io",
-              "parlo"
+              "*parlo*"
             ],
             [
               "tu",
-              "parli"
+              "*parli*"
             ],
             [
               "lui, lei",
-              "parla"
+              "*parla*"
             ],
             [
               "noi",
-              "parliamo"
+              "*parliamo*"
             ],
             [
               "voi",
-              "parlate"
+              "*parlate*"
             ],
             [
               "loro",
-              "parlano"
+              "*parlano*"
             ]
           ],
           "note": "Also: mangiare, lavorare, abitare, ascoltare, comprare.",
@@ -664,27 +652,27 @@
           "rows": [
             [
               "io",
-              "leggo"
+              "*leggo*"
             ],
             [
               "tu",
-              "leggi"
+              "*leggi*"
             ],
             [
               "lui, lei",
-              "legge"
+              "*legge*"
             ],
             [
               "noi",
-              "leggiamo"
+              "*leggiamo*"
             ],
             [
               "voi",
-              "leggete"
+              "*leggete*"
             ],
             [
               "loro",
-              "leggono"
+              "*leggono*"
             ]
           ],
           "note": "Also: vedere, scrivere, prendere, vivere, chiudere.",
@@ -714,27 +702,27 @@
           "rows": [
             [
               "io",
-              "dormo"
+              "*dormo*"
             ],
             [
               "tu",
-              "dormi"
+              "*dormi*"
             ],
             [
               "lui, lei",
-              "dorme"
+              "*dorme*"
             ],
             [
               "noi",
-              "dormiamo"
+              "*dormiamo*"
             ],
             [
               "voi",
-              "dormite"
+              "*dormite*"
             ],
             [
               "loro",
-              "dormono"
+              "*dormono*"
             ]
           ],
           "note": "Also: partire, sentire, aprire, seguire.",
@@ -764,27 +752,27 @@
           "rows": [
             [
               "io",
-              "capisco"
+              "*capisco*"
             ],
             [
               "tu",
-              "capisci"
+              "*capisci*"
             ],
             [
               "lui, lei",
-              "capisce"
+              "*capisce*"
             ],
             [
               "noi",
-              "capiamo"
+              "*capiamo*"
             ],
             [
               "voi",
-              "capite"
+              "*capite*"
             ],
             [
               "loro",
-              "capiscono"
+              "*capiscono*"
             ]
           ],
           "note": "Also: finire, preferire, pulire.",
@@ -813,34 +801,39 @@
           "body": "To go and to come. Both are irregular except with noi and voi.",
           "rows": [
             [
+              "",
+              "andare",
+              "venire"
+            ],
+            [
               "io",
-              "vado",
-              "vengo"
+              "*vado*",
+              "*vengo*"
             ],
             [
               "tu",
-              "vai",
-              "vieni"
+              "*vai*",
+              "*vieni*"
             ],
             [
               "lui, lei",
-              "va",
-              "viene"
+              "*va*",
+              "*viene*"
             ],
             [
               "noi",
-              "andiamo",
-              "veniamo"
+              "*andiamo*",
+              "*veniamo*"
             ],
             [
               "voi",
-              "andate",
-              "venite"
+              "*andate*",
+              "*venite*"
             ],
             [
               "loro",
-              "vanno",
-              "vengono"
+              "*vanno*",
+              "*vengono*"
             ]
           ],
           "note": "",
@@ -869,34 +862,39 @@
           "body": "To do or make, and to give.",
           "rows": [
             [
+              "",
+              "fare",
+              "dare"
+            ],
+            [
               "io",
-              "faccio",
-              "do"
+              "*faccio*",
+              "*do*"
             ],
             [
               "tu",
-              "fai",
-              "dai"
+              "*fai*",
+              "*dai*"
             ],
             [
               "lui, lei",
-              "fa",
-              "dà"
+              "*fa*",
+              "*dà*"
             ],
             [
               "noi",
-              "facciamo",
-              "diamo"
+              "*facciamo*",
+              "*diamo*"
             ],
             [
               "voi",
-              "fate",
-              "date"
+              "*fate*",
+              "*date*"
             ],
             [
               "loro",
-              "fanno",
-              "danno"
+              "*fanno*",
+              "*danno*"
             ]
           ],
           "note": "*Dà* has an accent to tell it apart from da (from).",
@@ -922,37 +920,42 @@
           "id": "m2-10",
           "lesson": 7,
           "title": "Uscire and stare",
-          "body": "To go out, and to stay or to be doing.",
+          "body": "To go out, and to stay. *Stare* also says how someone is.",
           "rows": [
             [
+              "",
+              "uscire",
+              "stare"
+            ],
+            [
               "io",
-              "esco",
-              "sto"
+              "*esco*",
+              "*sto*"
             ],
             [
               "tu",
-              "esci",
-              "stai"
+              "*esci*",
+              "*stai*"
             ],
             [
               "lui, lei",
-              "esce",
-              "sta"
+              "*esce*",
+              "*sta*"
             ],
             [
               "noi",
-              "usciamo",
-              "stiamo"
+              "*usciamo*",
+              "*stiamo*"
             ],
             [
               "voi",
-              "uscite",
-              "state"
+              "*uscite*",
+              "*state*"
             ],
             [
               "loro",
-              "escono",
-              "stanno"
+              "*escono*",
+              "*stanno*"
             ]
           ],
           "note": "",
@@ -982,15 +985,15 @@
           "rows": [
             [
               "-are → -ando",
-              "parlando"
+              "*parlando*"
             ],
             [
               "-ere → -endo",
-              "leggendo"
+              "*leggendo*"
             ],
             [
               "-ire → -endo",
-              "dormendo"
+              "*dormendo*"
             ]
           ],
           "note": "For habits and plans, use the simple present instead.",
@@ -1019,16 +1022,16 @@
           "body": "Three common verbs use a longer stem.",
           "rows": [
             [
-              "fare",
-              "facendo"
+              "*fare*",
+              "*facendo*"
             ],
             [
-              "bere",
-              "bevendo"
+              "*bere*",
+              "*bevendo*"
             ],
             [
-              "dire",
-              "dicendo"
+              "*dire*",
+              "*dicendo*"
             ]
           ],
           "note": "",
@@ -1070,13 +1073,13 @@
             ],
             [
               "one",
-              "alto",
-              "alta"
+              "*alto*",
+              "*alta*"
             ],
             [
               "several",
-              "alti",
-              "alte"
+              "*alti*",
+              "*alte*"
             ]
           ],
           "note": "",
@@ -1106,11 +1109,11 @@
           "rows": [
             [
               "one",
-              "intelligente"
+              "*intelligente*"
             ],
             [
               "several",
-              "intelligenti"
+              "*intelligenti*"
             ]
           ],
           "note": "",
@@ -1140,15 +1143,15 @@
           "rows": [
             [
               "all men",
-              "stanchi"
+              "*stanchi*"
             ],
             [
               "mixed",
-              "stanchi"
+              "*stanchi*"
             ],
             [
               "all women",
-              "stanche"
+              "*stanche*"
             ]
           ],
           "note": "",
@@ -1178,11 +1181,11 @@
           "rows": [
             [
               "after",
-              "rosso, italiano, interessante"
+              "*rosso, italiano, interessante*"
             ],
             [
               "often before",
-              "bello, brutto, grande, piccolo, giovane, vecchio, buono, cattivo"
+              "*bello, brutto, grande, piccolo, giovane, vecchio, buono, cattivo*"
             ]
           ],
           "note": "",
@@ -1212,31 +1215,31 @@
           "rows": [
             [
               "il",
-              "bel giardino"
+              "*bel giardino*"
             ],
             [
               "lo",
-              "bello specchio"
+              "*bello specchio*"
             ],
             [
               "l'",
-              "bell'albero"
+              "*bell'albero*"
             ],
             [
               "la",
-              "bella casa"
+              "*bella casa*"
             ],
             [
               "i",
-              "bei fiori"
+              "*bei fiori*"
             ],
             [
               "gli",
-              "begli occhi"
+              "*begli occhi*"
             ],
             [
               "le",
-              "belle case"
+              "*belle case*"
             ]
           ],
           "note": "After essere it behaves normally: il giardino è bello.",
@@ -1266,19 +1269,19 @@
           "rows": [
             [
               "un",
-              "buon amico"
+              "*buon amico*"
             ],
             [
               "uno",
-              "buono studente"
+              "*buono studente*"
             ],
             [
               "una",
-              "buona idea"
+              "*buona idea*"
             ],
             [
               "un'",
-              "buon'amica"
+              "*buon'amica*"
             ]
           ],
           "note": "",
@@ -1308,15 +1311,15 @@
           "rows": [
             [
               "four forms",
-              "rosso, nero, bianco, giallo, azzurro, grigio"
+              "*rosso, nero, bianco, giallo, azzurro, grigio*"
             ],
             [
               "two forms",
-              "verde, verdi"
+              "*verde, verdi*"
             ],
             [
               "never change",
-              "blu, rosa, viola"
+              "*blu, rosa, viola*"
             ]
           ],
           "note": "Arancione is often left unchanged too, though you will also see arancioni.",
@@ -1346,11 +1349,11 @@
           "rows": [
             [
               "-o, four forms",
-              "italiano, americano, messicano"
+              "*italiano, americano, messicano*"
             ],
             [
               "-e, two forms",
-              "francese, inglese, cinese"
+              "*francese, inglese, cinese*"
             ]
           ],
           "note": "",
@@ -1379,23 +1382,23 @@
           "body": "The feminine always adds h: *-che*. The masculine is either -chi or -ci.",
           "rows": [
             [
-              "stanco",
-              "stanchi",
-              "stanche"
+              "*stanco*",
+              "*stanchi*",
+              "*stanche*"
             ],
             [
-              "bianco",
-              "bianchi",
-              "bianche"
+              "*bianco*",
+              "*bianchi*",
+              "*bianche*"
             ],
             [
-              "simpatico",
-              "simpatici",
-              "simpatiche"
+              "*simpatico*",
+              "*simpatici*",
+              "*simpatiche*"
             ],
             [
-              "medico",
-              "medici",
+              "*medico*",
+              "*medici*",
               ""
             ]
           ],
@@ -1422,37 +1425,42 @@
           "id": "m3-10",
           "lesson": 11,
           "title": "My, your, his, her",
-          "body": "Possessives agree with *the thing owned*, not the owner, and normally take an article.",
+          "body": "Possessives agree with *the thing owned*, not the owner, and normally take an article: *il* mio, *la* mia.",
           "rows": [
             [
+              "",
+              "one",
+              "several"
+            ],
+            [
               "my",
-              "il mio, la mia",
-              "i miei, le mie"
+              "*mio, mia*",
+              "*miei, mie*"
             ],
             [
               "your",
-              "il tuo, la tua",
-              "i tuoi, le tue"
+              "*tuo, tua*",
+              "*tuoi, tue*"
             ],
             [
               "his, her",
-              "il suo, la sua",
-              "i suoi, le sue"
+              "*suo, sua*",
+              "*suoi, sue*"
             ],
             [
               "our",
-              "il nostro, la nostra",
-              "i nostri, le nostre"
+              "*nostro, -a*",
+              "*nostri, -e*"
             ],
             [
-              "your (pl.)",
-              "il vostro, la vostra",
-              "i vostri, le vostre"
+              "your, pl.",
+              "*vostro, -a*",
+              "*vostri, -e*"
             ],
             [
               "their",
-              "il loro, la loro",
-              "i loro, le loro"
+              "*loro*",
+              "*loro*"
             ]
           ],
           "note": "",
@@ -1482,23 +1490,23 @@
           "rows": [
             [
               "one relative",
-              "mia madre"
+              "*mia madre*"
             ],
             [
               "several",
-              "i miei fratelli"
+              "*i miei fratelli*"
             ],
             [
               "with loro",
-              "il loro padre"
+              "*il loro padre*"
             ],
             [
               "with adjective",
-              "il mio vecchio zio"
+              "*il mio vecchio zio*"
             ],
             [
               "diminutive",
-              "il mio fratellino"
+              "*il mio fratellino*"
             ]
           ],
           "note": "",
@@ -1528,11 +1536,11 @@
           "rows": [
             [
               "one owner",
-              "il suo, la sua, i suoi, le sue"
+              "*il suo, la sua, i suoi, le sue*"
             ],
             [
               "several owners",
-              "il loro, la loro, i loro, le loro"
+              "*il loro, la loro, i loro, le loro*"
             ]
           ],
           "note": "",
@@ -1569,19 +1577,19 @@
           "rows": [
             [
               "1–5",
-              "uno, due, tre, quattro, cinque"
+              "*uno, due, tre, quattro, cinque*"
             ],
             [
               "6–10",
-              "sei, sette, otto, nove, dieci"
+              "*sei, sette, otto, nove, dieci*"
             ],
             [
               "11–16",
-              "undici, dodici, tredici, quattordici, quindici, sedici"
+              "*undici, dodici, tredici, quattordici, quindici, sedici*"
             ],
             [
               "17–20",
-              "diciassette, diciotto, diciannove, venti"
+              "*diciassette, diciotto, diciannove, venti*"
             ]
           ],
           "note": "",
@@ -1611,31 +1619,31 @@
           "rows": [
             [
               "21, 28",
-              "ventuno, ventotto"
+              "*ventuno, ventotto*"
             ],
             [
               "23",
-              "ventitré"
+              "*ventitré*"
             ],
             [
               "30, 40, 50",
-              "trenta, quaranta, cinquanta"
+              "*trenta, quaranta, cinquanta*"
             ],
             [
               "60, 70",
-              "sessanta, settanta"
+              "*sessanta, settanta*"
             ],
             [
               "80, 90",
-              "ottanta, novanta"
+              "*ottanta, novanta*"
             ],
             [
               "100, 200",
-              "cento, duecento"
+              "*cento, duecento*"
             ],
             [
               "1000, 2000",
-              "mille, duemila"
+              "*mille, duemila*"
             ]
           ],
           "note": "",
@@ -1665,19 +1673,19 @@
           "rows": [
             [
               "there is",
-              "c'è"
+              "*c'è*"
             ],
             [
               "there are",
-              "ci sono"
+              "*ci sono*"
             ],
             [
               "there isn't",
-              "non c'è"
+              "*non c'è*"
             ],
             [
               "there aren't",
-              "non ci sono"
+              "*non ci sono*"
             ]
           ],
           "note": "",
@@ -1706,31 +1714,31 @@
           "body": "No article for one day. *Article* for every week.",
           "rows": [
             [
-              "lunedì",
+              "*lunedì*",
               "Monday"
             ],
             [
-              "martedì",
+              "*martedì*",
               "Tuesday"
             ],
             [
-              "mercoledì",
+              "*mercoledì*",
               "Wednesday"
             ],
             [
-              "giovedì",
+              "*giovedì*",
               "Thursday"
             ],
             [
-              "venerdì",
+              "*venerdì*",
               "Friday"
             ],
             [
-              "sabato",
+              "*sabato*",
               "Saturday"
             ],
             [
-              "domenica",
+              "*domenica*",
               "Sunday"
             ]
           ],
@@ -1761,27 +1769,27 @@
           "rows": [
             [
               "15 March",
-              "il quindici marzo"
+              "*il quindici marzo*"
             ],
             [
               "1 May",
-              "il primo maggio"
+              "*il primo maggio*"
             ],
             [
               "in spring",
-              "in primavera"
+              "*in primavera*"
             ],
             [
               "in summer",
-              "in estate"
+              "*in estate*"
             ],
             [
               "in autumn",
-              "in autunno"
+              "*in autunno*"
             ],
             [
               "in winter",
-              "in inverno"
+              "*in inverno*"
             ]
           ],
           "note": "",
@@ -1811,27 +1819,27 @@
           "rows": [
             [
               "3:00",
-              "sono le tre"
+              "*sono le tre*"
             ],
             [
               "1:00",
-              "è l'una"
+              "*è l'una*"
             ],
             [
               "3:15",
-              "sono le tre e un quarto"
+              "*sono le tre e un quarto*"
             ],
             [
               "3:30",
-              "sono le tre e mezza"
+              "*sono le tre e mezza*"
             ],
             [
               "3:45",
-              "sono le quattro meno un quarto"
+              "*sono le quattro meno un quarto*"
             ],
             [
               "12:00",
-              "è mezzogiorno"
+              "*è mezzogiorno*"
             ]
           ],
           "note": "",
@@ -1866,23 +1874,23 @@
             ],
             [
               "hello",
-              "ciao",
-              "buongiorno, buonasera"
+              "*ciao*",
+              "*buongiorno, buonasera*"
             ],
             [
               "how are you?",
-              "come stai?",
-              "come sta?"
+              "*come stai?*",
+              "*come sta?*"
             ],
             [
               "your name?",
-              "come ti chiami?",
-              "come si chiama?"
+              "*come ti chiami?*",
+              "*come si chiama?*"
             ],
             [
               "excuse me",
-              "scusa",
-              "scusi"
+              "*scusa*",
+              "*scusi*"
             ]
           ],
           "note": "",
@@ -1911,27 +1919,27 @@
           "body": "Short reactions you can use on their own.",
           "rows": [
             [
-              "meno male!",
+              "*meno male!*",
               "thank goodness!"
             ],
             [
-              "che peccato!",
+              "*che peccato!*",
               "what a shame!"
             ],
             [
-              "davvero?",
+              "*davvero?*",
               "really?"
             ],
             [
-              "magari!",
+              "*magari!*",
               "if only!"
             ],
             [
-              "dai!",
+              "*dai!*",
               "come on!"
             ],
             [
-              "allora…",
+              "*allora…*",
               "so, well then…"
             ]
           ],
@@ -1961,27 +1969,27 @@
           "body": "*Vorrei* is the polite way to ask for something.",
           "rows": [
             [
-              "vorrei…",
+              "*vorrei…*",
               "I would like…"
             ],
             [
-              "prendo…",
+              "*prendo…*",
               "I'll have…"
             ],
             [
-              "il conto",
+              "*il conto*",
               "the bill"
             ],
             [
-              "quant'è?",
+              "*quant'è?*",
               "how much is it?"
             ],
             [
-              "può ripetere?",
+              "*può ripetere?*",
               "can you repeat that?"
             ],
             [
-              "non lo so",
+              "*non lo so*",
               "I don't know"
             ]
           ],
@@ -2018,34 +2026,39 @@
           "body": "Can and want. The next verb stays in the *infinitive*.",
           "rows": [
             [
+              "",
+              "potere",
+              "volere"
+            ],
+            [
               "io",
-              "posso",
-              "voglio"
+              "*posso*",
+              "*voglio*"
             ],
             [
               "tu",
-              "puoi",
-              "vuoi"
+              "*puoi*",
+              "*vuoi*"
             ],
             [
               "lui, lei",
-              "può",
-              "vuole"
+              "*può*",
+              "*vuole*"
             ],
             [
               "noi",
-              "possiamo",
-              "vogliamo"
+              "*possiamo*",
+              "*vogliamo*"
             ],
             [
               "voi",
-              "potete",
-              "volete"
+              "*potete*",
+              "*volete*"
             ],
             [
               "loro",
-              "possono",
-              "vogliono"
+              "*possono*",
+              "*vogliono*"
             ]
           ],
           "note": "",
@@ -2074,34 +2087,39 @@
           "body": "Must, and to know or to know how to.",
           "rows": [
             [
+              "",
+              "dovere",
+              "sapere"
+            ],
+            [
               "io",
-              "devo",
-              "so"
+              "*devo*",
+              "*so*"
             ],
             [
               "tu",
-              "devi",
-              "sai"
+              "*devi*",
+              "*sai*"
             ],
             [
               "lui, lei",
-              "deve",
-              "sa"
+              "*deve*",
+              "*sa*"
             ],
             [
               "noi",
-              "dobbiamo",
-              "sappiamo"
+              "*dobbiamo*",
+              "*sappiamo*"
             ],
             [
               "voi",
-              "dovete",
-              "sapete"
+              "*dovete*",
+              "*sapete*"
             ],
             [
               "loro",
-              "devono",
-              "sanno"
+              "*devono*",
+              "*sanno*"
             ]
           ],
           "note": "",
@@ -2130,11 +2148,11 @@
           "body": "Both can mean can. *Sapere* is a skill you learned. *Potere* is permission or possibility.",
           "rows": [
             [
-              "so nuotare",
+              "*so nuotare*",
               "I know how to swim"
             ],
             [
-              "posso nuotare",
+              "*posso nuotare*",
               "I'm able or allowed to swim"
             ]
           ],
@@ -2165,15 +2183,15 @@
           "rows": [
             [
               "attached",
-              "posso aiutarti"
+              "*posso aiutarti*"
             ],
             [
               "before",
-              "ti posso aiutare"
+              "*ti posso aiutare*"
             ],
             [
               "never between",
-              "voglio lo vedere ✗"
+              "*voglio lo vedere ✗*"
             ]
           ],
           "note": "",
@@ -2203,33 +2221,33 @@
           "rows": [
             [
               "io",
-              "mi",
-              "alzo"
+              "*mi*",
+              "*alzo*"
             ],
             [
               "tu",
-              "ti",
-              "alzi"
+              "*ti*",
+              "*alzi*"
             ],
             [
               "lui, lei",
-              "si",
-              "alza"
+              "*si*",
+              "*alza*"
             ],
             [
               "noi",
-              "ci",
-              "alziamo"
+              "*ci*",
+              "*alziamo*"
             ],
             [
               "voi",
-              "vi",
-              "alzate"
+              "*vi*",
+              "*alzate*"
             ],
             [
               "loro",
-              "si",
-              "alzano"
+              "*si*",
+              "*alzano*"
             ]
           ],
           "note": "Also: vestirsi, lavarsi, divertirsi, chiamarsi, sedersi.",
@@ -2259,27 +2277,27 @@
           "rows": [
             [
               "io",
-              "voglio alzarmi"
+              "*voglio alzarmi*"
             ],
             [
               "tu",
-              "vuoi alzarti"
+              "*vuoi alzarti*"
             ],
             [
               "lui, lei",
-              "vuole alzarsi"
+              "*vuole alzarsi*"
             ],
             [
               "noi",
-              "vogliamo alzarci"
+              "*vogliamo alzarci*"
             ],
             [
               "voi",
-              "volete alzarvi"
+              "*volete alzarvi*"
             ],
             [
               "loro",
-              "vogliono alzarsi"
+              "*vogliono alzarsi*"
             ]
           ],
           "note": "",
@@ -2309,27 +2327,27 @@
           "rows": [
             [
               "io",
-              "mi sono alzato/a"
+              "*mi sono alzato/a*"
             ],
             [
               "tu",
-              "ti sei alzato/a"
+              "*ti sei alzato/a*"
             ],
             [
               "lui, lei",
-              "si è alzato/a"
+              "*si è alzato/a*"
             ],
             [
               "noi",
-              "ci siamo alzati/e"
+              "*ci siamo alzati/e*"
             ],
             [
               "voi",
-              "vi siete alzati/e"
+              "*vi siete alzati/e*"
             ],
             [
               "loro",
-              "si sono alzati/e"
+              "*si sono alzati/e*"
             ]
           ],
           "note": "",
@@ -2359,15 +2377,15 @@
           "rows": [
             [
               "-are → -ato",
-              "parlato"
+              "*parlato*"
             ],
             [
               "-ere → -uto",
-              "ricevuto"
+              "*ricevuto*"
             ],
             [
               "-ire → -ito",
-              "dormito"
+              "*dormito*"
             ]
           ],
           "note": "",
@@ -2396,44 +2414,44 @@
           "body": "The most common verbs are irregular, so learn these by heart.",
           "rows": [
             [
-              "fare",
-              "fatto"
+              "*fare*",
+              "*fatto*"
             ],
             [
-              "dire",
-              "detto"
+              "*dire*",
+              "*detto*"
             ],
             [
-              "leggere",
-              "letto"
+              "*leggere*",
+              "*letto*"
             ],
             [
-              "scrivere",
-              "scritto"
+              "*scrivere*",
+              "*scritto*"
             ],
             [
-              "vedere",
-              "visto"
+              "*vedere*",
+              "*visto*"
             ],
             [
-              "prendere",
-              "preso"
+              "*prendere*",
+              "*preso*"
             ],
             [
-              "mettere",
-              "messo"
+              "*mettere*",
+              "*messo*"
             ],
             [
-              "aprire",
-              "aperto"
+              "*aprire*",
+              "*aperto*"
             ],
             [
-              "chiedere",
-              "chiesto"
+              "*chiedere*",
+              "*chiesto*"
             ],
             [
-              "bere",
-              "bevuto"
+              "*bere*",
+              "*bevuto*"
             ]
           ],
           "note": "",
@@ -2463,19 +2481,19 @@
           "rows": [
             [
               "lo",
-              "l'ho visto"
+              "*l'ho visto*"
             ],
             [
               "la",
-              "l'ho vista"
+              "*l'ho vista*"
             ],
             [
               "li",
-              "li ho visti"
+              "*li ho visti*"
             ],
             [
               "le",
-              "le ho viste"
+              "*le ho viste*"
             ]
           ],
           "note": "",
@@ -2505,33 +2523,33 @@
           "rows": [
             [
               "io",
-              "sono",
-              "andato/a"
+              "*sono*",
+              "*andato/a*"
             ],
             [
               "tu",
-              "sei",
-              "andato/a"
+              "*sei*",
+              "*andato/a*"
             ],
             [
               "lui, lei",
-              "è",
-              "andato/a"
+              "*è*",
+              "*andato/a*"
             ],
             [
               "noi",
-              "siamo",
-              "andati/e"
+              "*siamo*",
+              "*andati/e*"
             ],
             [
               "voi",
-              "siete",
-              "andati/e"
+              "*siete*",
+              "*andati/e*"
             ],
             [
               "loro",
-              "sono",
-              "andati/e"
+              "*sono*",
+              "*andati/e*"
             ]
           ],
           "note": "Also: venire, entrare, arrivare, tornare, nascere, rimanere, essere, stare.",
@@ -2561,15 +2579,15 @@
           "rows": [
             [
               "direct object",
-              "avere"
+              "*avere*"
             ],
             [
               "motion or change",
-              "essere"
+              "*essere*"
             ],
             [
               "reflexive",
-              "essere"
+              "*essere*"
             ]
           ],
           "note": "",
@@ -2598,23 +2616,23 @@
           "body": "*Non* goes before the verb and the negative word after it. In the perfect it sits in the middle.",
           "rows": [
             [
-              "non… mai",
+              "*non… mai*",
               "never"
             ],
             [
-              "non… più",
+              "*non… più*",
               "no longer"
             ],
             [
-              "non… ancora",
+              "*non… ancora*",
               "not yet"
             ],
             [
-              "non… neanche",
+              "*non… neanche*",
               "not even"
             ]
           ],
-          "note": "*Sei mai stato in Italia?* means have you ever been to Italy? No non.",
+          "note": "*Sei mai stato in Italia?* means “Have you ever been to Italy?” Leave out non.",
           "examples": [
             {
               "italian": "*Non* vado *mai* al cinema.",
@@ -2640,15 +2658,15 @@
           "body": "Before the verb, no non. After the verb, *non* is needed.",
           "rows": [
             [
-              "nessuno viene",
+              "*nessuno viene*",
               "nobody is coming"
             ],
             [
-              "non viene nessuno",
+              "*non viene nessuno*",
               "nobody is coming"
             ],
             [
-              "non vedo niente",
+              "*non vedo niente*",
               "I see nothing"
             ]
           ],
@@ -2678,35 +2696,39 @@
           "body": "Question word, then verb, then subject.",
           "rows": [
             [
-              "che cosa",
+              "*che cosa*",
               "what"
             ],
             [
-              "chi",
+              "*chi*",
               "who"
             ],
             [
-              "dove",
+              "*dove*",
               "where"
             ],
             [
-              "quando",
+              "*quando*",
               "when"
             ],
             [
-              "come",
+              "*come*",
               "how"
             ],
             [
-              "perché",
+              "*perché*",
               "why, because"
             ],
             [
-              "quanto/a, quanti/e",
-              "how much, how many"
+              "*quanto*",
+              "how much"
             ],
             [
-              "quale, quali",
+              "*quanti*",
+              "how many"
+            ],
+            [
+              "*quale, quali*",
               "which"
             ]
           ],
@@ -2737,15 +2759,15 @@
           "rows": [
             [
               "question",
-              "chi"
+              "*chi*"
             ],
             [
               "whoever",
-              "chi"
+              "*chi*"
             ],
             [
               "after a noun",
-              "che"
+              "*che*"
             ]
           ],
           "note": "",
@@ -2774,19 +2796,19 @@
           "body": "With a noun it agrees, and the article follows. Alone, *tutto* is everything and *tutti* is everyone.",
           "rows": [
             [
-              "tutto il giorno",
+              "*tutto il giorno*",
               "all day"
             ],
             [
-              "tutta la settimana",
+              "*tutta la settimana*",
               "all week"
             ],
             [
-              "tutti i giorni",
+              "*tutti i giorni*",
               "every day"
             ],
             [
-              "tutte le sere",
+              "*tutte le sere*",
               "every evening"
             ]
           ],

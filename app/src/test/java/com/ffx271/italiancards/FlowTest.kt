@@ -1,6 +1,8 @@
 package com.ffx271.italiancards
 
 import android.content.Context
+import android.speech.tts.TextToSpeech
+import android.speech.tts.Voice
 import androidx.compose.material3.Surface
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.isRoot
@@ -12,15 +14,22 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.captureScreenRoboImage
+import java.util.Locale
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowTextToSpeech
 
 private const val PHONE = "w390dp-h844dp-420dpi"
 private const val SMALL = "w360dp-h640dp-320dpi"
@@ -28,6 +37,7 @@ private const val SMALL = "w360dp-h640dp-320dpi"
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = PHONE)
+@OptIn(ExperimentalRoborazziApi::class)
 class FlowTest {
     @get:Rule val compose = createComposeRule()
     private val context: Context = RuntimeEnvironment.getApplication()
@@ -37,7 +47,7 @@ class FlowTest {
     private fun startApp() = compose.setContent {
         ItalianCardsTheme { ItalianCardsApp(course, Speaker(context)) }
     }
-    private fun swipeOn() { compose.onRoot().performTouchInput { swipeLeft() }; compose.waitForIdle() }
+    private fun swipeOn() { compose.onRoot().performTouchInput { swipeLeft(width * 0.8f, width * 0.2f) }; compose.waitForIdle() }
     private fun card(n: Int) = compose.onNodeWithContentDescription("Card $n of 4").assertIsDisplayed()
 
     @Test fun walkThroughATopicAndBack() {
@@ -47,7 +57,7 @@ class FlowTest {
         card(1)
         compose.onNodeWithText("Module 5, Lesson", substring = true).assertIsDisplayed()
         swipeOn(); card(2)
-        compose.onRoot().performTouchInput { swipeRight() }; compose.waitForIdle(); card(1)
+        compose.onRoot().performTouchInput { swipeRight(width * 0.2f, width * 0.8f) }; compose.waitForIdle(); card(1)
         swipeOn(); swipeOn(); swipeOn(); card(4)
         shot("4-last-example")
         compose.onNodeWithText("Next topic").performClick()
@@ -60,10 +70,34 @@ class FlowTest {
 
     @Test fun surpriseMeOpensATopicAndCloseReturns() {
         startApp()
-        compose.onNodeWithText("Surprise me").performClick()
+        compose.onNodeWithContentDescription("Surprise me").performClick()
         card(1)
         compose.onNodeWithContentDescription("Back to modules").performClick()
         compose.onNodeWithText("Choose a module").assertIsDisplayed()
+    }
+
+    @Test fun listenAsksForAVoiceOnceThenSpeaks() {
+        ShadowTextToSpeech.addLanguageAvailability(Locale.ITALY)
+        listOf("it-a", "it-b").forEach {
+            ShadowTextToSpeech.addVoice(Voice(it, Locale.ITALY, Voice.QUALITY_HIGH, Voice.LATENCY_LOW, it == "it-b", emptySet()))
+        }
+        val speaker = Speaker(context)
+        val engine = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance())
+        if (speaker.state != SpeechState.Ready) engine.onInitListener.onInit(TextToSpeech.SUCCESS)
+        assertEquals(SpeechState.Ready, speaker.state)
+        compose.setContent { ItalianCardsTheme { ItalianCardsApp(course, speaker) } }
+        compose.onNodeWithText("Core verbs").performClick()
+        swipeOn()
+        compose.onNodeWithText("Listen").performClick()
+        compose.onNodeWithText("Voice 2").performClick()
+        captureScreenRoboImage("build/screens/voices.png")
+        assertEquals("it-b", speaker.chosenVoice)
+        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithText("Listen").performClick()
+        val spoken = engine.lastSpokenText
+        assertTrue(spoken, course[1].topics.any { t -> t.examples.first().spoken == spoken })
+        // The choice is remembered the next time the app opens.
+        assertEquals("it-b", Speaker(context).chosenVoice)
     }
 
     @Test @Config(qualifiers = "w390dp-h844dp-night-420dpi") fun darkTheme() {
