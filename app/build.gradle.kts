@@ -1,3 +1,6 @@
+import java.time.LocalDate
+import java.time.ZoneId
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -19,6 +22,8 @@ android {
         val build = System.getenv("GITHUB_RUN_NUMBER") ?: "1"
         versionCode = build.toInt()
         versionName = "0.2.$build"
+        // ISO 8601 date shown in About. A fixed zone stops evening builds showing tomorrow's UTC date.
+        buildConfigField("String", "BUILD_DATE", "\"${LocalDate.now(ZoneId.of("America/New_York"))}\"")
     }
     signingConfigs {
         if (signingKeystore != null) {
@@ -41,7 +46,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     testOptions {
         unitTests.isIncludeAndroidResources = true
         unitTests.all {

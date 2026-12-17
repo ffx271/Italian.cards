@@ -79,6 +79,21 @@ class FlowTest {
         compose.onNodeWithText("Choose a module").assertIsDisplayed()
     }
 
+    @Test fun menuOpensAbout() {
+        startApp()
+        compose.onNodeWithContentDescription("Menu").performClick()
+        compose.waitForIdle()
+        captureScreenRoboImage("build/screens/menu.png")
+        compose.onNodeWithText("About").performClick()
+        compose.onNodeWithText(BuildConfig.VERSION_NAME, substring = true).assertIsDisplayed()
+        compose.onNodeWithText(BuildConfig.BUILD_DATE, substring = true).assertIsDisplayed()
+        assertTrue(BuildConfig.VERSION_NAME, Regex("""\d+\.\d+\.\d+""").matches(BuildConfig.VERSION_NAME))
+        assertEquals(BuildConfig.BUILD_DATE, java.time.LocalDate.parse(BuildConfig.BUILD_DATE).toString())
+        captureScreenRoboImage("build/screens/about.png")
+        compose.onNodeWithText("Close").performClick()
+        compose.onNodeWithText("Choose a module").assertIsDisplayed()
+    }
+
     @Test fun listenAsksForAVoiceOnceThenSpeaks() {
         ShadowTextToSpeech.addLanguageAvailability(Locale.ITALY)
         listOf("it-a", "it-b").forEach {
