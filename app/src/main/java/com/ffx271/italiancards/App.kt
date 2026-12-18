@@ -57,6 +57,7 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
     var seen by rememberSaveable { mutableStateOf(listOf<String>()) }
     var pickingVoice by rememberSaveable { mutableStateOf(false) }
     var pickingTheme by rememberSaveable { mutableStateOf(false) }
+    var pickingColors by rememberSaveable { mutableStateOf(false) }
     var showingAbout by rememberSaveable { mutableStateOf(false) }
 
     val module = course.find { m -> m.topics.any { it.id == topicId } }
@@ -83,6 +84,7 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
             onModule = ::open,
             onSurprise = { open(course.random()) },
             onTheme = { pickingTheme = true },
+            onColors = { pickingColors = true },
             onVoice = { pickingVoice = true },
             onAbout = { showingAbout = true },
         )
@@ -106,7 +108,26 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
         }
     }
 
-    if (pickingTheme) ThemeDialog(settings) { pickingTheme = false }
+    if (pickingTheme) {
+        ChoiceDialog(
+            title = "Choose a theme",
+            options = ThemeChoice.entries,
+            selected = settings.theme,
+            label = { it.label },
+            onChoose = settings::chooseTheme,
+            onDismiss = { pickingTheme = false },
+        )
+    }
+    if (pickingColors) {
+        ChoiceDialog(
+            title = "Choose a color scheme",
+            options = ColorChoice.entries,
+            selected = settings.colors,
+            label = { it.label },
+            onChoose = settings::chooseColors,
+            onDismiss = { pickingColors = false },
+        )
+    }
     if (showingAbout) AboutDialog { showingAbout = false }
 
     if (pickingVoice) {
@@ -123,6 +144,7 @@ private fun HomeScreen(
     onModule: (Module) -> Unit,
     onSurprise: () -> Unit,
     onTheme: () -> Unit,
+    onColors: () -> Unit,
     onVoice: () -> Unit,
     onAbout: () -> Unit,
 ) {
@@ -154,7 +176,7 @@ private fun HomeScreen(
                         style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.weight(1f).semantics { heading() },
                     )
-                    HomeMenu(onTheme, onVoice, onAbout)
+                    HomeMenu(onTheme, onColors, onVoice, onAbout)
                 }
             }
             items(course, key = { it.id }) { module -> ModuleRow(module) { onModule(module) } }
@@ -164,14 +186,24 @@ private fun HomeScreen(
 
 /** The front page menu. Add new options here. */
 @Composable
-private fun HomeMenu(onTheme: () -> Unit, onVoice: () -> Unit, onAbout: () -> Unit) {
+private fun HomeMenu(
+    onTheme: () -> Unit,
+    onColors: () -> Unit,
+    onVoice: () -> Unit,
+    onAbout: () -> Unit,
+) {
     var open by rememberSaveable { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
             Icon(painterResource(R.drawable.ic_menu), contentDescription = "Menu")
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            listOf("Theme" to onTheme, "Voice" to onVoice, "About" to onAbout).forEach { (label, action) ->
+            listOf(
+                "Theme" to onTheme,
+                "Color Scheme" to onColors,
+                "Voice" to onVoice,
+                "About" to onAbout,
+            ).forEach { (label, action) ->
                 DropdownMenuItem(
                     text = { Text(label) },
                     onClick = {
@@ -184,15 +216,23 @@ private fun HomeMenu(onTheme: () -> Unit, onVoice: () -> Unit, onAbout: () -> Un
     }
 }
 
+/** Pick one of a few options. Each choice applies straight away. */
 @Composable
-private fun ThemeDialog(settings: AppSettings, onDismiss: () -> Unit) {
+private fun <T> ChoiceDialog(
+    title: String,
+    options: List<T>,
+    selected: T,
+    label: (T) -> String,
+    onChoose: (T) -> Unit,
+    onDismiss: () -> Unit,
+) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Choose a theme") },
+        title = { Text(title) },
         text = {
             Column(Modifier.selectableGroup()) {
-                ThemeChoice.entries.forEach { choice ->
-                    ChoiceRow(choice.label, selected = choice == settings.theme) { settings.chooseTheme(choice) }
+                options.forEach { option ->
+                    ChoiceRow(label(option), selected = option == selected) { onChoose(option) }
                 }
             }
         },

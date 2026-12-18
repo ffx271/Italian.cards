@@ -236,7 +236,7 @@ private fun ExampleCard(
             Text(example.english, style = MaterialTheme.typography.titleLarge, color = soft)
             Button(
                 onClick = { onListen(example) },
-                colors = ButtonDefaults.buttonColors(colors.tertiary, colors.onTertiary),
+                colors = ButtonDefaults.buttonColors(colors.tertiaryContainer, colors.onTertiaryContainer),
                 modifier = Modifier.heightIn(min = 56.dp),
             ) {
                 Icon(painterResource(R.drawable.ic_speaker), contentDescription = null, Modifier.size(24.dp))
