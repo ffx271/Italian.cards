@@ -3,7 +3,7 @@
 A small Android app for revising Italian grammar (A1–A2), one swipeable card at a time.
 
 Pick a module, or tap **Surprise me**. It covers Modules 1–7 of the course, up to Lesson 24. You get one topic: an explanation card, then three examples.
-Tap **Listen** to hear an example in an Italian voice. The menu on the first screen has the theme, the voice and the app version.
+Tap **Listen** to hear an example in an Italian voice. The menu on the first screen has the theme, the color scheme, the voice and the app version.
 
 ## Install
 
@@ -32,3 +32,7 @@ Put `*asterisks*` around words to highlight them. In a topic, every row needs th
 
 Open the folder in Android Studio, or run `./gradlew assembleDebug testDebugUnitTest`.
 The tests check every card, walk through the app, and save screenshots in `app/build/screens`.
+
+## Credits
+
+The Retro color scheme uses the font Jersey 15, under the [SIL Open Font License](app/src/main/assets/licenses/Jersey15-OFL.txt).

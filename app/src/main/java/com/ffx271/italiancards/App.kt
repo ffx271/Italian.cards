@@ -2,6 +2,7 @@ package com.ffx271.italiancards
 
 import android.content.Intent
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,6 +29,7 @@ import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -41,6 +43,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -57,6 +60,7 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
     var seen by rememberSaveable { mutableStateOf(listOf<String>()) }
     var pickingVoice by rememberSaveable { mutableStateOf(false) }
     var pickingTheme by rememberSaveable { mutableStateOf(false) }
+    var pickingColors by rememberSaveable { mutableStateOf(false) }
     var showingAbout by rememberSaveable { mutableStateOf(false) }
 
     val module = course.find { m -> m.topics.any { it.id == topicId } }
@@ -83,6 +87,7 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
             onModule = ::open,
             onSurprise = { open(course.random()) },
             onTheme = { pickingTheme = true },
+            onColors = { pickingColors = true },
             onVoice = { pickingVoice = true },
             onAbout = { showingAbout = true },
         )
@@ -106,7 +111,26 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
         }
     }
 
-    if (pickingTheme) ThemeDialog(settings) { pickingTheme = false }
+    if (pickingTheme) {
+        ChoiceDialog(
+            title = "Choose a theme",
+            options = ThemeChoice.entries,
+            selected = settings.theme,
+            label = { it.label },
+            onChoose = settings::chooseTheme,
+            onDismiss = { pickingTheme = false },
+        )
+    }
+    if (pickingColors) {
+        ChoiceDialog(
+            title = "Choose a color scheme",
+            options = ColorChoice.entries,
+            selected = settings.colors,
+            label = { it.label },
+            onChoose = settings::chooseColors,
+            onDismiss = { pickingColors = false },
+        )
+    }
     if (showingAbout) AboutDialog { showingAbout = false }
 
     if (pickingVoice) {
@@ -123,9 +147,15 @@ private fun HomeScreen(
     onModule: (Module) -> Unit,
     onSurprise: () -> Unit,
     onTheme: () -> Unit,
+    onColors: () -> Unit,
     onVoice: () -> Unit,
     onAbout: () -> Unit,
 ) {
+    val menu = @Composable { HomeMenu(onTheme, onColors, onVoice, onAbout) }
+    if (LocalRetro.current) {
+        RetroHomeScreen(course, onModule, onSurprise, menu)
+        return
+    }
     Scaffold(
         floatingActionButton = {
             ExtendedFloatingActionButton(
@@ -154,7 +184,7 @@ private fun HomeScreen(
                         style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.weight(1f).semantics { heading() },
                     )
-                    HomeMenu(onTheme, onVoice, onAbout)
+                    menu()
                 }
             }
             items(course, key = { it.id }) { module -> ModuleRow(module) { onModule(module) } }
@@ -164,14 +194,34 @@ private fun HomeScreen(
 
 /** The front page menu. Add new options here. */
 @Composable
-private fun HomeMenu(onTheme: () -> Unit, onVoice: () -> Unit, onAbout: () -> Unit) {
+private fun HomeMenu(
+    onTheme: () -> Unit,
+    onColors: () -> Unit,
+    onVoice: () -> Unit,
+    onAbout: () -> Unit,
+) {
     var open by rememberSaveable { mutableStateOf(false) }
+    val retro = LocalRetro.current
     Box {
         IconButton(onClick = { open = true }) {
-            Icon(painterResource(R.drawable.ic_menu), contentDescription = "Menu")
+            if (retro) {
+                RetroIcon(RetroIcon.Menu, contentDescription = "Menu")
+            } else {
+                Icon(painterResource(R.drawable.ic_menu), contentDescription = "Menu")
+            }
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            listOf("Theme" to onTheme, "Voice" to onVoice, "About" to onAbout).forEach { (label, action) ->
+        DropdownMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            shape = if (retro) RectangleShape else MenuDefaults.shape,
+            border = if (retro) BorderStroke(2.dp, MaterialTheme.colorScheme.onSurface) else null,
+        ) {
+            listOf(
+                "Theme" to onTheme,
+                "Color Scheme" to onColors,
+                "Voice" to onVoice,
+                "About" to onAbout,
+            ).forEach { (label, action) ->
                 DropdownMenuItem(
                     text = { Text(label) },
                     onClick = {
@@ -184,35 +234,63 @@ private fun HomeMenu(onTheme: () -> Unit, onVoice: () -> Unit, onAbout: () -> Un
     }
 }
 
+/** Every dialog in the app. [extra] is an optional second button: its label and action. */
 @Composable
-private fun ThemeDialog(settings: AppSettings, onDismiss: () -> Unit) {
+private fun AppDialog(
+    title: String,
+    confirm: String,
+    onDismiss: () -> Unit,
+    extra: Pair<String, () -> Unit>? = null,
+    content: @Composable () -> Unit,
+) {
+    if (LocalRetro.current) {
+        RetroDialog(
+            title = title,
+            onDismiss = onDismiss,
+            buttons = {
+                if (extra != null) RetroButton(onClick = extra.second) { Text(extra.first) }
+                RetroDefaultButton(onClick = onDismiss) { Text(confirm) }
+            },
+            content = { content() },
+        )
+        return
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Choose a theme") },
-        text = {
-            Column(Modifier.selectableGroup()) {
-                ThemeChoice.entries.forEach { choice ->
-                    ChoiceRow(choice.label, selected = choice == settings.theme) { settings.chooseTheme(choice) }
-                }
-            }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } },
+        title = { Text(title) },
+        text = content,
+        confirmButton = { TextButton(onClick = onDismiss) { Text(confirm) } },
+        dismissButton = extra?.let { (label, action) -> { TextButton(onClick = action) { Text(label) } } },
     )
+}
+
+/** Pick one of a few options. Each choice applies straight away. */
+@Composable
+private fun <T> ChoiceDialog(
+    title: String,
+    options: List<T>,
+    selected: T,
+    label: (T) -> String,
+    onChoose: (T) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AppDialog(title, confirm = "Done", onDismiss = onDismiss) {
+        Column(Modifier.selectableGroup()) {
+            options.forEach { option ->
+                ChoiceRow(label(option), selected = option == selected) { onChoose(option) }
+            }
+        }
+    }
 }
 
 @Composable
 private fun AboutDialog(onDismiss: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.app_name)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                AboutRow("Version", BuildConfig.VERSION_NAME)
-                AboutRow("Built", BuildConfig.BUILD_DATE)
-            }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
-    )
+    AppDialog(stringResource(R.string.app_name), confirm = "Close", onDismiss = onDismiss) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            AboutRow("Version", BuildConfig.VERSION_NAME)
+            AboutRow("Built", BuildConfig.BUILD_DATE)
+        }
+    }
 }
 
 @Composable
@@ -262,43 +340,40 @@ private fun ModuleRow(module: Module, onClick: () -> Unit) {
 private fun VoiceDialog(speaker: Speaker, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val unavailable = speaker.state == SpeechState.Unavailable
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(if (unavailable) "No Italian voice found" else "Choose a voice") },
-        text = {
-            when {
-                unavailable -> Text(
-                    "Install Italian voice data in your phone's text-to-speech settings, then come back.",
-                )
-                speaker.state == SpeechState.Starting -> Text("Getting the voices ready…")
-                speaker.voices.isEmpty() -> Text("Your phone will use its standard Italian voice.")
-                else -> Column {
-                    Text("Tap a voice to hear it. Your last choice is saved.")
-                    LazyColumn(Modifier.padding(top = 8.dp).selectableGroup()) {
-                        items(speaker.voices, key = { it.id }) { voice ->
-                            ChoiceRow(
-                                label = "Voice ${speaker.voices.indexOf(voice) + 1}",
-                                detail = if (voice.needsInternet) "Needs internet" else null,
-                                selected = voice.id == speaker.chosenVoice,
-                            ) {
-                                speaker.choose(voice.id)
-                                speaker.speak(SAMPLE, voice.id)
-                            }
+    AppDialog(
+        title = if (unavailable) "No Italian voice found" else "Choose a voice",
+        confirm = if (unavailable) "Close" else "Done",
+        onDismiss = onDismiss,
+        extra = if (!unavailable) null else {
+            "Open settings" to {
+                runCatching { context.startActivity(Intent("com.android.settings.TTS_SETTINGS")) }
+                onDismiss()
+            }
+        },
+    ) {
+        when {
+            unavailable -> Text(
+                "Install Italian voice data in your phone's text-to-speech settings, then come back.",
+            )
+            speaker.state == SpeechState.Starting -> Text("Getting the voices ready…")
+            speaker.voices.isEmpty() -> Text("Your phone will use its standard Italian voice.")
+            else -> Column {
+                Text("Tap a voice to hear it. Your last choice is saved.")
+                LazyColumn(Modifier.padding(top = 8.dp).selectableGroup()) {
+                    items(speaker.voices, key = { it.id }) { voice ->
+                        ChoiceRow(
+                            label = "Voice ${speaker.voices.indexOf(voice) + 1}",
+                            detail = if (voice.needsInternet) "Needs internet" else null,
+                            selected = voice.id == speaker.chosenVoice,
+                        ) {
+                            speaker.choose(voice.id)
+                            speaker.speak(SAMPLE, voice.id)
                         }
                     }
                 }
             }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(if (unavailable) "Close" else "Done") } },
-        dismissButton = if (!unavailable) null else {
-            {
-                TextButton(onClick = {
-                    runCatching { context.startActivity(Intent("com.android.settings.TTS_SETTINGS")) }
-                    onDismiss()
-                }) { Text("Open settings") }
-            }
-        },
-    )
+        }
+    }
 }
 
 @Composable
@@ -310,7 +385,12 @@ private fun ChoiceRow(label: String, selected: Boolean, detail: String? = null, 
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 12.dp))
+        if (LocalRetro.current) {
+            val icon = if (selected) RetroIcon.RadioOn else RetroIcon.RadioOff
+            RetroIcon(icon, contentDescription = null, Modifier.padding(end = 14.dp))
+        } else {
+            RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 12.dp))
+        }
         Column {
             Text(label, style = MaterialTheme.typography.bodyLarge)
             if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall)

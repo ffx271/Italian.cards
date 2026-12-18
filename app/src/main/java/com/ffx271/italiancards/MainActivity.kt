@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
                 val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
-            ItalianCardsTheme(dark) { ItalianCardsApp(course, speaker, settings) }
+            ItalianCardsTheme(dark, settings.colors) { ItalianCardsApp(course, speaker, settings) }
         }
     }
 

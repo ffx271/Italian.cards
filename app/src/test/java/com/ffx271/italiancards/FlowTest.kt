@@ -7,6 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -17,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
@@ -53,7 +55,9 @@ class FlowTest {
     private fun shot(name: String) = compose.onRoot().captureRoboImage("build/screens/$name.png")
     private fun startApp() = compose.setContent {
         val settings = remember { AppSettings(context) }
-        ItalianCardsTheme(settings.theme.isDark()) { ItalianCardsApp(course, Speaker(context), settings) }
+        ItalianCardsTheme(settings.theme.isDark(), settings.colors) {
+            ItalianCardsApp(course, Speaker(context), settings)
+        }
     }
     private fun swipeOn() { compose.onRoot().performTouchInput { swipeLeft(width * 0.8f, width * 0.2f) }; compose.waitForIdle() }
     private fun card(n: Int) = compose.onNodeWithContentDescription("Card $n of 4").assertIsDisplayed()
@@ -118,6 +122,99 @@ class FlowTest {
         compose.onNodeWithContentDescription("Menu").performClick()
         compose.onNodeWithText("Voice").performClick()
         compose.onNodeWithText("Choose a voice").assertIsDisplayed()
+    }
+
+    @Test fun colorSchemeChangesTheAppAndIsRemembered() {
+        assertEquals(listOf("Green", "Blue", "Purple", "Retro"), ColorChoice.entries.map { it.label })
+        var primary = Color.Unspecified
+        val settings = AppSettings(context)
+        compose.setContent {
+            ItalianCardsTheme(settings.theme.isDark(), settings.colors) {
+                primary = MaterialTheme.colorScheme.primary
+                ItalianCardsApp(course, Speaker(context), settings)
+            }
+        }
+        compose.onNodeWithContentDescription("Menu").performClick()
+        compose.onNodeWithText("Color Scheme").performClick()
+        compose.onNodeWithText("Green").assertIsSelected()
+        ColorChoice.entries.reversed().forEach { choice ->
+            compose.onNodeWithText(choice.label).performClick()
+            compose.onNodeWithText(choice.label).assertIsSelected()
+            captureScreenRoboImage("build/screens/colors-${choice.label}.png")
+            assertEquals(choice.light.primary, primary)
+            assertEquals(choice, AppSettings(context).colors)
+        }
+    }
+
+    @Test fun retroWalkThrough() {
+        AppSettings(context).chooseColors(ColorChoice.Retro)
+        startApp()
+        shot("retro-1-home")
+        compose.onNodeWithContentDescription("Menu").performClick()
+        compose.waitForIdle()
+        captureScreenRoboImage("build/screens/retro-2-menu.png")
+        compose.onNodeWithText("About").performClick()
+        compose.onNodeWithText(BuildConfig.VERSION_NAME, substring = true).assertIsDisplayed()
+        captureScreenRoboImage("build/screens/retro-3-about.png")
+        compose.onNodeWithText("Close").performClick()
+        compose.onNodeWithText("More grammar").performClick()
+        card(1)
+        compose.onNodeWithText("Module 5, Lesson", substring = true).assertIsDisplayed()
+        shot("retro-4-rule")
+        swipeOn(); card(2)
+        shot("retro-5-example")
+        swipeOn(); swipeOn(); card(4)
+        shot("retro-6-last")
+        compose.onNodeWithText("Next topic").performClick()
+        card(1)
+        compose.onNodeWithContentDescription("Back to modules").performClick()
+        compose.onNodeWithText("Surprise me").performClick()
+        card(1)
+    }
+
+    @Test @Config(qualifiers = "w360dp-h640dp-night-320dpi") fun retroOnASmallDarkPhone() {
+        AppSettings(context).chooseColors(ColorChoice.Retro)
+        startApp()
+        shot("retro-small-1-home")
+        compose.onNodeWithText("Surprise me").assertIsDisplayed()
+    }
+
+    @Test @Config(qualifiers = "w360dp-h640dp-night-320dpi") fun retroLongestExampleOnASmallPhone() {
+        val module = course[6]
+        val topic = module.topics.first { t -> t.examples.any { "Ai miei nonni" in it.italian } }
+        compose.setContent {
+            ItalianCardsTheme(colors = ColorChoice.Retro) { CardsScreen(module, topic, {}, {}, {}, {}) }
+        }
+        shot("retro-small-2-rule")
+        repeat(3) { swipeOn() }
+        compose.onNodeWithText("Listen").assertIsDisplayed()
+        shot("retro-small-3-last")
+        compose.onNodeWithText("Next topic").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Back to modules").performScrollTo().assertIsDisplayed()
+        shot("retro-small-4-scrolled")
+    }
+
+    /** Text needs a contrast of at least 4.5 to 1 in every scheme. */
+    @Test fun everyColorSchemeIsReadable() {
+        ColorChoice.entries.forEach { choice ->
+            listOf(choice.light, choice.dark).forEach { c ->
+                listOf(
+                    c.onBackground to c.background,
+                    c.onSecondaryContainer to c.secondaryContainer,
+                    c.onSurfaceVariant to c.secondaryContainer,
+                    c.onSurfaceVariant to c.surfaceContainerLowest,
+                    c.onPrimary to c.primary,
+                    c.primary to c.surfaceContainerLowest,
+                    c.onPrimaryContainer to c.primaryContainer,
+                    c.tertiary to c.primaryContainer,
+                    c.onTertiaryContainer to c.tertiaryContainer,
+                ).forEach { (text, behind) ->
+                    val (dim, bright) = listOf(text.luminance(), behind.luminance()).sorted()
+                    val contrast = (bright + 0.05f) / (dim + 0.05f)
+                    assertTrue("${choice.label}: $text on $behind is $contrast", contrast >= 4.5f)
+                }
+            }
+        }
     }
 
     @Test fun theActivityStarts() {
@@ -206,6 +303,19 @@ class EveryTopicTest(private val module: Int) {
             compose.runOnIdle { current.value = t }
             compose.onNodeWithText(t.title).assertExists()
             compose.onNode(isRoot()).captureRoboImage("build/screens/topics/${t.id}.png")
+        }
+    }
+
+    @Test fun drawRetroExplanations() {
+        val m = loadCourse(RuntimeEnvironment.getApplication())[module]
+        val current = androidx.compose.runtime.mutableStateOf(m.topics.first())
+        compose.setContent {
+            ItalianCardsTheme(colors = ColorChoice.Retro) { CardsScreen(m, current.value, {}, {}, {}, {}) }
+        }
+        m.topics.forEach { t ->
+            compose.runOnIdle { current.value = t }
+            compose.onNodeWithText(t.title).assertExists()
+            compose.onNode(isRoot()).captureRoboImage("build/screens/topics/retro-${t.id}.png")
         }
     }
 

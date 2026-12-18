@@ -21,12 +21,24 @@ class AppSettings(context: Context) {
     )
         private set
 
+    var colors by mutableStateOf(
+        prefs.getString(KEY_COLORS, null).let { saved -> ColorChoice.entries.find { it.name == saved } }
+            ?: ColorChoice.Green,
+    )
+        private set
+
     fun chooseTheme(choice: ThemeChoice) {
         theme = choice
         prefs.edit().putString(KEY_THEME, choice.name).apply()
     }
 
+    fun chooseColors(choice: ColorChoice) {
+        colors = choice
+        prefs.edit().putString(KEY_COLORS, choice.name).apply()
+    }
+
     private companion object {
         const val KEY_THEME = "theme"
+        const val KEY_COLORS = "colors"
     }
 }

@@ -65,6 +65,11 @@ fun CardsScreen(
     val pager = rememberPagerState { topic.examples.size + 1 }
     LaunchedEffect(pager) { snapshotFlow { pager.settledPage }.drop(1).collect { onCardChanged() } }
 
+    if (LocalRetro.current) {
+        RetroCardsScreen(module, topic, pager, onListen, onNextTopic, onClose)
+        return
+    }
+
     Scaffold { insets ->
         Column(Modifier.fillMaxSize().padding(insets)) {
             TopBar(pager.currentPage, pager.pageCount, onClose)
@@ -120,7 +125,7 @@ private fun TopBar(page: Int, count: Int, onClose: () -> Unit) {
     }
 }
 
-/** A full-height card. The content scrolls if it doesn't fit, such as with large text. */
+/** A full-height card. */
 @Composable
 private fun FullCard(color: Color, contentColor: Color, content: @Composable ColumnScope.() -> Unit) {
     Surface(
@@ -129,19 +134,33 @@ private fun FullCard(color: Color, contentColor: Color, content: @Composable Col
         contentColor = contentColor,
         modifier = Modifier.fillMaxSize(),
     ) {
-        BoxWithConstraints {
-            Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .fillMaxWidth()
-                    .heightIn(min = maxHeight)
-                    .padding(24.dp),
-                verticalArrangement = Arrangement.SpaceBetween,
-                content = content,
-            )
-        }
+        FillingColumn(Modifier, PaddingValues(24.dp), Arrangement.SpaceBetween, content)
     }
 }
+
+/** A column at least as tall as its space, which scrolls when the content is taller. */
+@Composable
+fun FillingColumn(
+    modifier: Modifier,
+    padding: PaddingValues,
+    arrangement: Arrangement.Vertical,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    BoxWithConstraints(modifier) {
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .fillMaxWidth()
+                .heightIn(min = maxHeight)
+                .padding(padding),
+            verticalArrangement = arrangement,
+            content = content,
+        )
+    }
+}
+
+fun lessonLabel(module: Module, topic: Topic): String =
+    "Module ${module.id}, " + if (topic.lesson == 0) "extra lesson" else "Lesson ${topic.lesson}"
 
 @Composable
 private fun ExplanationCard(module: Module, topic: Topic) {
@@ -149,7 +168,7 @@ private fun ExplanationCard(module: Module, topic: Topic) {
     FullCard(colors.surfaceContainerLowest, colors.onSurface) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(
-                "Module ${module.id}, " + if (topic.lesson == 0) "extra lesson" else "Lesson ${topic.lesson}",
+                lessonLabel(module, topic),
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.primary,
             )
@@ -159,11 +178,11 @@ private fun ExplanationCard(module: Module, topic: Topic) {
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.semantics { heading() },
             )
-            Text(emphasised(topic.body), style = MaterialTheme.typography.bodyLarge, fontSize = 18.sp, lineHeight = 26.sp)
+            Text(emphasised(topic.body, Bold), style = MaterialTheme.typography.bodyLarge, fontSize = 18.sp, lineHeight = 26.sp)
             RuleTable(topic.rows)
             if (topic.note.isNotEmpty()) {
                 Text(
-                    emphasised(topic.note),
+                    emphasised(topic.note, Bold),
                     style = MaterialTheme.typography.bodyLarge,
                     color = colors.onSurfaceVariant,
                 )
@@ -179,10 +198,19 @@ private fun ExplanationCard(module: Module, topic: Topic) {
 }
 
 @Composable
-private fun RuleTable(rows: List<List<String>>) {
+fun RuleTable(rows: List<List<String>>) {
     val columns = rows.first().size
     // Give longer columns more room, within limits so no column gets squeezed.
     val weights = List(columns) { c -> rows.maxOf { it[c].replace("*", "").length }.coerceIn(7, 16).toFloat() }
+    if (LocalRetro.current) {
+        Column(Modifier.fillMaxWidth().retroBox(corner = 4).padding(horizontal = 14.dp, vertical = 4.dp)) {
+            rows.forEachIndexed { i, row ->
+                val line = if (i < rows.lastIndex) Modifier.lineBelow(dotted = true) else Modifier
+                RuleRow(row, weights, SpanStyle(), line.padding(vertical = 6.dp))
+            }
+        }
+        return
+    }
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.secondaryContainer,
@@ -192,21 +220,24 @@ private fun RuleTable(rows: List<List<String>>) {
             Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            rows.forEach { row ->
-                // Read each row as one item in TalkBack.
-                Row(
-                    Modifier.semantics(mergeDescendants = true) {},
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    row.forEachIndexed { c, cell ->
-                        Text(
-                            emphasised(cell),
-                            style = MaterialTheme.typography.bodyLarge,
-                            modifier = Modifier.weight(weights[c]),
-                        )
-                    }
-                }
-            }
+            rows.forEach { row -> RuleRow(row, weights, Bold) }
+        }
+    }
+}
+
+@Composable
+private fun RuleRow(row: List<String>, weights: List<Float>, mark: SpanStyle, modifier: Modifier = Modifier) {
+    // Read each row as one item in TalkBack.
+    Row(
+        modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        row.forEachIndexed { c, cell ->
+            Text(
+                emphasised(cell, mark),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(weights[c]),
+            )
         }
     }
 }
@@ -229,14 +260,14 @@ private fun ExampleCard(
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Text(
-                emphasised(example.italian, colors.tertiary, ITALIAN),
+                emphasised(example.italian, SpanStyle(color = colors.tertiary), ITALIAN),
                 style = MaterialTheme.typography.displaySmall,
                 fontWeight = FontWeight.Medium,
             )
             Text(example.english, style = MaterialTheme.typography.titleLarge, color = soft)
             Button(
                 onClick = { onListen(example) },
-                colors = ButtonDefaults.buttonColors(colors.tertiary, colors.onTertiary),
+                colors = ButtonDefaults.buttonColors(colors.tertiaryContainer, colors.onTertiaryContainer),
                 modifier = Modifier.heightIn(min = 56.dp),
             ) {
                 Icon(painterResource(R.drawable.ic_speaker), contentDescription = null, Modifier.size(24.dp))
@@ -269,18 +300,23 @@ private fun ExampleCard(
     }
 }
 
-private val ITALIAN = LocaleList("it-IT")
+val ITALIAN = LocaleList("it-IT")
+private val Bold = SpanStyle(fontWeight = FontWeight.Bold)
 
-/** Turns *marked* words bold, or coloured when [color] is given. */
-private fun emphasised(text: String, color: Color? = null, locale: LocaleList? = null): AnnotatedString =
-    buildAnnotatedString {
-        withStyle(SpanStyle(localeList = locale)) {
-            text.split("*").forEachIndexed { i, part ->
-                when {
-                    i % 2 == 0 -> append(part)
-                    color != null -> withStyle(SpanStyle(color = color)) { append(part) }
-                    else -> withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(part) }
-                }
+/** Shows *marked* words in the style [mark]. [padded] adds a little space inside a colored background. */
+fun emphasised(
+    text: String,
+    mark: SpanStyle,
+    locale: LocaleList? = null,
+    padded: Boolean = false,
+): AnnotatedString = buildAnnotatedString {
+    withStyle(SpanStyle(localeList = locale)) {
+        text.split("*").forEachIndexed { i, part ->
+            when {
+                i % 2 == 0 -> append(part)
+                padded -> withStyle(mark) { append("\u00A0$part\u00A0") }
+                else -> withStyle(mark) { append(part) }
             }
         }
     }
+}
