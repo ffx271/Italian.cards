@@ -195,12 +195,13 @@ fun RetroWindow(
             Text(
                 title,
                 style = MaterialTheme.typography.titleLarge,
+                fontSize = 24.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
-                    .padding(horizontal = 58.dp)
+                    .padding(horizontal = 50.dp)
                     .then(plain)
-                    .padding(horizontal = 10.dp)
+                    .padding(horizontal = 8.dp)
                     .semantics { heading() },
             )
             if (right != null) Box(plain.align(Alignment.CenterEnd)) { right() }

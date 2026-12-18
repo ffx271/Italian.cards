@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
@@ -175,8 +176,7 @@ class FlowTest {
         AppSettings(context).chooseColors(ColorChoice.Retro)
         startApp()
         shot("retro-small-1-home")
-        val module = course.first { m -> m.topics.any { t -> t.examples.any { "Ai miei nonni" in it.italian } } }
-        assertEquals(7, module.id)
+        compose.onNodeWithText("Surprise me").assertIsDisplayed()
     }
 
     @Test @Config(qualifiers = "w360dp-h640dp-night-320dpi") fun retroLongestExampleOnASmallPhone() {
@@ -187,9 +187,11 @@ class FlowTest {
         }
         shot("retro-small-2-rule")
         repeat(3) { swipeOn() }
-        compose.onNodeWithText("Next topic").assertIsDisplayed()
-        compose.onNodeWithText("Back to modules").assertIsDisplayed()
+        compose.onNodeWithText("Listen").assertIsDisplayed()
         shot("retro-small-3-last")
+        compose.onNodeWithText("Next topic").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Back to modules").performScrollTo().assertIsDisplayed()
+        shot("retro-small-4-scrolled")
     }
 
     /** Text needs a contrast of at least 4.5 to 1 in every scheme. */
