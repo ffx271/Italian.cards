@@ -69,6 +69,16 @@ jobs:
           path: |
             app/build/screens
             app/build/reports
+      - name: Temporary - screenshots in the log
+        if: always()
+        run: |
+          sudo apt-get install -y -q imagemagick >/dev/null
+          cd app/build/screens
+          montage $(ls retro-[0-9]*.png colors-Retro.png) -resize 420x -tile 4x -geometry +8+8 -background '#88a' flow.jpg
+          montage $(ls retro-small*.png colors-Green.png colors-Blue.png colors-Purple.png) -resize 360x -tile 6x -geometry +8+8 -background '#88a' more.jpg
+          for m in 1 2 3 4 5 6 7; do montage $(ls -v topics/retro-m$m-*.png) -resize 300x -tile 7x -geometry +6+6 -background '#88a' r$m.jpg; done
+          convert retro-5-example.png -crop 620x520+0+0 +repage crop.jpg
+          for f in flow more crop r1 r2 r3 r4 r5 r6 r7; do mogrify -quality 70 $f.jpg; echo "@@$f"; base64 -w 4000 $f.jpg; echo "@@end"; done
 
   # Posts signed builds of main for direct download. Only this job can write to the repository.
   release:

@@ -124,7 +124,7 @@ class FlowTest {
     }
 
     @Test fun colorSchemeChangesTheAppAndIsRemembered() {
-        assertEquals(listOf("Green", "Blue", "Purple"), ColorChoice.entries.map { it.label })
+        assertEquals(listOf("Green", "Blue", "Purple", "Retro"), ColorChoice.entries.map { it.label })
         var primary = Color.Unspecified
         val settings = AppSettings(context)
         compose.setContent {
@@ -143,6 +143,53 @@ class FlowTest {
             assertEquals(choice.light.primary, primary)
             assertEquals(choice, AppSettings(context).colors)
         }
+    }
+
+    @Test fun retroWalkThrough() {
+        AppSettings(context).chooseColors(ColorChoice.Retro)
+        startApp()
+        shot("retro-1-home")
+        compose.onNodeWithContentDescription("Menu").performClick()
+        compose.waitForIdle()
+        captureScreenRoboImage("build/screens/retro-2-menu.png")
+        compose.onNodeWithText("About").performClick()
+        compose.onNodeWithText(BuildConfig.VERSION_NAME, substring = true).assertIsDisplayed()
+        captureScreenRoboImage("build/screens/retro-3-about.png")
+        compose.onNodeWithText("Close").performClick()
+        compose.onNodeWithText("More grammar").performClick()
+        card(1)
+        compose.onNodeWithText("Module 5, Lesson", substring = true).assertIsDisplayed()
+        shot("retro-4-rule")
+        swipeOn(); card(2)
+        shot("retro-5-example")
+        swipeOn(); swipeOn(); card(4)
+        shot("retro-6-last")
+        compose.onNodeWithText("Next topic").performClick()
+        card(1)
+        compose.onNodeWithContentDescription("Back to modules").performClick()
+        compose.onNodeWithText("Surprise me").performClick()
+        card(1)
+    }
+
+    @Test @Config(qualifiers = "w360dp-h640dp-night-320dpi") fun retroOnASmallDarkPhone() {
+        AppSettings(context).chooseColors(ColorChoice.Retro)
+        startApp()
+        shot("retro-small-1-home")
+        val module = course.first { m -> m.topics.any { t -> t.examples.any { "Ai miei nonni" in it.italian } } }
+        assertEquals(7, module.id)
+    }
+
+    @Test @Config(qualifiers = "w360dp-h640dp-night-320dpi") fun retroLongestExampleOnASmallPhone() {
+        val module = course[6]
+        val topic = module.topics.first { t -> t.examples.any { "Ai miei nonni" in it.italian } }
+        compose.setContent {
+            ItalianCardsTheme(colors = ColorChoice.Retro) { CardsScreen(module, topic, {}, {}, {}, {}) }
+        }
+        shot("retro-small-2-rule")
+        repeat(3) { swipeOn() }
+        compose.onNodeWithText("Next topic").assertIsDisplayed()
+        compose.onNodeWithText("Back to modules").assertIsDisplayed()
+        shot("retro-small-3-last")
     }
 
     /** Text needs a contrast of at least 4.5 to 1 in every scheme. */
@@ -254,6 +301,19 @@ class EveryTopicTest(private val module: Int) {
             compose.runOnIdle { current.value = t }
             compose.onNodeWithText(t.title).assertExists()
             compose.onNode(isRoot()).captureRoboImage("build/screens/topics/${t.id}.png")
+        }
+    }
+
+    @Test fun drawRetroExplanations() {
+        val m = loadCourse(RuntimeEnvironment.getApplication())[module]
+        val current = androidx.compose.runtime.mutableStateOf(m.topics.first())
+        compose.setContent {
+            ItalianCardsTheme(colors = ColorChoice.Retro) { CardsScreen(m, current.value, {}, {}, {}, {}) }
+        }
+        m.topics.forEach { t ->
+            compose.runOnIdle { current.value = t }
+            compose.onNodeWithText(t.title).assertExists()
+            compose.onNode(isRoot()).captureRoboImage("build/screens/topics/retro-${t.id}.png")
         }
     }
 
