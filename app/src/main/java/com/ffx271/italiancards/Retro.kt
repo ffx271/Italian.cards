@@ -1,5 +1,6 @@
 package com.ffx271.italiancards
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -126,6 +127,10 @@ fun Modifier.retroBox(corner: Int, border: Int = 1, shadow: Int = 0): Modifier {
         }
     }.clip(SteppedShape(corner))
 }
+
+/** A box filled with ink. Put paper-colored text on it. */
+@Composable
+fun Modifier.retroSolid(corner: Int): Modifier = clip(SteppedShape(corner)).background(ink)
 
 /** A gray made of dots: an even checkerboard when [dark], otherwise one dot in four. */
 @Composable

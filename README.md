@@ -3,7 +3,8 @@
 A small Android app for revising Italian grammar (A1–A2), one swipeable card at a time.
 
 Pick a module, or tap **Surprise me**. It covers Modules 1–7 of the course, up to Lesson 24. You get one topic: an explanation card, then three examples.
-Tap **Listen** to hear an example in an Italian voice. The menu on the first screen has the theme, the color scheme, the voice and the app version.
+Tap **Listen** to hear an example in an Italian voice. **Continue** takes you back to the card you were on.
+The menu on the first screen has Settings (theme, color scheme and voice) and the app version.
 
 ## Install
 

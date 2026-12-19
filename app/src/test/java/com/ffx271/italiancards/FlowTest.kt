@@ -5,12 +5,18 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -19,6 +25,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
@@ -56,7 +63,7 @@ class FlowTest {
     private fun startApp() = compose.setContent {
         val settings = remember { AppSettings(context) }
         ItalianCardsTheme(settings.theme.isDark(), settings.colors) {
-            ItalianCardsApp(course, Speaker(context), settings)
+            ItalianCardsApp(course, remember { Speaker(context) }, settings, remember { Progress(context) })
         }
     }
     private fun swipeOn() { compose.onRoot().performTouchInput { swipeLeft(width * 0.8f, width * 0.2f) }; compose.waitForIdle() }
@@ -102,26 +109,24 @@ class FlowTest {
         compose.setContent {
             ItalianCardsTheme(settings.theme.isDark()) {
                 background = MaterialTheme.colorScheme.background
-                ItalianCardsApp(course, Speaker(context), settings)
+                ItalianCardsApp(course, remember { Speaker(context) }, settings, remember { Progress(context) })
             }
         }
         compose.waitForIdle()
         val light = background
         compose.onNodeWithContentDescription("Menu").performClick()
-        compose.onNodeWithText("Theme").performClick()
+        compose.onNodeWithText("Settings").performClick()
         compose.onNodeWithText("Same as phone").assertIsSelected()
         compose.onNodeWithText("Dark").performClick()
         compose.onNodeWithText("Dark").assertIsSelected()
-        captureScreenRoboImage("build/screens/theme.png")
+        captureScreenRoboImage("build/screens/settings-dark.png")
         assertTrue(background != light)
         assertEquals(ThemeChoice.Dark, AppSettings(context).theme)
         compose.onNodeWithText("Light").performClick()
         compose.waitForIdle()
         assertEquals(light, background)
-        compose.onNodeWithText("Done").performClick()
-        compose.onNodeWithContentDescription("Menu").performClick()
-        compose.onNodeWithText("Voice").performClick()
-        compose.onNodeWithText("Choose a voice").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Back to modules").performClick()
+        compose.onNodeWithText("Choose a module").assertIsDisplayed()
     }
 
     @Test fun colorSchemeChangesTheAppAndIsRemembered() {
@@ -131,19 +136,94 @@ class FlowTest {
         compose.setContent {
             ItalianCardsTheme(settings.theme.isDark(), settings.colors) {
                 primary = MaterialTheme.colorScheme.primary
-                ItalianCardsApp(course, Speaker(context), settings)
+                ItalianCardsApp(course, remember { Speaker(context) }, settings, remember { Progress(context) })
             }
         }
         compose.onNodeWithContentDescription("Menu").performClick()
-        compose.onNodeWithText("Color Scheme").performClick()
+        compose.onNodeWithText("Settings").performClick()
         compose.onNodeWithText("Green").assertIsSelected()
         ColorChoice.entries.reversed().forEach { choice ->
-            compose.onNodeWithText(choice.label).performClick()
+            compose.onNodeWithText(choice.label).performScrollTo().performClick()
             compose.onNodeWithText(choice.label).assertIsSelected()
-            captureScreenRoboImage("build/screens/colors-${choice.label}.png")
+            captureScreenRoboImage("build/screens/settings-${choice.label}.png")
             assertEquals(choice.light.primary, primary)
             assertEquals(choice, AppSettings(context).colors)
         }
+    }
+
+    /** Opens the app as if it had just been restarted: nothing carries over but what was saved. */
+    @Test fun continuePicksUpAfterARestart() {
+        var launch by mutableStateOf(1)
+        compose.setContent {
+            key(launch) {
+                val settings = remember { AppSettings(context) }
+                ItalianCardsTheme(settings.theme.isDark(), settings.colors) {
+                    ItalianCardsApp(course, remember { Speaker(context) }, settings, remember { Progress(context) })
+                }
+            }
+        }
+        fun restart() { launch++; compose.waitForIdle() }
+
+        compose.onNodeWithText("Continue").assertDoesNotExist()
+        compose.onNodeWithText("More grammar").performClick()
+        swipeOn(); card(2)
+        val first = course.flatMap { it.topics }.first { it.id == Progress(context).last?.topicId }
+        restart()
+        compose.onNodeWithText("Module 5, card 2 of 4").assertIsDisplayed()
+        compose.onNodeWithText(first.title).assertIsDisplayed()
+        shot("continue-1")
+        compose.onNodeWithText("Continue").performClick()
+        card(2)
+        compose.onRoot().performTouchInput { swipeRight(width * 0.2f, width * 0.8f) }; compose.waitForIdle()
+        card(1)
+        compose.onNodeWithText(first.title).assertIsDisplayed()
+
+        // Once the last example has been seen, Continue moves on to a new topic.
+        swipeOn(); swipeOn(); swipeOn(); card(4)
+        restart()
+        compose.onNodeWithText("Next topic in More grammar").assertIsDisplayed()
+        shot("continue-2-finished")
+        compose.onNodeWithText("Continue").performClick()
+        card(1)
+        assertTrue(Progress(context).last?.topicId != first.id)
+        assertEquals(2, Progress(context).seen.size)
+    }
+
+    @Test @Config(qualifiers = SMALL) fun everyModuleCanBeReachedOnASmallPhone() {
+        Progress(context).moveTo("m5-1", 1)
+        startApp()
+        shot("small-home")
+        compose.onNodeWithContentDescription("Surprise me").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Past and future"))
+        shot("small-home-scrolled")
+        compose.onNodeWithText("Past and future").performClick()
+        card(1)
+        assertTrue(Progress(context).last!!.topicId.startsWith("m7-"))
+    }
+
+    @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
+        assertEquals(null, findResume(course, LastVisit("gone", 2)))
+        assertEquals(null, findResume(course, null))
+        assertEquals(3, findResume(course, LastVisit("m1-1", 99))?.card)
+    }
+
+    @Test fun settingsListsTheVoices() {
+        ShadowTextToSpeech.addLanguageAvailability(Locale.ITALY)
+        listOf("it-a", "it-b").forEach {
+            ShadowTextToSpeech.addVoice(Voice(it, Locale.ITALY, Voice.QUALITY_HIGH, Voice.LATENCY_LOW, it == "it-b", emptySet()))
+        }
+        val speaker = Speaker(context)
+        val engine = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance())
+        if (speaker.state != SpeechState.Ready) engine.onInitListener.onInit(TextToSpeech.SUCCESS)
+        val settings = AppSettings(context)
+        compose.setContent {
+            ItalianCardsTheme(colors = settings.colors) { SettingsScreen(settings, speaker) {} }
+        }
+        compose.onNodeWithText("Voice 2").performScrollTo().performClick()
+        compose.onNodeWithText("Voice 2").assertIsSelected()
+        assertEquals("it-b", speaker.chosenVoice)
+        assertTrue(engine.lastSpokenText.startsWith("Ciao"))
+        shot("settings-voices")
     }
 
     @Test fun retroWalkThrough() {
@@ -168,6 +248,8 @@ class FlowTest {
         compose.onNodeWithText("Next topic").performClick()
         card(1)
         compose.onNodeWithContentDescription("Back to modules").performClick()
+        compose.waitForIdle()
+        shot("retro-7-continue")
         compose.onNodeWithText("Surprise me").performClick()
         card(1)
     }
@@ -175,6 +257,9 @@ class FlowTest {
     @Test @Config(qualifiers = "w360dp-h640dp-night-320dpi") fun retroOnASmallDarkPhone() {
         AppSettings(context).chooseColors(ColorChoice.Retro)
         startApp()
+        compose.onNodeWithText("Foundations").performClick()
+        swipeOn()
+        compose.onNodeWithContentDescription("Back to modules").performClick()
         shot("retro-small-1-home")
         compose.onNodeWithText("Surprise me").assertIsDisplayed()
     }
@@ -246,7 +331,7 @@ class FlowTest {
         val engine = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance())
         if (speaker.state != SpeechState.Ready) engine.onInitListener.onInit(TextToSpeech.SUCCESS)
         assertEquals(SpeechState.Ready, speaker.state)
-        compose.setContent { ItalianCardsTheme { ItalianCardsApp(course, speaker, AppSettings(context)) } }
+        compose.setContent { ItalianCardsTheme { ItalianCardsApp(course, speaker, AppSettings(context), remember { Progress(context) }) } }
         compose.onNodeWithText("Core verbs").performClick()
         swipeOn()
         compose.onAllNodesWithText("Listen")[0].performClick()

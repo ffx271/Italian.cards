@@ -1,0 +1,55 @@
+package com.ffx271.italiancards
+
+import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+
+/** The last card the user was on. Card 0 is the explanation. */
+data class LastVisit(val topicId: String, val card: Int)
+
+/** Where the user is in the course, remembered between launches. */
+class Progress(context: Context) {
+    private val prefs = context.applicationContext.getSharedPreferences("progress", Context.MODE_PRIVATE)
+
+    var last by mutableStateOf(prefs.getString(KEY_TOPIC, null)?.let { LastVisit(it, prefs.getInt(KEY_CARD, 0)) })
+        private set
+
+    /** Topics shown in the current round of each module, so none repeats too soon. */
+    var seen: Set<String> = prefs.getStringSet(KEY_SEEN, null).orEmpty().toSet()
+        private set
+
+    fun openTopic(topicId: String, seen: Set<String>) {
+        this.seen = seen
+        last = LastVisit(topicId, 0)
+        prefs.edit().putStringSet(KEY_SEEN, seen).putString(KEY_TOPIC, topicId).putInt(KEY_CARD, 0).apply()
+    }
+
+    fun moveTo(topicId: String, card: Int) {
+        last = LastVisit(topicId, card)
+        prefs.edit().putString(KEY_TOPIC, topicId).putInt(KEY_CARD, card).apply()
+    }
+
+    private companion object {
+        const val KEY_TOPIC = "topic"
+        const val KEY_CARD = "card"
+        const val KEY_SEEN = "seen"
+    }
+}
+
+/** What the Continue card on the front page offers. */
+data class Resume(val module: Module, val topic: Topic, val card: Int) {
+    /** The user reached the last example, so the next step is another topic. */
+    val finished: Boolean get() = card >= topic.examples.size
+    val title: String get() = if (finished) "Next topic in ${module.title}" else topic.title
+    val detail: String
+        get() = if (finished) "Last time: ${topic.title}"
+        else "Module ${module.id}, card ${card + 1} of ${topic.examples.size + 1}"
+}
+
+/** Null before the first visit, or if the saved topic is no longer in the course. */
+fun findResume(course: List<Module>, last: LastVisit?): Resume? {
+    val module = course.find { m -> m.topics.any { it.id == last?.topicId } } ?: return null
+    val topic = module.topics.first { it.id == last?.topicId }
+    return Resume(module, topic, last!!.card.coerceIn(0, topic.examples.size))
+}

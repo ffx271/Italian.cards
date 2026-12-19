@@ -46,7 +46,7 @@ import androidx.compose.ui.unit.dp
 
 /** The gray desktop behind every window, with plain strips behind the phone's own bars. */
 @Composable
-private fun RetroDesktop(content: @Composable ColumnScope.() -> Unit) {
+fun RetroDesktop(content: @Composable ColumnScope.() -> Unit) {
     val colors = MaterialTheme.colorScheme
     CompositionLocalProvider(
         LocalContentColor provides colors.onSurface,
@@ -74,11 +74,13 @@ private fun RetroDesktop(content: @Composable ColumnScope.() -> Unit) {
     }
 }
 
-private val WindowMargin = PaddingValues(start = 12.dp, top = 16.dp, end = 16.dp, bottom = 20.dp)
+val WindowMargin = PaddingValues(start = 12.dp, top = 16.dp, end = 16.dp, bottom = 20.dp)
 
 @Composable
 fun RetroHomeScreen(
     course: List<Module>,
+    resume: Resume?,
+    onResume: (Resume) -> Unit,
     onModule: (Module) -> Unit,
     onSurprise: () -> Unit,
     menu: @Composable () -> Unit,
@@ -90,6 +92,7 @@ fun RetroHomeScreen(
                 contentPadding = PaddingValues(start = 12.dp, top = 14.dp, end = 14.dp, bottom = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                if (resume != null) item { RetroContinueCard(resume) { onResume(resume) } }
                 items(course, key = { it.id }) { module -> RetroModuleRow(module) { onModule(module) } }
             }
             Spacer(Modifier.fillMaxWidth().height(2.dp).lineBelow())
@@ -100,6 +103,25 @@ fun RetroHomeScreen(
                 RetroIcon(RetroIcon.Die, contentDescription = null)
                 Text("Surprise me", style = MaterialTheme.typography.titleMedium)
             }
+        }
+    }
+}
+
+/** Solid ink, so it stands out from the modules below it. */
+@Composable
+private fun RetroContinueCard(resume: Resume, onClick: () -> Unit) {
+    val type = MaterialTheme.typography
+    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.surface) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .retroSolid(corner = 6)
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+        ) {
+            Text("Continue", style = type.bodyMedium)
+            Text(resume.title, style = type.titleLarge)
+            Text(resume.detail, style = type.bodyMedium)
         }
     }
 }

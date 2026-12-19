@@ -58,12 +58,13 @@ fun CardsScreen(
     module: Module,
     topic: Topic,
     onListen: (Example) -> Unit,
-    onCardChanged: () -> Unit,
+    onCardChanged: (Int) -> Unit,
     onNextTopic: () -> Unit,
     onClose: () -> Unit,
+    startCard: Int = 0,
 ) {
-    val pager = rememberPagerState { topic.examples.size + 1 }
-    LaunchedEffect(pager) { snapshotFlow { pager.settledPage }.drop(1).collect { onCardChanged() } }
+    val pager = rememberPagerState(initialPage = startCard) { topic.examples.size + 1 }
+    LaunchedEffect(pager) { snapshotFlow { pager.settledPage }.drop(1).collect { onCardChanged(it) } }
 
     if (LocalRetro.current) {
         RetroCardsScreen(module, topic, pager, onListen, onNextTopic, onClose)

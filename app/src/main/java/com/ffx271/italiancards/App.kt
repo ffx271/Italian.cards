@@ -1,6 +1,5 @@
 package com.ffx271.italiancards
 
-import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -12,25 +11,24 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -44,23 +42,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
-private const val SAMPLE = "Ciao! Andiamo a prendere un caffè?"
-
 @Composable
-fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSettings) {
+fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSettings, progress: Progress) {
     var topicId by rememberSaveable { mutableStateOf<String?>(null) }
-    var seen by rememberSaveable { mutableStateOf(listOf<String>()) }
+    var startCard by rememberSaveable { mutableStateOf(0) }
+    var inSettings by rememberSaveable { mutableStateOf(false) }
     var pickingVoice by rememberSaveable { mutableStateOf(false) }
-    var pickingTheme by rememberSaveable { mutableStateOf(false) }
-    var pickingColors by rememberSaveable { mutableStateOf(false) }
     var showingAbout by rememberSaveable { mutableStateOf(false) }
 
     val module = course.find { m -> m.topics.any { it.id == topicId } }
@@ -69,26 +62,40 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
     fun open(m: Module) {
         val ids = m.topics.map { it.id }.toSet()
         // Every topic in this module has been shown: start a new round.
-        val round = if (seen.containsAll(ids)) seen - ids else seen
-        val next = pickTopic(m, round.toSet(), topicId)
-        seen = round + next.id
+        val round = if (progress.seen.containsAll(ids)) progress.seen - ids else progress.seen
+        val next = pickTopic(m, round, topicId ?: progress.last?.topicId)
+        progress.openTopic(next.id, round + next.id)
+        startCard = 0
         topicId = next.id
         speaker.stop()
+    }
+
+    fun resume(r: Resume) {
+        if (r.finished) {
+            open(r.module)
+        } else {
+            startCard = r.card
+            topicId = r.topic.id
+        }
     }
 
     fun goHome() {
         speaker.stop()
         topicId = null
+        inSettings = false
     }
 
-    if (module == null || topic == null) {
+    if (inSettings) {
+        BackHandler { goHome() }
+        SettingsScreen(settings, speaker, onClose = ::goHome)
+    } else if (module == null || topic == null) {
         HomeScreen(
             course = course,
+            resume = findResume(course, progress.last),
+            onResume = ::resume,
             onModule = ::open,
             onSurprise = { open(course.random()) },
-            onTheme = { pickingTheme = true },
-            onColors = { pickingColors = true },
-            onVoice = { pickingVoice = true },
+            onSettings = { inSettings = true },
             onAbout = { showingAbout = true },
         )
     } else {
@@ -97,6 +104,7 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
             CardsScreen(
                 module = module,
                 topic = topic,
+                startCard = startCard,
                 onListen = { example ->
                     if (speaker.state != SpeechState.Ready || speaker.needsVoiceChoice) {
                         pickingVoice = true
@@ -104,33 +112,16 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
                         speaker.speak(example.spoken)
                     }
                 },
-                onCardChanged = speaker::stop,
+                onCardChanged = { card ->
+                    speaker.stop()
+                    progress.moveTo(topic.id, card)
+                },
                 onNextTopic = { open(module) },
                 onClose = ::goHome,
             )
         }
     }
 
-    if (pickingTheme) {
-        ChoiceDialog(
-            title = "Choose a theme",
-            options = ThemeChoice.entries,
-            selected = settings.theme,
-            label = { it.label },
-            onChoose = settings::chooseTheme,
-            onDismiss = { pickingTheme = false },
-        )
-    }
-    if (pickingColors) {
-        ChoiceDialog(
-            title = "Choose a color scheme",
-            options = ColorChoice.entries,
-            selected = settings.colors,
-            label = { it.label },
-            onChoose = settings::chooseColors,
-            onDismiss = { pickingColors = false },
-        )
-    }
     if (showingAbout) AboutDialog { showingAbout = false }
 
     if (pickingVoice) {
@@ -144,39 +135,44 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
 @Composable
 private fun HomeScreen(
     course: List<Module>,
+    resume: Resume?,
+    onResume: (Resume) -> Unit,
     onModule: (Module) -> Unit,
     onSurprise: () -> Unit,
-    onTheme: () -> Unit,
-    onColors: () -> Unit,
-    onVoice: () -> Unit,
+    onSettings: () -> Unit,
     onAbout: () -> Unit,
 ) {
-    val menu = @Composable { HomeMenu(onTheme, onColors, onVoice, onAbout) }
+    val menu = @Composable { HomeMenu(onSettings, onAbout) }
     if (LocalRetro.current) {
-        RetroHomeScreen(course, onModule, onSurprise, menu)
+        RetroHomeScreen(course, resume, onResume, onModule, onSurprise, menu)
         return
     }
     Scaffold(
-        floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = onSurprise,
-                // Material hides the button's text from screen readers, so the icon carries the label.
-                icon = { Icon(painterResource(R.drawable.ic_shuffle), contentDescription = "Surprise me") },
-                text = { Text("Surprise me") },
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-            )
+        // A strip of its own, so the button never covers a module.
+        bottomBar = {
+            Box(
+                Modifier.fillMaxWidth().navigationBarsPadding().padding(vertical = 12.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                ExtendedFloatingActionButton(
+                    onClick = onSurprise,
+                    // Material hides the button's text from screen readers, so the icon carries the label.
+                    icon = { Icon(painterResource(R.drawable.ic_shuffle), contentDescription = "Surprise me") },
+                    text = { Text("Surprise me") },
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                )
+            }
         },
-        floatingActionButtonPosition = FabPosition.Center,
     ) { insets ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(insets),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 96.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
@@ -187,6 +183,7 @@ private fun HomeScreen(
                     menu()
                 }
             }
+            if (resume != null) item { ContinueCard(resume) { onResume(resume) } }
             items(course, key = { it.id }) { module -> ModuleRow(module) { onModule(module) } }
         }
     }
@@ -194,12 +191,7 @@ private fun HomeScreen(
 
 /** The front page menu. Add new options here. */
 @Composable
-private fun HomeMenu(
-    onTheme: () -> Unit,
-    onColors: () -> Unit,
-    onVoice: () -> Unit,
-    onAbout: () -> Unit,
-) {
+private fun HomeMenu(onSettings: () -> Unit, onAbout: () -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     val retro = LocalRetro.current
     Box {
@@ -216,12 +208,7 @@ private fun HomeMenu(
             shape = if (retro) RectangleShape else MenuDefaults.shape,
             border = if (retro) BorderStroke(2.dp, MaterialTheme.colorScheme.onSurface) else null,
         ) {
-            listOf(
-                "Theme" to onTheme,
-                "Color Scheme" to onColors,
-                "Voice" to onVoice,
-                "About" to onAbout,
-            ).forEach { (label, action) ->
+            listOf("Settings" to onSettings, "About" to onAbout).forEach { (label, action) ->
                 DropdownMenuItem(
                     text = { Text(label) },
                     onClick = {
@@ -234,23 +221,19 @@ private fun HomeMenu(
     }
 }
 
-/** Every dialog in the app. [extra] is an optional second button: its label and action. */
+/** Every dialog in the app. */
 @Composable
 private fun AppDialog(
     title: String,
     confirm: String,
     onDismiss: () -> Unit,
-    extra: Pair<String, () -> Unit>? = null,
     content: @Composable () -> Unit,
 ) {
     if (LocalRetro.current) {
         RetroDialog(
             title = title,
             onDismiss = onDismiss,
-            buttons = {
-                if (extra != null) RetroButton(onClick = extra.second) { Text(extra.first) }
-                RetroDefaultButton(onClick = onDismiss) { Text(confirm) }
-            },
+            buttons = { RetroDefaultButton(onClick = onDismiss) { Text(confirm) } },
             content = { content() },
         )
         return
@@ -260,27 +243,7 @@ private fun AppDialog(
         title = { Text(title) },
         text = content,
         confirmButton = { TextButton(onClick = onDismiss) { Text(confirm) } },
-        dismissButton = extra?.let { (label, action) -> { TextButton(onClick = action) { Text(label) } } },
     )
-}
-
-/** Pick one of a few options. Each choice applies straight away. */
-@Composable
-private fun <T> ChoiceDialog(
-    title: String,
-    options: List<T>,
-    selected: T,
-    label: (T) -> String,
-    onChoose: (T) -> Unit,
-    onDismiss: () -> Unit,
-) {
-    AppDialog(title, confirm = "Done", onDismiss = onDismiss) {
-        Column(Modifier.selectableGroup()) {
-            options.forEach { option ->
-                ChoiceRow(label(option), selected = option == selected) { onChoose(option) }
-            }
-        }
-    }
 }
 
 @Composable
@@ -305,15 +268,37 @@ private fun AboutRow(label: String, value: String) {
     }
 }
 
+/** One tap back to the card the user was on. */
+@Composable
+private fun ContinueCard(resume: Resume, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+    ) {
+        Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp), Arrangement.spacedBy(2.dp)) {
+            Text(
+                "Continue",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.tertiary,
+            )
+            Text(resume.title, style = MaterialTheme.typography.titleLarge)
+            Text(resume.detail, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
 @Composable
 private fun ModuleRow(module: Module, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.secondaryContainer,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 80.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
     ) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Surface(
                 shape = CircleShape,
                 color = MaterialTheme.colorScheme.primary,
@@ -336,64 +321,10 @@ private fun ModuleRow(module: Module, onClick: () -> Unit) {
     }
 }
 
+/** Shown the first time the user taps Listen. After that, the voice is in Settings. */
 @Composable
 private fun VoiceDialog(speaker: Speaker, onDismiss: () -> Unit) {
-    val context = LocalContext.current
-    val unavailable = speaker.state == SpeechState.Unavailable
-    AppDialog(
-        title = if (unavailable) "No Italian voice found" else "Choose a voice",
-        confirm = if (unavailable) "Close" else "Done",
-        onDismiss = onDismiss,
-        extra = if (!unavailable) null else {
-            "Open settings" to {
-                runCatching { context.startActivity(Intent("com.android.settings.TTS_SETTINGS")) }
-                onDismiss()
-            }
-        },
-    ) {
-        when {
-            unavailable -> Text(
-                "Install Italian voice data in your phone's text-to-speech settings, then come back.",
-            )
-            speaker.state == SpeechState.Starting -> Text("Getting the voices ready…")
-            speaker.voices.isEmpty() -> Text("Your phone will use its standard Italian voice.")
-            else -> Column {
-                Text("Tap a voice to hear it. Your last choice is saved.")
-                LazyColumn(Modifier.padding(top = 8.dp).selectableGroup()) {
-                    items(speaker.voices, key = { it.id }) { voice ->
-                        ChoiceRow(
-                            label = "Voice ${speaker.voices.indexOf(voice) + 1}",
-                            detail = if (voice.needsInternet) "Needs internet" else null,
-                            selected = voice.id == speaker.chosenVoice,
-                        ) {
-                            speaker.choose(voice.id)
-                            speaker.speak(SAMPLE, voice.id)
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ChoiceRow(label: String, selected: Boolean, detail: String? = null, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (LocalRetro.current) {
-            val icon = if (selected) RetroIcon.RadioOn else RetroIcon.RadioOff
-            RetroIcon(icon, contentDescription = null, Modifier.padding(end = 14.dp))
-        } else {
-            RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 12.dp))
-        }
-        Column {
-            Text(label, style = MaterialTheme.typography.bodyLarge)
-            if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall)
-        }
+    AppDialog("Choose a voice", confirm = "Done", onDismiss = onDismiss) {
+        Column(Modifier.verticalScroll(rememberScrollState())) { VoiceChoices(speaker) }
     }
 }

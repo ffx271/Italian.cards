@@ -17,6 +17,7 @@ class MainActivity : ComponentActivity() {
         speaker = Speaker(this)
         val course = loadCourse(this)
         val settings = AppSettings(this)
+        val progress = Progress(this)
         setContent {
             val dark = settings.theme.isDark()
             // Keep the status bar icons readable when the app's theme differs from the phone's.
@@ -24,7 +25,7 @@ class MainActivity : ComponentActivity() {
                 val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
-            ItalianCardsTheme(dark, settings.colors) { ItalianCardsApp(course, speaker, settings) }
+            ItalianCardsTheme(dark, settings.colors) { ItalianCardsApp(course, speaker, settings, progress) }
         }
     }
 
