@@ -89,7 +89,7 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
 
     if (inSettings) {
         BackHandler { goHome() }
-        SettingsScreen(settings, speaker, onClose = ::goHome)
+        SettingsScreen(course, settings, speaker, progress, onClose = ::goHome)
     } else if (module == null || topic == null) {
         HomeScreen(
             course = course,
@@ -225,19 +225,24 @@ private fun HomeMenu(onSettings: () -> Unit, onAbout: () -> Unit) {
     }
 }
 
-/** Every dialog in the app. */
+/** Every dialog in the app. With [onConfirm], it also gets a Cancel button. */
 @Composable
-private fun AppDialog(
+fun AppDialog(
     title: String,
     confirm: String,
     onDismiss: () -> Unit,
+    onConfirm: (() -> Unit)? = null,
+    confirmEnabled: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     if (LocalRetro.current) {
         RetroDialog(
             title = title,
             onDismiss = onDismiss,
-            buttons = { RetroDefaultButton(onClick = onDismiss) { Text(confirm) } },
+            buttons = {
+                if (onConfirm != null) RetroButton(onClick = onDismiss) { Text("Cancel") }
+                RetroDefaultButton(onClick = onConfirm ?: onDismiss, enabled = confirmEnabled) { Text(confirm) }
+            },
             content = { content() },
         )
         return
@@ -246,7 +251,12 @@ private fun AppDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = content,
-        confirmButton = { TextButton(onClick = onDismiss) { Text(confirm) } },
+        confirmButton = {
+            TextButton(onClick = onConfirm ?: onDismiss, enabled = confirmEnabled) { Text(confirm) }
+        },
+        dismissButton = if (onConfirm == null) null else {
+            { TextButton(onClick = onDismiss) { Text("Cancel") } }
+        },
     )
 }
 

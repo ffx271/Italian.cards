@@ -13,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -265,6 +266,62 @@ class FlowTest {
         shot("counts-dark")
     }
 
+    private fun openReset() {
+        compose.onNodeWithContentDescription("Menu").performClick()
+        compose.onNodeWithText("Settings").performClick()
+        compose.onNodeWithText("Reset progress").performScrollTo()
+        compose.waitForIdle()
+    }
+
+    @Test fun resettingOneModuleLeavesTheOthers() {
+        someProgress() // Continue points into module 6.
+        startApp()
+        openReset()
+        shot("reset-1-settings")
+        compose.onNodeWithText("Reset progress").performClick()
+        compose.onNodeWithText("Reset").assertIsNotEnabled()
+        compose.onNodeWithText("Prepositions and review").performClick()
+        captureScreenRoboImage("build/screens/reset-2-dialog.png")
+        compose.onNodeWithText("Cancel").performClick()
+        assertEquals(4, Progress(context).openedIn(course[5]))
+
+        compose.onNodeWithText("Reset progress").performClick()
+        compose.onNodeWithText("Reset").assertIsNotEnabled()
+        compose.onNodeWithText("Prepositions and review").performClick()
+        compose.onNodeWithText("Reset").performClick()
+        compose.onNodeWithContentDescription("Back to modules").performClick()
+        compose.onNodeWithText("0 of 23").assertIsDisplayed()
+        compose.onNodeWithText("10 of 10").assertIsDisplayed()
+        compose.onNodeWithText("Continue").assertDoesNotExist()
+        val saved = Progress(context)
+        assertEquals(null, saved.last)
+        assertEquals(listOf(10, 12, 10, 8, 6, 0, 2), course.map(saved::openedIn))
+        assertTrue(saved.seen.none { it.startsWith("m6-") })
+    }
+
+    @Test fun resettingAnotherModuleKeepsContinue() {
+        someProgress()
+        Progress(context).reset(listOf(course[0]))
+        assertEquals(LastVisit("m6-2", 1), Progress(context).last)
+        assertEquals(0, Progress(context).openedIn(course[0]))
+    }
+
+    @Test @Config(qualifiers = SMALL) fun resettingEverythingInRetroOnASmallPhone() {
+        someProgress()
+        AppSettings(context).chooseColors(ColorChoice.Retro)
+        startApp()
+        openReset()
+        shot("reset-3-retro")
+        compose.onNodeWithText("Reset progress").performClick()
+        captureScreenRoboImage("build/screens/reset-4-retro-disabled.png")
+        compose.onNodeWithText("All modules").performScrollTo().performClick()
+        captureScreenRoboImage("build/screens/reset-5-retro-dialog.png")
+        compose.onNodeWithText("Reset").assertIsDisplayed().performClick()
+        compose.onNodeWithText("You haven't opened any topics yet.").assertIsDisplayed()
+        compose.onNodeWithText("Reset progress").assertDoesNotExist()
+        assertTrue(Progress(context).opened.isEmpty())
+    }
+
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
         assertEquals(null, findResume(course, LastVisit("gone", 2)))
         assertEquals(null, findResume(course, null))
@@ -281,7 +338,7 @@ class FlowTest {
         if (speaker.state != SpeechState.Ready) engine.onInitListener.onInit(TextToSpeech.SUCCESS)
         val settings = AppSettings(context)
         compose.setContent {
-            ItalianCardsTheme(colors = settings.colors) { SettingsScreen(settings, speaker) {} }
+            ItalianCardsTheme(colors = settings.colors) { SettingsScreen(course, settings, speaker, remember { Progress(context) }) {} }
         }
         compose.onNodeWithText("Voice 2").performScrollTo().performClick()
         compose.onNodeWithText("Voice 2").assertIsSelected()

@@ -26,6 +26,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -39,7 +43,13 @@ private const val SAMPLE = "Ciao! Andiamo a prendere un caffè?"
 
 /** Every setting on one page. Each choice applies straight away. */
 @Composable
-fun SettingsScreen(settings: AppSettings, speaker: Speaker, onClose: () -> Unit) {
+fun SettingsScreen(
+    course: List<Module>,
+    settings: AppSettings,
+    speaker: Speaker,
+    progress: Progress,
+    onClose: () -> Unit,
+) {
     // Kept here so the page doesn't jump when the color scheme swaps the layout around it.
     val scroll = rememberScrollState()
     if (LocalRetro.current) {
@@ -53,7 +63,7 @@ fun SettingsScreen(settings: AppSettings, speaker: Speaker, onClose: () -> Unit)
                     }
                 },
             ) {
-                SettingsList(settings, speaker, scroll, PaddingValues(16.dp))
+                SettingsList(course, settings, speaker, progress, scroll, PaddingValues(16.dp))
             }
         }
         return
@@ -70,13 +80,20 @@ fun SettingsScreen(settings: AppSettings, speaker: Speaker, onClose: () -> Unit)
                     modifier = Modifier.padding(start = 4.dp).semantics { heading() },
                 )
             }
-            SettingsList(settings, speaker, scroll, PaddingValues(horizontal = 16.dp, vertical = 8.dp))
+            SettingsList(course, settings, speaker, progress, scroll, PaddingValues(horizontal = 16.dp, vertical = 8.dp))
         }
     }
 }
 
 @Composable
-private fun SettingsList(settings: AppSettings, speaker: Speaker, scroll: ScrollState, padding: PaddingValues) {
+private fun SettingsList(
+    course: List<Module>,
+    settings: AppSettings,
+    speaker: Speaker,
+    progress: Progress,
+    scroll: ScrollState,
+    padding: PaddingValues,
+) {
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(scroll).padding(padding),
         verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -89,6 +106,9 @@ private fun SettingsList(settings: AppSettings, speaker: Speaker, scroll: Scroll
         }
         SettingsSection("Voice") {
             Column(Modifier.padding(vertical = 8.dp)) { VoiceChoices(speaker) }
+        }
+        SettingsSection("Progress") {
+            Column(Modifier.padding(vertical = 8.dp)) { ProgressSettings(course, progress) }
         }
     }
 }
@@ -127,6 +147,61 @@ private fun <T> Choices(options: List<T>, selected: T, label: (T) -> String, onC
         }
     }
 }
+
+@Composable
+private fun ProgressSettings(course: List<Module>, progress: Progress) {
+    val retro = LocalRetro.current
+    val opened = course.sumOf(progress::openedIn)
+    var resetting by rememberSaveable { mutableStateOf(false) }
+    Text(
+        if (opened == 0) "You haven't opened any topics yet."
+        else "You've opened $opened of ${course.sumOf { it.topics.size }} topics.",
+        if (retro) Modifier else Modifier.padding(horizontal = 12.dp),
+    )
+    if (opened > 0) {
+        if (retro) {
+            RetroButton(onClick = { resetting = true }, Modifier.padding(top = 12.dp, bottom = 4.dp)) {
+                Text("Reset progress")
+            }
+        } else {
+            TextButton(onClick = { resetting = true }) { Text("Reset progress") }
+        }
+    }
+    if (resetting) ResetDialog(course, progress) { resetting = false }
+}
+
+/** Nothing is chosen at first, so a stray tap can't reset anything. */
+@Composable
+private fun ResetDialog(course: List<Module>, progress: Progress, onDismiss: () -> Unit) {
+    var chosen by rememberSaveable { mutableStateOf<Int?>(null) }
+    val started = course.filter { progress.openedIn(it) > 0 }
+    AppDialog(
+        title = "Reset progress",
+        confirm = "Reset",
+        onDismiss = onDismiss,
+        onConfirm = {
+            progress.reset(if (chosen == ALL_MODULES) course else course.filter { it.id == chosen })
+            onDismiss()
+        },
+        confirmEnabled = chosen != null,
+    ) {
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+            Text("Choose what to start over. This can't be undone.")
+            Column(Modifier.padding(top = 8.dp).selectableGroup()) {
+                started.forEach { module ->
+                    ChoiceRow(
+                        label = module.title,
+                        detail = "${progress.openedIn(module)} of ${module.topics.size}",
+                        selected = chosen == module.id,
+                    ) { chosen = module.id }
+                }
+                ChoiceRow("All modules", selected = chosen == ALL_MODULES) { chosen = ALL_MODULES }
+            }
+        }
+    }
+}
+
+private const val ALL_MODULES = 0
 
 /** The Italian voices on this phone. Tapping one plays a sample and saves it. */
 @Composable

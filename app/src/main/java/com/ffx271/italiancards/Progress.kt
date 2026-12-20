@@ -42,6 +42,20 @@ class Progress(context: Context) {
         prefs.edit().putString(KEY_TOPIC, topicId).putInt(KEY_CARD, card).apply()
     }
 
+    /** Starts these modules over. Continue goes too if it points into one of them. */
+    fun reset(modules: List<Module>) {
+        val ids = modules.flatMap { it.topics }.map { it.id }.toSet()
+        seen = seen - ids
+        opened = opened - ids
+        if (last?.topicId in ids) last = null
+        prefs.edit()
+            .putStringSet(KEY_SEEN, seen)
+            .putStringSet(KEY_OPENED, opened)
+            .putString(KEY_TOPIC, last?.topicId)
+            .putInt(KEY_CARD, last?.card ?: 0)
+            .apply()
+    }
+
     private companion object {
         const val KEY_TOPIC = "topic"
         const val KEY_CARD = "card"

@@ -23,6 +23,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
@@ -235,12 +236,14 @@ fun RetroButton(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Co
 fun RetroDefaultButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit,
 ) {
     Box(
         modifier = modifier
+            .alpha(if (enabled) 1f else 0.4f)
             .retroBox(corner = 9, border = 3)
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(10.dp),
         propagateMinConstraints = true,
     ) {
