@@ -106,24 +106,32 @@
             [
               "*nonno*",
               "grandfather"
+            ],
+            [
+              "*capello*",
+              "hair"
+            ],
+            [
+              "*cappello*",
+              "hat"
             ]
           ],
           "note": "",
           "examples": [
             {
-              "italian": "Il *nonno* legge il giornale.",
-              "english": "Grandfather reads the newspaper.",
-              "why": "Double n: hold it. With one n, nono means ninth."
+              "italian": "Il *nonno* abita al *nono* piano.",
+              "english": "Grandfather lives on the ninth floor.",
+              "why": "Hold the double n in nonno. Keep the n short in nono."
             },
             {
-              "italian": "Il bambino ha una *palla*.",
-              "english": "The child has a ball.",
-              "why": "Double l. With one l, pala means shovel."
+              "italian": "Il bambino ha una *pala* e una *palla*.",
+              "english": "The child has a shovel and a ball.",
+              "why": "Short l in pala, long l in palla."
             },
             {
-              "italian": "Abito al *nono* piano.",
-              "english": "I live on the ninth floor.",
-              "why": "Single n: keep it short."
+              "italian": "C'è un *capello* sul *cappello*.",
+              "english": "There is a hair on the hat.",
+              "why": "Only the p changes: short in capello, long in cappello."
             }
           ]
         },
