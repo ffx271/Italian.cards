@@ -19,10 +19,22 @@ class Progress(context: Context) {
     var seen: Set<String> = prefs.getStringSet(KEY_SEEN, null).orEmpty().toSet()
         private set
 
+    /** Every topic ever opened, for the counts on the front page. Unlike [seen], it never starts again. */
+    var opened by mutableStateOf(prefs.getStringSet(KEY_OPENED, null)?.toSet() ?: seen)
+        private set
+
+    fun openedIn(module: Module): Int = module.topics.count { it.id in opened }
+
     fun openTopic(topicId: String, seen: Set<String>) {
         this.seen = seen
+        opened = opened + topicId
         last = LastVisit(topicId, 0)
-        prefs.edit().putStringSet(KEY_SEEN, seen).putString(KEY_TOPIC, topicId).putInt(KEY_CARD, 0).apply()
+        prefs.edit()
+            .putStringSet(KEY_SEEN, seen)
+            .putStringSet(KEY_OPENED, opened)
+            .putString(KEY_TOPIC, topicId)
+            .putInt(KEY_CARD, 0)
+            .apply()
     }
 
     fun moveTo(topicId: String, card: Int) {
@@ -34,6 +46,7 @@ class Progress(context: Context) {
         const val KEY_TOPIC = "topic"
         const val KEY_CARD = "card"
         const val KEY_SEEN = "seen"
+        const val KEY_OPENED = "opened"
     }
 }
 

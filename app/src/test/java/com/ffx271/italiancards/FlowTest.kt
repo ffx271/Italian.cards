@@ -201,6 +201,70 @@ class FlowTest {
         assertTrue(Progress(context).last!!.topicId.startsWith("m7-"))
     }
 
+    @Test fun moduleCountsGrowAndNeverStartAgain() {
+        val module = course[4]
+        val size = module.topics.size
+        val progress = Progress(context)
+        assertEquals(0, progress.openedIn(module))
+        startApp()
+        compose.onNodeWithText("0 of $size").assertExists()
+        compose.onNodeWithText("More grammar").performClick()
+        compose.onNodeWithContentDescription("Back to modules").performClick()
+        compose.onNodeWithText("1 of $size").assertIsDisplayed()
+        // A whole round, then the first topic of the next one.
+        module.topics.forEach { progress.openTopic(it.id, progress.seen + it.id) }
+        progress.openTopic(module.topics.first().id, setOf(module.topics.first().id))
+        assertEquals(size, Progress(context).openedIn(module))
+        assertEquals(0, Progress(context).openedIn(course[0]))
+    }
+
+    /** Version 0.2.24 saved only the current round, which becomes the starting count. */
+    @Test fun countsStartFromWhatWasAlreadySeen() {
+        context.getSharedPreferences("progress", Context.MODE_PRIVATE).edit()
+            .putStringSet("seen", setOf("m1-1", "m1-2", "m7-3")).apply()
+        assertEquals(2, Progress(context).openedIn(course[0]))
+        assertEquals(1, Progress(context).openedIn(course[6]))
+    }
+
+    private fun someProgress() = Progress(context).run {
+        course.forEachIndexed { i, m -> m.topics.take(if (i == 0) m.topics.size else 14 - 2 * i).forEach { openTopic(it.id, seen + it.id) } }
+        moveTo("m6-2", 1)
+    }
+
+    @Test @Config(qualifiers = SMALL) fun countsFitOnASmallPhone() {
+        someProgress()
+        startApp()
+        shot("counts-small")
+    }
+
+    @Test @Config(qualifiers = SMALL) fun countsFitOnASmallPhoneInRetro() {
+        someProgress()
+        AppSettings(context).chooseColors(ColorChoice.Retro)
+        startApp()
+        shot("counts-small-retro")
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Past and future"))
+        shot("counts-small-retro-2")
+    }
+
+    @Test @Config(qualifiers = SMALL) fun longestNameAndCountShareOneLineInRetro() {
+        val progress = Progress(context)
+        course[5].topics.drop(1).forEach { progress.openTopic(it.id, emptySet()) }
+        AppSettings(context).chooseColors(ColorChoice.Retro)
+        startApp()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Past and future"))
+        compose.onNodeWithText("22 of 23").assertIsDisplayed()
+        fun height(text: String) =
+            compose.onNodeWithText(text, useUnmergedTree = true).fetchSemanticsNode().size.height
+        assertEquals(height("Past and future"), height("Prepositions and review"))
+        shot("counts-long")
+    }
+
+    @Test @Config(qualifiers = "w390dp-h844dp-night-420dpi") fun countsInDark() {
+        someProgress()
+        startApp()
+        shot("counts-dark")
+    }
+
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
         assertEquals(null, findResume(course, LastVisit("gone", 2)))
         assertEquals(null, findResume(course, null))

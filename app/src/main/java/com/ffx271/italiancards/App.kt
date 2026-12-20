@@ -41,9 +41,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -91,6 +93,7 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
     } else if (module == null || topic == null) {
         HomeScreen(
             course = course,
+            openedIn = progress::openedIn,
             resume = findResume(course, progress.last),
             onResume = ::resume,
             onModule = ::open,
@@ -135,6 +138,7 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
 @Composable
 private fun HomeScreen(
     course: List<Module>,
+    openedIn: (Module) -> Int,
     resume: Resume?,
     onResume: (Resume) -> Unit,
     onModule: (Module) -> Unit,
@@ -144,7 +148,7 @@ private fun HomeScreen(
 ) {
     val menu = @Composable { HomeMenu(onSettings, onAbout) }
     if (LocalRetro.current) {
-        RetroHomeScreen(course, resume, onResume, onModule, onSurprise, menu)
+        RetroHomeScreen(course, openedIn, resume, onResume, onModule, onSurprise, menu)
         return
     }
     Scaffold(
@@ -184,7 +188,7 @@ private fun HomeScreen(
                 }
             }
             if (resume != null) item { ContinueCard(resume) { onResume(resume) } }
-            items(course, key = { it.id }) { module -> ModuleRow(module) { onModule(module) } }
+            items(course, key = { it.id }) { module -> ModuleRow(module, openedIn(module)) { onModule(module) } }
         }
     }
 }
@@ -290,8 +294,29 @@ private fun ContinueCard(resume: Resume, onClick: () -> Unit) {
     }
 }
 
+/** The module's name, with how many of its topics the user has opened. */
 @Composable
-private fun ModuleRow(module: Module, onClick: () -> Unit) {
+fun ModuleTitle(module: Module, opened: Int, countColor: Color) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            module.title,
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.weight(1f).alignByBaseline(),
+        )
+        Text(
+            "$opened of ${module.topics.size}",
+            // The pixel font is wide, so a smaller count keeps long names on one line.
+            style = MaterialTheme.typography.run { if (LocalRetro.current) bodySmall else bodyMedium },
+            color = countColor,
+            modifier = Modifier
+                .alignByBaseline()
+                .semantics { contentDescription = "$opened of ${module.topics.size} topics opened" },
+        )
+    }
+}
+
+@Composable
+private fun ModuleRow(module: Module, opened: Int, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
@@ -310,7 +335,7 @@ private fun ModuleRow(module: Module, onClick: () -> Unit) {
             }
             Spacer(Modifier.width(16.dp))
             Column {
-                Text(module.title, style = MaterialTheme.typography.titleMedium)
+                ModuleTitle(module, opened, MaterialTheme.colorScheme.primary)
                 Text(
                     module.summary,
                     style = MaterialTheme.typography.bodyMedium,

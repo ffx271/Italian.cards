@@ -79,6 +79,7 @@ val WindowMargin = PaddingValues(start = 12.dp, top = 16.dp, end = 16.dp, bottom
 @Composable
 fun RetroHomeScreen(
     course: List<Module>,
+    openedIn: (Module) -> Int,
     resume: Resume?,
     onResume: (Resume) -> Unit,
     onModule: (Module) -> Unit,
@@ -93,7 +94,7 @@ fun RetroHomeScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 if (resume != null) item { RetroContinueCard(resume) { onResume(resume) } }
-                items(course, key = { it.id }) { module -> RetroModuleRow(module) { onModule(module) } }
+                items(course, key = { it.id }) { module -> RetroModuleRow(module, openedIn(module)) { onModule(module) } }
             }
             Spacer(Modifier.fillMaxWidth().height(2.dp).lineBelow())
             RetroDefaultButton(
@@ -127,7 +128,7 @@ private fun RetroContinueCard(resume: Resume, onClick: () -> Unit) {
 }
 
 @Composable
-private fun RetroModuleRow(module: Module, onClick: () -> Unit) {
+private fun RetroModuleRow(module: Module, opened: Int, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Row(
         modifier = Modifier
@@ -135,8 +136,8 @@ private fun RetroModuleRow(module: Module, onClick: () -> Unit) {
             .retroBox(corner = 6, shadow = 1)
             .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 72.dp)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // A solid disc: the border is as thick as the radius.
@@ -144,7 +145,7 @@ private fun RetroModuleRow(module: Module, onClick: () -> Unit) {
             Text("${module.id}", style = MaterialTheme.typography.titleMedium, color = colors.surface)
         }
         Column {
-            Text(module.title, style = MaterialTheme.typography.titleMedium)
+            ModuleTitle(module, opened, colors.onSurface)
             Text(module.summary, style = MaterialTheme.typography.bodyMedium)
         }
     }
