@@ -637,7 +637,7 @@
           "examples": [
             {
               "italian": "*Abito* in centro.",
-              "english": "I live in the centre.",
+              "english": "I live in the center.",
               "why": "Abitare: io ends in -o."
             },
             {
@@ -3383,7 +3383,7 @@
             },
             {
               "italian": "C'è molto traffico *in centro*.",
-              "english": "There's a lot of traffic in the centre.",
+              "english": "There's a lot of traffic in the center.",
               "why": "A fixed phrase: no article."
             }
           ]
@@ -3709,7 +3709,7 @@
               "*in classe*"
             ],
             [
-              "centre",
+              "center",
               "*in centro*"
             ]
           ],
@@ -3727,7 +3727,7 @@
             },
             {
               "italian": "Ci sono molti bei negozi *in centro*.",
-              "english": "There are many beautiful shops in the centre.",
+              "english": "There are many beautiful shops in the center.",
               "why": "In centro is a fixed phrase."
             }
           ]
@@ -5100,6 +5100,1177 @@
               "italian": "Marco *dà* il libro *a* Sara.",
               "english": "Marco gives the book to Sara.",
               "why": "Dà, with an accent, is from dare."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "section": "situations",
+      "icon": "cafe",
+      "title": "Café & restaurant",
+      "summary": "Bookings, ordering, the bill",
+      "topics": [
+        {
+          "id": "s1-1",
+          "lesson": 1,
+          "title": "At the bar",
+          "body": "In an Italian bar you usually drink standing at the counter. Often you pay first at the till.",
+          "rows": [
+            [
+              "*un caffè*",
+              "an espresso"
+            ],
+            [
+              "*un cappuccino*",
+              "a cappuccino"
+            ],
+            [
+              "*un cornetto*",
+              "a croissant"
+            ],
+            [
+              "*una spremuta*",
+              "fresh juice"
+            ],
+            [
+              "*la cassa*",
+              "the till"
+            ],
+            [
+              "*lo scontrino*",
+              "the receipt"
+            ]
+          ],
+          "note": "To order, say *vorrei…*, *prendo…*, or just *un caffè, per favore*.",
+          "examples": [
+            {
+              "italian": "— Buongiorno! *Un caffè e un cornetto*, per favore.\n— Subito!",
+              "english": "— Good morning! An espresso and a croissant, please.\n— Right away!",
+              "why": "Per favore goes after the order. Subito: right away."
+            },
+            {
+              "italian": "— *Prendo* un cappuccino.\n— *Altro?*\n— No, grazie. *Quant'è?*",
+              "english": "— I'll have a cappuccino.\n— Anything else?\n— No, thanks. How much is it?",
+              "why": "Altro? means anything else? Quant'è? means how much is it?"
+            },
+            {
+              "italian": "Pago *alla cassa* o *al banco*?",
+              "english": "Do I pay at the till or at the counter?",
+              "why": "Il banco is the bar counter. a + la = alla, a + il = al."
+            },
+            {
+              "italian": "Un caffè *macchiato* e una *spremuta d'arancia*.",
+              "english": "A macchiato and a fresh orange juice.",
+              "why": "Macchiato: an espresso with a drop of milk."
+            }
+          ]
+        },
+        {
+          "id": "s1-2",
+          "lesson": 2,
+          "title": "Booking a table",
+          "body": "Booking by phone or in person: the day, the time, how many of you.",
+          "rows": [
+            [
+              "*vorrei prenotare*",
+              "I'd like to book"
+            ],
+            [
+              "*un tavolo per quattro*",
+              "a table for four"
+            ],
+            [
+              "*per stasera*",
+              "for this evening"
+            ],
+            [
+              "*per domani*",
+              "for tomorrow"
+            ],
+            [
+              "*alle otto*",
+              "at eight"
+            ],
+            [
+              "*a nome…*",
+              "in the name of…"
+            ]
+          ],
+          "note": "Expect two questions: *Per quante persone?* and *A che ora?*",
+          "examples": [
+            {
+              "italian": "— *Vorrei prenotare* un tavolo *per stasera*.\n— Per quante persone?\n— Per quattro, *alle otto*.",
+              "english": "— I'd like to book a table for this evening.\n— For how many people?\n— For four, at eight.",
+              "why": "Per quante persone? For how many people?"
+            },
+            {
+              "italian": "— A nome di chi?\n— *A nome* Shriman.",
+              "english": "— What name is it under?\n— Under Shriman.",
+              "why": "A nome… is how you give the name for a booking."
+            },
+            {
+              "italian": "Avete un tavolo libero *per domani* sera?",
+              "english": "Do you have a free table for tomorrow evening?",
+              "why": "Libero: free, available."
+            },
+            {
+              "italian": "Ci sono tavoli *all'aperto*?",
+              "english": "Are there tables outdoors?",
+              "why": "All'aperto: outdoors, on the terrace."
+            }
+          ]
+        },
+        {
+          "id": "s1-3",
+          "lesson": 3,
+          "title": "Changing or cancelling",
+          "body": "Moving a booking to another time, changing the numbers, or cancelling.",
+          "rows": [
+            [
+              "*la prenotazione*",
+              "the booking"
+            ],
+            [
+              "*spostare*",
+              "to move"
+            ],
+            [
+              "*disdire*",
+              "to cancel"
+            ],
+            [
+              "*più tardi*",
+              "later"
+            ],
+            [
+              "*più presto*",
+              "earlier"
+            ],
+            [
+              "*siamo in sei*",
+              "there are six of us"
+            ]
+          ],
+          "note": "*Disdire* is the usual word for cancelling a booking. *Cancellare* is understood too.",
+          "examples": [
+            {
+              "italian": "Vorrei *disdire la prenotazione* per stasera.",
+              "english": "I'd like to cancel the booking for this evening.",
+              "why": "Disdire: to cancel."
+            },
+            {
+              "italian": "Possiamo *spostare* la prenotazione alle nove?",
+              "english": "Can we move the booking to nine?",
+              "why": "Spostare: to move. Alle nove: at nine."
+            },
+            {
+              "italian": "Ho prenotato per quattro, ma *siamo in sei*.",
+              "english": "I booked for four, but there are six of us.",
+              "why": "Siamo in sei: there are six of us."
+            },
+            {
+              "italian": "Mi dispiace, abbiamo *un imprevisto*.",
+              "english": "I'm sorry, something has come up.",
+              "why": "Un imprevisto: something unexpected."
+            }
+          ]
+        },
+        {
+          "id": "s1-4",
+          "lesson": 4,
+          "title": "Arriving with a booking",
+          "body": "Giving your name at the door, and what to say if you're early or late.",
+          "rows": [
+            [
+              "*ho una prenotazione*",
+              "I have a booking"
+            ],
+            [
+              "*abbiamo prenotato*",
+              "we've booked"
+            ],
+            [
+              "*siamo in anticipo*",
+              "we're early"
+            ],
+            [
+              "*siamo in ritardo*",
+              "we're late"
+            ],
+            [
+              "*da questa parte*",
+              "this way"
+            ],
+            [
+              "*il tavolo è pronto*",
+              "the table is ready"
+            ]
+          ],
+          "note": "If you'll be late, call ahead so they keep the table.",
+          "examples": [
+            {
+              "italian": "— Buonasera, *ho una prenotazione* a nome Shriman.\n— Sì, prego, *da questa parte*.",
+              "english": "— Good evening, I have a booking under Shriman.\n— Yes, please, this way.",
+              "why": "Da questa parte: this way."
+            },
+            {
+              "italian": "— Avete prenotato?\n— Sì, *per le otto*. Siamo in quattro.",
+              "english": "— Have you booked?\n— Yes, for eight o'clock. There are four of us.",
+              "why": "Per le otto: for eight o'clock."
+            },
+            {
+              "italian": "Scusi, *siamo* un po' *in ritardo*.",
+              "english": "Sorry, we're a little late.",
+              "why": "In ritardo: late. In anticipo: early."
+            },
+            {
+              "italian": "— Il tavolo *non è ancora pronto*.\n— Va bene, aspettiamo al bar.",
+              "english": "— The table isn't ready yet.\n— That's fine, we'll wait at the bar.",
+              "why": "Non… ancora: not yet."
+            }
+          ]
+        },
+        {
+          "id": "s1-5",
+          "lesson": 5,
+          "title": "Ordering a meal",
+          "body": "An Italian menu runs in courses. You don't have to order every one.",
+          "rows": [
+            [
+              "*l'antipasto*",
+              "starter"
+            ],
+            [
+              "*il primo*",
+              "pasta, rice or soup"
+            ],
+            [
+              "*il secondo*",
+              "meat or fish"
+            ],
+            [
+              "*il contorno*",
+              "side dish"
+            ],
+            [
+              "*il dolce*",
+              "dessert"
+            ],
+            [
+              "*il vino della casa*",
+              "house wine"
+            ]
+          ],
+          "note": "Start your order with *per me…*: for me…",
+          "examples": [
+            {
+              "italian": "— *Cosa prendete?*\n— *Per me* gli spaghetti alle vongole.",
+              "english": "— What will you have?\n— Spaghetti with clams for me.",
+              "why": "Per me… is how you start your own order."
+            },
+            {
+              "italian": "*Come secondo*, vorrei il pesce del giorno.",
+              "english": "For the main course, I'd like the fish of the day.",
+              "why": "Come… means as, or for, a course."
+            },
+            {
+              "italian": "Che cosa *ci consiglia*?",
+              "english": "What do you recommend?",
+              "why": "Consigliare: to recommend. Lei form, with ci for us."
+            },
+            {
+              "italian": "*Mezzo litro* di vino rosso *della casa*, per favore.",
+              "english": "Half a liter of the house red, please.",
+              "why": "Della = di + la."
+            }
+          ]
+        },
+        {
+          "id": "s1-6",
+          "lesson": 6,
+          "title": "What I can't eat",
+          "body": "Saying what you don't eat, and asking what is in a dish.",
+          "rows": [
+            [
+              "*sono vegetariano/a*",
+              "I'm vegetarian"
+            ],
+            [
+              "*sono allergico/a a…*",
+              "I'm allergic to…"
+            ],
+            [
+              "*senza glutine*",
+              "gluten-free"
+            ],
+            [
+              "*senza carne*",
+              "without meat"
+            ],
+            [
+              "*piccante*",
+              "spicy"
+            ],
+            [
+              "*c'è…?*",
+              "is there… in it?"
+            ]
+          ],
+          "note": "The adjective agrees with you: a man is *vegetariano*, a woman *vegetariana*.",
+          "examples": [
+            {
+              "italian": "*C'è* la carne in questo piatto?",
+              "english": "Is there meat in this dish?",
+              "why": "C'è…? asks if something is in it."
+            },
+            {
+              "italian": "Sono *allergico alle* noci.",
+              "english": "I'm allergic to nuts.",
+              "why": "Allergico a: a + le = alle."
+            },
+            {
+              "italian": "Avete qualcosa *senza glutine*?",
+              "english": "Do you have anything gluten-free?",
+              "why": "Avete…? speaks to the restaurant as voi."
+            },
+            {
+              "italian": "Non troppo *piccante*, per favore.",
+              "english": "Not too spicy, please.",
+              "why": "Troppo: too, as in Module 6."
+            }
+          ]
+        },
+        {
+          "id": "s1-7",
+          "lesson": 7,
+          "title": "The bill",
+          "body": "Asking for the bill and paying. The bill never comes until you ask.",
+          "rows": [
+            [
+              "*il conto*",
+              "the bill"
+            ],
+            [
+              "*il coperto*",
+              "cover charge"
+            ],
+            [
+              "*la mancia*",
+              "the tip"
+            ],
+            [
+              "*con la carta*",
+              "by card"
+            ],
+            [
+              "*in contanti*",
+              "in cash"
+            ],
+            [
+              "*il resto*",
+              "the change"
+            ]
+          ],
+          "note": "*Il coperto* is a set charge per person for bread and the table. Tipping is optional.",
+          "examples": [
+            {
+              "italian": "*Il conto*, per favore.",
+              "english": "The bill, please.",
+              "why": "The simplest way to ask."
+            },
+            {
+              "italian": "Posso pagare *con la carta*?",
+              "english": "Can I pay by card?",
+              "why": "Con la carta: by card. In contanti: in cash."
+            },
+            {
+              "italian": "Possiamo pagare *separatamente*?",
+              "english": "Can we pay separately?",
+              "why": "Each person pays for their own."
+            },
+            {
+              "italian": "*Tenga il resto.*",
+              "english": "Keep the change.",
+              "why": "A fixed phrase. Tenga is the polite form of tenere."
+            },
+            {
+              "italian": "*È stato* tutto buonissimo, grazie!",
+              "english": "Everything was delicious, thanks!",
+              "why": "A finished meal: perfect tense with essere."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "section": "situations",
+      "icon": "menu",
+      "title": "Reading the menu",
+      "summary": "Meat, fish, vegetables, cooking, sauces",
+      "topics": [
+        {
+          "id": "s2-1",
+          "lesson": 1,
+          "title": "Menu words",
+          "body": "The words around the dishes: charges, prices and labels.",
+          "rows": [
+            [
+              "*il coperto*",
+              "cover charge"
+            ],
+            [
+              "*fatto in casa*",
+              "homemade"
+            ],
+            [
+              "*il piatto del giorno*",
+              "dish of the day"
+            ],
+            [
+              "*di stagione*",
+              "in season"
+            ],
+            [
+              "*surgelato*",
+              "frozen"
+            ],
+            [
+              "*a scelta*",
+              "of your choice"
+            ],
+            [
+              "*secondo peso*",
+              "priced by weight"
+            ],
+            [
+              "*l'etto*",
+              "per 100 grams"
+            ]
+          ],
+          "note": "An asterisk next to a dish usually marks it as frozen: look for the note at the bottom of the menu.",
+          "examples": [
+            {
+              "italian": "Tagliatelle *fatte in casa* al ragù",
+              "english": "Homemade tagliatelle with meat sauce",
+              "why": "Fatte agrees with tagliatelle: feminine plural."
+            },
+            {
+              "italian": "Branzino al forno, *secondo peso*",
+              "english": "Baked sea bass, priced by weight",
+              "why": "Ask how much it will be before you order."
+            },
+            {
+              "italian": "*Contorno a scelta*",
+              "english": "Side dish of your choice",
+              "why": "A scelta: you choose."
+            },
+            {
+              "italian": "*Menù del giorno*: primo, secondo e contorno, 15 euro",
+              "english": "Set menu: first course, main and side, 15 euros",
+              "why": "A fixed-price menu, often good value."
+            }
+          ]
+        },
+        {
+          "id": "s2-2",
+          "lesson": 2,
+          "title": "Meat",
+          "body": "The meats you'll see most, and how to ask for a steak.",
+          "rows": [
+            [
+              "*il manzo*",
+              "beef"
+            ],
+            [
+              "*il vitello*",
+              "veal"
+            ],
+            [
+              "*il maiale*",
+              "pork"
+            ],
+            [
+              "*l'agnello*",
+              "lamb"
+            ],
+            [
+              "*il pollo*",
+              "chicken"
+            ],
+            [
+              "*il coniglio*",
+              "rabbit"
+            ],
+            [
+              "*la salsiccia*",
+              "sausage"
+            ],
+            [
+              "*la bistecca*",
+              "steak"
+            ],
+            [
+              "*il prosciutto*",
+              "ham"
+            ]
+          ],
+          "note": "*Prosciutto cotto* is cooked ham, *prosciutto crudo* is cured ham.",
+          "examples": [
+            {
+              "italian": "Bistecca di *manzo* alla griglia",
+              "english": "Grilled beef steak",
+              "why": "Alla griglia: grilled."
+            },
+            {
+              "italian": "Petto di *pollo* impanato",
+              "english": "Breaded chicken breast",
+              "why": "Il petto: the breast. Impanato: breaded."
+            },
+            {
+              "italian": "*Salsiccia* e fagioli",
+              "english": "Sausage and beans",
+              "why": "A simple Tuscan secondo."
+            },
+            {
+              "italian": "— Come la vuole, la bistecca?\n— *Media cottura*, grazie.",
+              "english": "— How would you like the steak?\n— Medium, thanks.",
+              "why": "Al sangue: rare. Media cottura: medium. Ben cotta: well done."
+            }
+          ]
+        },
+        {
+          "id": "s2-3",
+          "lesson": 3,
+          "title": "Fish and seafood",
+          "body": "*Frutti di mare* means seafood. Fish is often priced by weight.",
+          "rows": [
+            [
+              "*il pesce*",
+              "fish"
+            ],
+            [
+              "*il tonno*",
+              "tuna"
+            ],
+            [
+              "*il salmone*",
+              "salmon"
+            ],
+            [
+              "*il merluzzo*",
+              "cod"
+            ],
+            [
+              "*il branzino*",
+              "sea bass"
+            ],
+            [
+              "*i gamberi*",
+              "shrimp"
+            ],
+            [
+              "*le cozze*",
+              "mussels"
+            ],
+            [
+              "*le vongole*",
+              "clams"
+            ],
+            [
+              "*i calamari*",
+              "squid"
+            ],
+            [
+              "*il polpo*",
+              "octopus"
+            ]
+          ],
+          "note": "*Il baccalà* is salt cod, soaked before cooking.",
+          "examples": [
+            {
+              "italian": "Spaghetti alle *vongole*",
+              "english": "Spaghetti with clams",
+              "why": "Alle = a + le."
+            },
+            {
+              "italian": "Fritto misto di *calamari* e *gamberi*",
+              "english": "Mixed fried squid and shrimp",
+              "why": "Fritto misto: a plate of mixed fried things."
+            },
+            {
+              "italian": "Insalata di *polpo* e patate",
+              "english": "Octopus and potato salad",
+              "why": "A common antipasto by the sea."
+            },
+            {
+              "italian": "*Cozze* alla marinara",
+              "english": "Mussels marinara",
+              "why": "Alla marinara: usually with garlic, parsley and white wine."
+            }
+          ]
+        },
+        {
+          "id": "s2-4",
+          "lesson": 4,
+          "title": "Vegetables",
+          "body": "Vegetables appear in every course, and as contorni on their own.",
+          "rows": [
+            [
+              "*le patate*",
+              "potatoes"
+            ],
+            [
+              "*i pomodori*",
+              "tomatoes"
+            ],
+            [
+              "*le melanzane*",
+              "eggplant"
+            ],
+            [
+              "*le zucchine*",
+              "zucchini"
+            ],
+            [
+              "*i peperoni*",
+              "bell peppers"
+            ],
+            [
+              "*i funghi*",
+              "mushrooms"
+            ],
+            [
+              "*gli spinaci*",
+              "spinach"
+            ],
+            [
+              "*i fagioli*",
+              "beans"
+            ],
+            [
+              "*le cipolle*",
+              "onions"
+            ],
+            [
+              "*l'insalata*",
+              "salad"
+            ]
+          ],
+          "note": "*Peperoni* are bell peppers, not pepperoni. Fries are *patatine fritte*.",
+          "examples": [
+            {
+              "italian": "*Melanzane* alla parmigiana",
+              "english": "Eggplant parmigiana",
+              "why": "Baked in layers with tomato and cheese."
+            },
+            {
+              "italian": "Risotto ai *funghi*",
+              "english": "Mushroom risotto",
+              "why": "Ai = a + i."
+            },
+            {
+              "italian": "*Verdure grigliate*",
+              "english": "Grilled vegetables",
+              "why": "Le verdure: vegetables in general."
+            },
+            {
+              "italian": "*Insalata* mista",
+              "english": "Mixed salad",
+              "why": "You dress it yourself at the table."
+            }
+          ]
+        },
+        {
+          "id": "s2-5",
+          "lesson": 5,
+          "title": "How it's cooked",
+          "body": "Cooking words follow the food and agree with it like adjectives.",
+          "rows": [
+            [
+              "*alla griglia*",
+              "grilled"
+            ],
+            [
+              "*arrosto*",
+              "roast"
+            ],
+            [
+              "*al forno*",
+              "baked"
+            ],
+            [
+              "*fritto*",
+              "fried"
+            ],
+            [
+              "*bollito*",
+              "boiled"
+            ],
+            [
+              "*in umido*",
+              "stewed"
+            ],
+            [
+              "*crudo*",
+              "raw, cured"
+            ],
+            [
+              "*ripieno*",
+              "stuffed"
+            ],
+            [
+              "*impanato*",
+              "breaded"
+            ],
+            [
+              "*saltato in padella*",
+              "pan-fried"
+            ]
+          ],
+          "note": "Endings change with the food: *pollo fritto*, *patate fritte*. *Arrosto* never changes.",
+          "examples": [
+            {
+              "italian": "Pollo *arrosto* con patate *al forno*",
+              "english": "Roast chicken with baked potatoes",
+              "why": "Al forno: from the oven."
+            },
+            {
+              "italian": "Zucchine *ripiene*",
+              "english": "Stuffed zucchini",
+              "why": "Ripiene agrees with zucchine: feminine plural."
+            },
+            {
+              "italian": "Coniglio *in umido*",
+              "english": "Stewed rabbit",
+              "why": "In umido: slowly cooked in a sauce."
+            },
+            {
+              "italian": "Gamberi *crudi*",
+              "english": "Raw shrimp",
+              "why": "Crudi agrees with gamberi: masculine plural."
+            }
+          ]
+        },
+        {
+          "id": "s2-6",
+          "lesson": 6,
+          "title": "Sauces and dressings",
+          "body": "Pasta is often named after its sauce.",
+          "rows": [
+            [
+              "*al pomodoro*",
+              "tomato sauce"
+            ],
+            [
+              "*al ragù*",
+              "meat sauce"
+            ],
+            [
+              "*al pesto*",
+              "basil pesto"
+            ],
+            [
+              "*burro e salvia*",
+              "butter and sage"
+            ],
+            [
+              "*aglio, olio e peperoncino*",
+              "garlic, oil and chili"
+            ],
+            [
+              "*all'arrabbiata*",
+              "spicy tomato"
+            ],
+            [
+              "*alla carbonara*",
+              "egg, cheese and cured pork"
+            ],
+            [
+              "*olio e aceto*",
+              "oil and vinegar"
+            ],
+            [
+              "*il parmigiano*",
+              "Parmesan"
+            ]
+          ],
+          "note": "Salad comes undressed: add *olio e aceto* yourself.",
+          "examples": [
+            {
+              "italian": "Penne *all'arrabbiata*",
+              "english": "Penne in spicy tomato sauce",
+              "why": "Arrabbiata means angry: it's hot."
+            },
+            {
+              "italian": "Ravioli *burro e salvia*",
+              "english": "Ravioli with butter and sage",
+              "why": "A light sauce, common in the north."
+            },
+            {
+              "italian": "— Vuole del *parmigiano*?\n— Sì, grazie.",
+              "english": "— Would you like some Parmesan?\n— Yes, thanks.",
+              "why": "Del: some."
+            },
+            {
+              "italian": "Ci porta *olio e aceto*, per favore?",
+              "english": "Could you bring us oil and vinegar, please?",
+              "why": "For dressing the salad."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "section": "situations",
+      "icon": "shop",
+      "title": "Shops & markets",
+      "summary": "Quantities, sizes, checkout",
+      "topics": [
+        {
+          "id": "s3-1",
+          "lesson": 1,
+          "title": "At the market",
+          "body": "Food stalls sell by weight. Ham and cheese are sold by the 100 grams.",
+          "rows": [
+            [
+              "*un etto*",
+              "100 grams"
+            ],
+            [
+              "*mezzo chilo*",
+              "half a kilo"
+            ],
+            [
+              "*un chilo*",
+              "a kilo"
+            ],
+            [
+              "*un po' di…*",
+              "a bit of…"
+            ],
+            [
+              "*quanto costa?*",
+              "how much is it?"
+            ],
+            [
+              "*quanto costano?*",
+              "how much are they?"
+            ]
+          ],
+          "note": "*Mi dà…?* (would you give me…?) is the usual way to ask for something.",
+          "examples": [
+            {
+              "italian": "— *Mi dà mezzo chilo* di pomodori?\n— *Ecco a Lei.*",
+              "english": "— Could I have half a kilo of tomatoes?\n— Here you are.",
+              "why": "Ecco a Lei: here you are, polite form."
+            },
+            {
+              "italian": "*Due etti* di prosciutto crudo, per favore.",
+              "english": "200 grams of cured ham, please.",
+              "why": "Etto: 100 grams. Due etti: 200 grams."
+            },
+            {
+              "italian": "— *Quanto costano* le pesche?\n— Tre euro *al chilo*.",
+              "english": "— How much are the peaches?\n— Three euros a kilo.",
+              "why": "Costano: plural, for the peaches."
+            },
+            {
+              "italian": "Posso *assaggiare*?",
+              "english": "Can I taste it?",
+              "why": "Common at cheese and olive stalls."
+            }
+          ]
+        },
+        {
+          "id": "s3-2",
+          "lesson": 2,
+          "title": "Buying clothes",
+          "body": "Trying things on and asking for another size or color.",
+          "rows": [
+            [
+              "*la taglia*",
+              "size (clothes)"
+            ],
+            [
+              "*il numero*",
+              "size (shoes)"
+            ],
+            [
+              "*il camerino*",
+              "fitting room"
+            ],
+            [
+              "*provare*",
+              "to try on"
+            ],
+            [
+              "*stretto*",
+              "tight"
+            ],
+            [
+              "*largo*",
+              "loose"
+            ]
+          ],
+          "note": "*Stretto* and *largo* agree with the clothes: *la giacca è stretta*.",
+          "examples": [
+            {
+              "italian": "Posso *provare* questa giacca?",
+              "english": "Can I try on this jacket?",
+              "why": "Provare: to try, or to try on."
+            },
+            {
+              "italian": "— *Che taglia* porta?\n— La cinquanta.",
+              "english": "— What size do you wear?\n— A fifty.",
+              "why": "Portare: to wear. Porta is the Lei form."
+            },
+            {
+              "italian": "Questi pantaloni sono *troppo stretti*.",
+              "english": "These pants are too tight.",
+              "why": "Pantaloni is always plural, so stretti."
+            },
+            {
+              "italian": "*Ce l'avete* in blu?",
+              "english": "Do you have it in blue?",
+              "why": "Ce l'avete…? Do you have it…? Blu never changes."
+            }
+          ]
+        },
+        {
+          "id": "s3-3",
+          "lesson": 3,
+          "title": "At the checkout",
+          "body": "The questions a cashier asks, and how to say no politely.",
+          "rows": [
+            [
+              "*Le serve un sacchetto?*",
+              "Do you need a bag?"
+            ],
+            [
+              "*ho la mia borsa*",
+              "I have my own bag"
+            ],
+            [
+              "*la tessera*",
+              "loyalty card"
+            ],
+            [
+              "*non ce l'ho*",
+              "I don't have one"
+            ],
+            [
+              "*sono turista*",
+              "I'm a tourist"
+            ],
+            [
+              "*è tutto*",
+              "that's all"
+            ]
+          ],
+          "note": "Asked for an email or phone number for a loyalty scheme, *no, grazie* is enough.",
+          "examples": [
+            {
+              "italian": "— *Le serve un sacchetto?*\n— No, grazie, *ho la mia borsa*.",
+              "english": "— Do you need a bag?\n— No, thanks, I have my own bag.",
+              "why": "Le serve…? Do you need…? Polite form."
+            },
+            {
+              "italian": "— Ha *la tessera*?\n— No, *non ce l'ho*.",
+              "english": "— Do you have a loyalty card?\n— No, I don't.",
+              "why": "Ce l'ho: I have it. Non ce l'ho: I don't have it."
+            },
+            {
+              "italian": "— Vuole fare la tessera? Basta l'email.\n— No, grazie, *sono turista*.",
+              "english": "— Would you like to sign up for the card? Just your email.\n— No, thanks, I'm a tourist.",
+              "why": "Fare la tessera: to sign up for the card."
+            },
+            {
+              "italian": "— Mi lascia un numero di telefono?\n— Mi dispiace, *il mio numero è straniero*.",
+              "english": "— Can you leave me a phone number?\n— Sorry, my number is foreign.",
+              "why": "Straniero: foreign."
+            },
+            {
+              "italian": "— *Altro?*\n— No, *è tutto*, grazie.",
+              "english": "— Anything else?\n— No, that's all, thanks.",
+              "why": "È tutto: that's everything."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "section": "situations",
+      "icon": "transport",
+      "title": "Public transport & taxis",
+      "summary": "Tickets, buses, trains, taxis",
+      "topics": [
+        {
+          "id": "s4-1",
+          "lesson": 1,
+          "title": "Buying a ticket",
+          "body": "Train and bus tickets, and finding your platform.",
+          "rows": [
+            [
+              "*il biglietto*",
+              "ticket"
+            ],
+            [
+              "*solo andata*",
+              "one way"
+            ],
+            [
+              "*andata e ritorno*",
+              "return"
+            ],
+            [
+              "*il binario*",
+              "platform"
+            ],
+            [
+              "*convalidare*",
+              "to validate"
+            ],
+            [
+              "*la biglietteria*",
+              "ticket office"
+            ]
+          ],
+          "note": "Validate bus and regional train tickets before you travel, or risk a fine: *una multa*.",
+          "examples": [
+            {
+              "italian": "Un biglietto *per Firenze*, solo andata.",
+              "english": "A one-way ticket to Florence.",
+              "why": "Per + destination, as with partire per."
+            },
+            {
+              "italian": "— *Andata e ritorno?*\n— Sì, torno domani.",
+              "english": "— Return?\n— Yes, I'm coming back tomorrow.",
+              "why": "Torno domani: present tense for a near plan."
+            },
+            {
+              "italian": "Da quale *binario* parte il treno *per Roma*?",
+              "english": "Which platform does the train to Rome leave from?",
+              "why": "Partire per + destination."
+            },
+            {
+              "italian": "Dove posso *convalidare* il biglietto?",
+              "english": "Where can I validate the ticket?",
+              "why": "Look for the small machines on the platform or bus."
+            }
+          ]
+        },
+        {
+          "id": "s4-2",
+          "lesson": 2,
+          "title": "On the bus",
+          "body": "Getting on, getting off, and asking where to stop.",
+          "rows": [
+            [
+              "*la fermata*",
+              "stop"
+            ],
+            [
+              "*salire*",
+              "to get on"
+            ],
+            [
+              "*scendere*",
+              "to get off"
+            ],
+            [
+              "*la prossima*",
+              "the next one"
+            ],
+            [
+              "*il capolinea*",
+              "end of the line"
+            ],
+            [
+              "*permesso*",
+              "excuse me"
+            ]
+          ],
+          "note": "Say *permesso* when you need to get past people.",
+          "examples": [
+            {
+              "italian": "Questo autobus *va in centro*?",
+              "english": "Does this bus go to the center?",
+              "why": "In centro: to the center, no article."
+            },
+            {
+              "italian": "Scusi, *devo scendere* alla prossima.",
+              "english": "Excuse me, I need to get off at the next one.",
+              "why": "Dovere + infinitive. Alla = a + la."
+            },
+            {
+              "italian": "A che *fermata* devo scendere per il Duomo?",
+              "english": "Which stop do I get off at for the cathedral?",
+              "why": "A che fermata…? At which stop…?"
+            },
+            {
+              "italian": "*Permesso*, scendo!",
+              "english": "Excuse me, I'm getting off!",
+              "why": "Permesso: may I get past?"
+            }
+          ]
+        },
+        {
+          "id": "s4-3",
+          "lesson": 3,
+          "title": "Taking a taxi",
+          "body": "Giving the address, asking the price, and paying.",
+          "rows": [
+            [
+              "*il tassista*",
+              "taxi driver"
+            ],
+            [
+              "*il tassametro*",
+              "meter"
+            ],
+            [
+              "*la ricevuta*",
+              "receipt"
+            ],
+            [
+              "*all'aeroporto*",
+              "to the airport"
+            ],
+            [
+              "*alla stazione*",
+              "to the station"
+            ],
+            [
+              "*quanto viene?*",
+              "how much will it be?"
+            ]
+          ],
+          "note": "Official taxis are white in most cities and have a meter.",
+          "examples": [
+            {
+              "italian": "*All'aeroporto*, per favore.",
+              "english": "To the airport, please.",
+              "why": "A + l' = all'."
+            },
+            {
+              "italian": "*Quanto viene*, più o meno?",
+              "english": "Roughly how much will it be?",
+              "why": "Quanto viene? asks the total price."
+            },
+            {
+              "italian": "Può *fermarsi* qui?",
+              "english": "Can you stop here?",
+              "why": "Lei + reflexive: fermarsi."
+            },
+            {
+              "italian": "Mi fa *la ricevuta*, per favore?",
+              "english": "Could I have a receipt, please?",
+              "why": "Mi fa…? Would you make me…?"
             }
           ]
         }

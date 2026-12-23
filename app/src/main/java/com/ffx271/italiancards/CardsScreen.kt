@@ -160,7 +160,8 @@ fun FillingColumn(
 }
 
 fun lessonLabel(module: Module, topic: Topic): String =
-    "Module ${module.id}, " + if (topic.lesson == 0) "extra lesson" else "Lesson ${topic.lesson}"
+    if (module.isSituation) "${module.title}, scene ${topic.lesson}"
+    else "Module ${module.id}, " + if (topic.lesson == 0) "extra lesson" else "Lesson ${topic.lesson}"
 
 @Composable
 private fun ExplanationCard(module: Module, topic: Topic, onListen: (String) -> Unit) {
@@ -271,7 +272,9 @@ private fun ExampleCard(
         ) {
             Text(
                 emphasised(example.italian, SpanStyle(color = colors.tertiary), ITALIAN),
-                style = MaterialTheme.typography.displaySmall,
+                // A dialogue runs to several lines, so it gets a smaller size.
+                style = if ('\n' in example.italian) MaterialTheme.typography.headlineSmall
+                else MaterialTheme.typography.displaySmall,
                 fontWeight = FontWeight.Medium,
             )
             if (LocalShowEnglish.current) {

@@ -22,6 +22,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
@@ -55,6 +59,8 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
     var inSettings by rememberSaveable { mutableStateOf(false) }
     var pickingVoice by rememberSaveable { mutableStateOf(false) }
     var showingAbout by rememberSaveable { mutableStateOf(false) }
+    // Which side of the front page switch is showing. Kept here so it survives a visit to the cards.
+    var situations by rememberSaveable { mutableStateOf(false) }
 
     val module = course.find { m -> m.topics.any { it.id == topicId } }
     val topic = module?.topics?.find { it.id == topicId }
@@ -71,6 +77,7 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
     }
 
     fun resume(r: Resume) {
+        situations = r.module.isSituation
         if (r.finished) {
             open(r.module)
         } else {
@@ -95,7 +102,9 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
             resume = findResume(course, progress.last),
             onResume = ::resume,
             onModule = ::open,
-            onSurprise = { open(course.random()) },
+            situations = situations,
+            onSection = { situations = it },
+            onSurprise = { open(course.filter { it.isSituation == situations }.random()) },
             onSettings = { inSettings = true },
             onAbout = { showingAbout = true },
         )
@@ -142,6 +151,8 @@ private fun HomeScreen(
     resume: Resume?,
     onResume: (Resume) -> Unit,
     onModule: (Module) -> Unit,
+    situations: Boolean,
+    onSection: (Boolean) -> Unit,
     onSurprise: () -> Unit,
     onSettings: () -> Unit,
     onAbout: () -> Unit,
@@ -184,7 +195,25 @@ private fun HomeScreen(
                 }
             }
             if (resume != null) item { ContinueCard(resume) { onResume(resume) } }
-            items(course, key = { it.id }) { module -> ModuleRow(module, openedIn(module)) { onModule(module) } }
+            item(key = "sections") { SectionChoice(situations, onSection) }
+            items(course.filter { it.isSituation == situations }, key = { it.id }) { module ->
+                ModuleRow(module, openedIn(module)) { onModule(module) }
+            }
+        }
+    }
+}
+
+/** Switches the front page between the grammar modules and the situations. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SectionChoice(situations: Boolean, onChoose: (Boolean) -> Unit) {
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+        listOf("Grammar" to false, "Situations" to true).forEachIndexed { i, (label, value) ->
+            SegmentedButton(
+                selected = situations == value,
+                onClick = { onChoose(value) },
+                shape = SegmentedButtonDefaults.itemShape(i, 2),
+            ) { Text(label) }
         }
     }
 }
@@ -313,7 +342,18 @@ private fun ModuleRow(module: Module, opened: Int, onClick: () -> Unit) {
                 modifier = Modifier.size(40.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text("${module.id}", style = MaterialTheme.typography.titleMedium)
+                    val icon = when (module.icon) {
+                        "cafe" -> R.drawable.ic_cafe
+                        "menu" -> R.drawable.ic_menu_book
+                        "shop" -> R.drawable.ic_shop
+                        "transport" -> R.drawable.ic_transport
+                        else -> null
+                    }
+                    if (icon != null) {
+                        Icon(painterResource(icon), contentDescription = null, Modifier.size(22.dp))
+                    } else {
+                        Text("${module.id}", style = MaterialTheme.typography.titleMedium)
+                    }
                 }
             }
             Spacer(Modifier.width(16.dp))

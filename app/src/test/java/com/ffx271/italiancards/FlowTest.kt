@@ -1,5 +1,7 @@
 package com.ffx271.italiancards
 
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.runtime.CompositionLocalProvider
 import android.content.Context
 import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
@@ -228,7 +230,7 @@ class FlowTest {
     }
 
     private fun someProgress() = Progress(context).run {
-        course.forEachIndexed { i, m -> m.topics.take(if (i == 0) m.topics.size else 14 - 2 * i).forEach { openTopic(it.id, seen + it.id) } }
+        course.forEachIndexed { i, m -> m.topics.take(if (i == 0) m.topics.size else maxOf(14 - 2 * i, 1)).forEach { openTopic(it.id, seen + it.id) } }
         moveTo("m6-2", 1)
     }
 
@@ -273,7 +275,7 @@ class FlowTest {
         compose.onNodeWithText("Continue").assertDoesNotExist()
         val saved = Progress(context)
         assertEquals(null, saved.last)
-        assertEquals(listOf(10, 12, 10, 8, 6, 0, 2), course.map(saved::openedIn))
+        assertEquals(listOf(10, 12, 10, 8, 6, 0, 2, 1, 1, 1, 1), course.map(saved::openedIn))
         assertTrue(saved.seen.none { it.startsWith("m6-") })
     }
 
@@ -331,6 +333,40 @@ class FlowTest {
         val topic = module.topics.first { it.title == "Merging da, in and su" }
         compose.setContent { ItalianCardsTheme(colors = ColorChoice.Purple) { CardsScreen(module, topic, {}, {}, {}, {}) } }
         shot("table-listen-purple-small")
+    }
+
+    @Test fun situationsPreview() {
+        startApp()
+        shot("sit-1-home")
+        compose.onNodeWithText("Situations").performClick()
+        shot("sit-2-home-situations")
+        // Surprise me follows the switch, and the switch stays put after closing the cards.
+        repeat(5) {
+            compose.onNodeWithContentDescription("Surprise me").performClick()
+            compose.onNodeWithText(", scene ", substring = true).assertExists()
+            compose.onNodeWithContentDescription("Back to modules").performClick()
+        }
+        compose.onNodeWithText("Reading the menu").assertIsDisplayed()
+    }
+
+    @Test fun situationsPreviewCards() {
+        val module = course.first { it.isSituation }
+        compose.setContent { ItalianCardsTheme { CardsScreen(module, module.topics.first(), {}, {}, {}, {}) } }
+        shot("sit-3-scene")
+        swipeOn(); swipeOn()
+        shot("sit-4-dialogue")
+    }
+
+    @Test fun situationsPreviewEnglish() {
+        val module = course.first { it.isSituation }
+        val topic = module.topics.first()
+        compose.setContent {
+            ItalianCardsTheme(colors = ColorChoice.Blue) {
+                CompositionLocalProvider(LocalShowEnglish provides true) { CardsScreen(module, topic, {}, {}, {}, {}) }
+            }
+        }
+        swipeOn(); swipeOn()
+        shot("sit-5-dialogue-english")
     }
 
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
@@ -473,6 +509,6 @@ class EveryTopicTest(private val module: Int) {
     companion object {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "module {0}")
-        fun modules() = (0..6).map { arrayOf<Any>(it) }
+        fun modules() = (0..10).map { arrayOf<Any>(it) }
     }
 }
