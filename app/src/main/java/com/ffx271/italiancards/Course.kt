@@ -65,3 +65,40 @@ fun pickTopic(module: Module, seen: Set<String>, current: String? = null): Topic
         .ifEmpty { module.topics }
         .random()
 }
+
+private val PRONOUNS = setOf("io", "tu", "lui, lei", "noi", "voi", "loro")
+
+/**
+ * What the Listen button on an explanation card says: the Italian in its table, or null if there is none.
+ * A conjugation table is read verb by verb ("fare. io faccio, tu fai, …"), or row by row when it has no
+ * verb names. Any other table reads only its *marked* words, which are the Italian ones.
+ */
+fun spokenTable(rows: List<List<String>>): String? {
+    val header = rows.first().takeIf { it.first().isEmpty() }
+    val body = if (header != null) rows.drop(1) else rows
+    val spoken = if (body.all { it.first() in PRONOUNS }) {
+        if (header != null) {
+            (1 until header.size).map { c ->
+                header[c].plain() + ". " + body.joinToString(", ") { "${it[0]} ${it[c].plain()}" }
+            }
+        } else {
+            body.map { row -> row.joinToString(" ") { it.plain() } }
+        }
+    } else {
+        body.map { row -> row.flatMap { it.marked() }.joinToString(", ") }
+    }
+    return spoken.filter { it.isNotBlank() }.joinToString(". ").ifBlank { null }
+}
+
+private fun String.marked(): List<String> =
+    // A cell marked ✗ shows a mistake, so it is never read out.
+    if ("✗" in this) emptyList() else split("*").filterIndexed { i, _ -> i % 2 == 1 }.map { it.plain() }.filter { it.isNotEmpty() && !it.startsWith("-") }
+
+/** Turns written shorthand into something a voice can say: "andato/a" becomes "andato, andata". */
+private fun String.plain(): String = replace("*", "")
+    .replace(" → ", ", ")
+    // Stress marks such as "ra-GAZ-zo" are read as the plain word.
+    .let { if (Regex("""\p{L}+(-\p{L}+)+""").matches(it)) it.replace("-", "").lowercase() else it }
+    .replace(Regex("""(\p{L}+)([aeio]), -([aeio])\b""")) { m -> "${m.groupValues[1]}${m.groupValues[2]}, ${m.groupValues[1]}${m.groupValues[3]}" }
+    .replace(Regex("""(\p{L}+)([aeio])/([aeio])\b""")) { m -> "${m.groupValues[1]}${m.groupValues[2]}, ${m.groupValues[1]}${m.groupValues[3]}" }
+    .trim()

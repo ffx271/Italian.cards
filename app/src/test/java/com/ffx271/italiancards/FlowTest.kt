@@ -305,6 +305,34 @@ class FlowTest {
         assertTrue(englishShown())
     }
 
+    @Test fun tableListenButton() {
+        ShadowTextToSpeech.addLanguageAvailability(Locale.ITALY)
+        val speaker = Speaker(context)
+        val engine = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance())
+        if (speaker.state != SpeechState.Ready) engine.onInitListener.onInit(TextToSpeech.SUCCESS)
+        val module = course[1]
+        val topic = module.topics.first { it.title == "Fare and dare" }
+        var said = ""
+        compose.setContent { ItalianCardsTheme { CardsScreen(module, topic, { said = it }, {}, {}, {}) } }
+        shot("table-listen-green")
+        compose.onNodeWithContentDescription("Listen to the table").performClick()
+        assertTrue(said, said.startsWith("fare. io faccio"))
+    }
+
+    @Test @Config(qualifiers = "w390dp-h844dp-night-420dpi") fun tableListenButtonDark() {
+        val module = course[4]
+        val topic = module.topics.first { it.title == "Reflexive verbs" }
+        compose.setContent { ItalianCardsTheme(colors = ColorChoice.Blue) { CardsScreen(module, topic, {}, {}, {}, {}) } }
+        shot("table-listen-blue-dark")
+    }
+
+    @Test @Config(qualifiers = SMALL) fun tableListenButtonSmall() {
+        val module = course[5]
+        val topic = module.topics.first { it.title == "Merging da, in and su" }
+        compose.setContent { ItalianCardsTheme(colors = ColorChoice.Purple) { CardsScreen(module, topic, {}, {}, {}, {}) } }
+        shot("table-listen-purple-small")
+    }
+
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
         assertEquals(null, findResume(course, LastVisit("gone", 2)))
         assertEquals(null, findResume(course, null))
