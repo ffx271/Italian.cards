@@ -265,7 +265,9 @@ private fun ExampleCard(
                 style = MaterialTheme.typography.displaySmall,
                 fontWeight = FontWeight.Medium,
             )
-            Text(example.english, style = MaterialTheme.typography.titleLarge, color = soft)
+            if (LocalShowEnglish.current) {
+                Text(example.english, style = MaterialTheme.typography.titleLarge, color = soft)
+            }
             Button(
                 onClick = { onListen(example) },
                 colors = ButtonDefaults.buttonColors(colors.tertiaryContainer, colors.onTertiaryContainer),

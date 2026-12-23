@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 
 enum class ThemeChoice(val label: String) {
     Light("Light"),
@@ -27,6 +28,15 @@ class AppSettings(context: Context) {
     )
         private set
 
+    /** Whether example cards show the English translation. Hidden by default, as a recall exercise. */
+    var showEnglish by mutableStateOf(prefs.getBoolean(KEY_ENGLISH, false))
+        private set
+
+    fun chooseShowEnglish(show: Boolean) {
+        showEnglish = show
+        prefs.edit().putBoolean(KEY_ENGLISH, show).apply()
+    }
+
     fun chooseTheme(choice: ThemeChoice) {
         theme = choice
         prefs.edit().putString(KEY_THEME, choice.name).apply()
@@ -40,5 +50,9 @@ class AppSettings(context: Context) {
     private companion object {
         const val KEY_THEME = "theme"
         const val KEY_COLORS = "colors"
+        const val KEY_ENGLISH = "show_english"
     }
 }
+
+/** False hides the English line on example cards. */
+val LocalShowEnglish = staticCompositionLocalOf { false }

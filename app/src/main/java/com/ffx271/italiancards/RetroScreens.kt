@@ -265,7 +265,7 @@ private fun RetroExampleText(example: Example, onListen: (Example) -> Unit) {
             // Long sentences are a little smaller, to keep Listen on screen.
             style = if (example.spoken.length > 45) type.headlineMedium else type.displaySmall,
         )
-        Text(example.english, style = type.titleLarge)
+        if (LocalShowEnglish.current) Text(example.english, style = type.titleLarge)
         RetroButton(onClick = { onListen(example) }) {
             RetroIcon(RetroIcon.Speaker, contentDescription = null)
             Text("Listen", style = type.titleMedium)

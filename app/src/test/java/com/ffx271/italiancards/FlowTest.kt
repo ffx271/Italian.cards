@@ -322,6 +322,27 @@ class FlowTest {
         assertTrue(Progress(context).opened.isEmpty())
     }
 
+    @Test fun englishIsHiddenUntilTurnedOn() {
+        val settings = AppSettings(context)
+        assertEquals(false, settings.showEnglish)
+        startApp()
+        compose.onNodeWithText("More grammar").performClick()
+        swipeOn()
+        compose.onNodeWithText("Example 1 of 3").assertExists()
+        val englishShown = { course[4].topics.flatMap { t -> t.examples }.any { e ->
+            compose.onAllNodesWithText(e.english).fetchSemanticsNodes().isNotEmpty() } }
+        assertTrue(!englishShown())
+        compose.onNodeWithContentDescription("Back to modules").performClick()
+        compose.onNodeWithContentDescription("Menu").performClick()
+        compose.onNodeWithText("Settings").performClick()
+        compose.onNodeWithText("Show").performScrollTo().performClick()
+        compose.onNodeWithText("Show").assertIsSelected()
+        assertEquals(true, AppSettings(context).showEnglish)
+        compose.onNodeWithContentDescription("Back to modules").performClick()
+        compose.onNodeWithText("Continue").performClick()
+        assertTrue(englishShown())
+    }
+
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
         assertEquals(null, findResume(course, LastVisit("gone", 2)))
         assertEquals(null, findResume(course, null))

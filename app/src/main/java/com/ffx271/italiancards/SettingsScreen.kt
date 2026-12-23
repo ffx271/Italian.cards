@@ -104,6 +104,9 @@ private fun SettingsList(
         SettingsSection("Color Scheme") {
             Choices(ColorChoice.entries, settings.colors, { it.label }, settings::chooseColors)
         }
+        SettingsSection("English translation") {
+            Choices(listOf(false, true), settings.showEnglish, { if (it) "Show" else "Hide" }, settings::chooseShowEnglish)
+        }
         SettingsSection("Voice") {
             Column(Modifier.padding(vertical = 8.dp)) { VoiceChoices(speaker) }
         }

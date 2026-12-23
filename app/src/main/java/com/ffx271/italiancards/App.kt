@@ -34,6 +34,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -104,24 +105,26 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
     } else {
         BackHandler { goHome() }
         key(topic.id) {
-            CardsScreen(
-                module = module,
-                topic = topic,
-                startCard = startCard,
-                onListen = { example ->
-                    if (speaker.state != SpeechState.Ready || speaker.needsVoiceChoice) {
-                        pickingVoice = true
-                    } else {
-                        speaker.speak(example.spoken)
-                    }
-                },
-                onCardChanged = { card ->
-                    speaker.stop()
-                    progress.moveTo(topic.id, card)
-                },
-                onNextTopic = { open(module) },
-                onClose = ::goHome,
-            )
+            CompositionLocalProvider(LocalShowEnglish provides settings.showEnglish) {
+                CardsScreen(
+                    module = module,
+                    topic = topic,
+                    startCard = startCard,
+                    onListen = { example ->
+                        if (speaker.state != SpeechState.Ready || speaker.needsVoiceChoice) {
+                            pickingVoice = true
+                        } else {
+                            speaker.speak(example.spoken)
+                        }
+                    },
+                    onCardChanged = { card ->
+                        speaker.stop()
+                        progress.moveTo(topic.id, card)
+                    },
+                    onNextTopic = { open(module) },
+                    onClose = ::goHome,
+                )
+            }
         }
     }
 
