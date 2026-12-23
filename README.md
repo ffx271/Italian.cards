@@ -33,3 +33,5 @@ Put `*asterisks*` around words to highlight them. In a topic, every row needs th
 
 Open the folder in Android Studio, or run `./gradlew assembleDebug testDebugUnitTest`.
 The tests check every card, walk through the app, and save screenshots in `app/build/screens`.
+
+Changes go in through pull requests, and each branch is deleted once it is merged.
