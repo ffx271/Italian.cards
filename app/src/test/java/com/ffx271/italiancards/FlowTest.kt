@@ -229,7 +229,7 @@ class FlowTest {
     }
 
     private fun someProgress() = Progress(context).run {
-        course.forEachIndexed { i, m -> m.topics.take(if (i == 0) m.topics.size else 14 - 2 * i).forEach { openTopic(it.id, seen + it.id) } }
+        course.forEachIndexed { i, m -> m.topics.take(if (i == 0) m.topics.size else maxOf(14 - 2 * i, 1)).forEach { openTopic(it.id, seen + it.id) } }
         moveTo("m6-2", 1)
     }
 
@@ -339,9 +339,8 @@ class FlowTest {
         shot("sit-1-home")
         compose.onNodeWithText("Situations").performScrollTo()
         shot("sit-2-home-scrolled")
-        val module = course.first { it.isSituation }
-        val topic = module.topics.first()
-        compose.setContent { ItalianCardsTheme { CardsScreen(module, topic, {}, {}, {}, {}) } }
+        compose.onNodeWithText("Café & restaurant").performClick()
+        compose.waitForIdle()
         shot("sit-3-scene")
         swipeOn(); swipeOn()
         shot("sit-4-dialogue")
