@@ -1,5 +1,6 @@
 package com.ffx271.italiancards
 
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.runtime.CompositionLocalProvider
 import android.content.Context
 import android.speech.tts.TextToSpeech
@@ -337,7 +338,8 @@ class FlowTest {
     @Test fun situationsPreview() {
         startApp()
         shot("sit-1-home")
-        compose.onNodeWithText("Public transport & taxis").performScrollTo()
+        repeat(2) { compose.onRoot().performTouchInput { swipeUp() } }
+        compose.waitForIdle()
         shot("sit-2-home-scrolled")
     }
 
