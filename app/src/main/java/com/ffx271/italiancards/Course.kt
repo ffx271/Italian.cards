@@ -91,11 +91,14 @@ fun spokenTable(rows: List<List<String>>): String? {
 }
 
 private fun String.marked(): List<String> =
-    split("*").filterIndexed { i, _ -> i % 2 == 1 }.map { it.plain() }.filter { it.isNotEmpty() && !it.startsWith("-") }
+    // A cell marked ✗ shows a mistake, so it is never read out.
+    if ("✗" in this) emptyList() else split("*").filterIndexed { i, _ -> i % 2 == 1 }.map { it.plain() }.filter { it.isNotEmpty() && !it.startsWith("-") }
 
 /** Turns written shorthand into something a voice can say: "andato/a" becomes "andato, andata". */
 private fun String.plain(): String = replace("*", "")
     .replace(" → ", ", ")
-    .replace("✗", "")
+    // Stress marks such as "ra-GAZ-zo" are read as the plain word.
+    .let { if (Regex("""\p{L}+(-\p{L}+)+""").matches(it)) it.replace("-", "").lowercase() else it }
+    .replace(Regex("""(\p{L}+)([aeio]), -([aeio])\b""")) { m -> "${m.groupValues[1]}${m.groupValues[2]}, ${m.groupValues[1]}${m.groupValues[3]}" }
     .replace(Regex("""(\p{L}+)([aeio])/([aeio])\b""")) { m -> "${m.groupValues[1]}${m.groupValues[2]}, ${m.groupValues[1]}${m.groupValues[3]}" }
     .trim()

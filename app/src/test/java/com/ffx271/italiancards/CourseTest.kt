@@ -47,6 +47,9 @@ class CourseTest {
         assertEquals("io mi alzo. tu ti alzi", spokenTable(listOf(listOf("io", "*mi*", "*alzo*"), listOf("tu", "*ti*", "*alzi*"))))
         assertEquals("io sono andato, andata", spokenTable(listOf(listOf("io", "*sono*", "*andato/a*"))))
         assertEquals(null, spokenTable(listOf(listOf("one", "two"))))
+        assertEquals("ragazzo, città", spokenTable(listOf(listOf("*ra-GAZ-zo*", "*cit-TÀ*"))))
+        assertEquals("nostro, nostra", spokenTable(listOf(listOf("our", "*nostro, -a*"))))
+        assertEquals("posso aiutarti", spokenTable(listOf(listOf("*posso aiutarti*"), listOf("*voglio lo vedere ✗*"))))
         all.forEach { assertTrue(it, '*' !in it && '/' !in it && '→' !in it) }
     }
 }
