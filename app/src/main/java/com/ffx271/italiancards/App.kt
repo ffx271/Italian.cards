@@ -184,9 +184,22 @@ private fun HomeScreen(
                 }
             }
             if (resume != null) item { ContinueCard(resume) { onResume(resume) } }
-            items(course, key = { it.id }) { module -> ModuleRow(module, openedIn(module)) { onModule(module) } }
+            course.groupBy { it.isSituation }.toSortedMap().forEach { (situations, modules) ->
+                item(key = "section-$situations") { SectionHeader(if (situations) "Situations" else "Grammar") }
+                items(modules, key = { it.id }) { module -> ModuleRow(module, openedIn(module)) { onModule(module) } }
+            }
         }
     }
+}
+
+@Composable
+private fun SectionHeader(title: String) {
+    Text(
+        title,
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 4.dp).semantics { heading() },
+    )
 }
 
 /** The front page menu. Add new options here. */
@@ -313,7 +326,17 @@ private fun ModuleRow(module: Module, opened: Int, onClick: () -> Unit) {
                 modifier = Modifier.size(40.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text("${module.id}", style = MaterialTheme.typography.titleMedium)
+                    val icon = when (module.icon) {
+                        "cafe" -> R.drawable.ic_cafe
+                        "shop" -> R.drawable.ic_shop
+                        "transport" -> R.drawable.ic_transport
+                        else -> null
+                    }
+                    if (icon != null) {
+                        Icon(painterResource(icon), contentDescription = null, Modifier.size(22.dp))
+                    } else {
+                        Text("${module.id}", style = MaterialTheme.typography.titleMedium)
+                    }
                 }
             }
             Spacer(Modifier.width(16.dp))

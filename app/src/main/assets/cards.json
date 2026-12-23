@@ -5104,6 +5104,643 @@
           ]
         }
       ]
+    },
+    {
+      "id": 101,
+      "section": "situations",
+      "icon": "cafe",
+      "title": "Café & restaurant",
+      "summary": "Ordering, the menu, the bill",
+      "topics": [
+        {
+          "id": "s1-1",
+          "lesson": 1,
+          "title": "At the bar",
+          "body": "In an Italian bar you usually drink standing at the counter. Often you pay first at the till.",
+          "rows": [
+            [
+              "*un caffè*",
+              "an espresso"
+            ],
+            [
+              "*un cappuccino*",
+              "a cappuccino"
+            ],
+            [
+              "*un cornetto*",
+              "a croissant"
+            ],
+            [
+              "*una spremuta*",
+              "fresh juice"
+            ],
+            [
+              "*la cassa*",
+              "the till"
+            ],
+            [
+              "*lo scontrino*",
+              "the receipt"
+            ]
+          ],
+          "note": "To order, say *vorrei…*, *prendo…*, or just *un caffè, per favore*.",
+          "examples": [
+            {
+              "italian": "— Buongiorno! *Un caffè e un cornetto*, per favore.\n— Subito!",
+              "english": "— Good morning! An espresso and a croissant, please.\n— Right away!",
+              "why": "Per favore goes after the order. Subito: right away."
+            },
+            {
+              "italian": "— *Prendo* un cappuccino.\n— *Altro?*\n— No, grazie. *Quant'è?*",
+              "english": "— I'll have a cappuccino.\n— Anything else?\n— No, thanks. How much is it?",
+              "why": "Altro? means anything else? Quant'è? means how much is it?"
+            },
+            {
+              "italian": "Pago *alla cassa* o *al banco*?",
+              "english": "Do I pay at the till or at the counter?",
+              "why": "Il banco is the bar counter. a + la = alla, a + il = al."
+            },
+            {
+              "italian": "Un caffè *macchiato* e una *spremuta d'arancia*.",
+              "english": "A macchiato and a fresh orange juice.",
+              "why": "Macchiato: an espresso with a drop of milk."
+            }
+          ]
+        },
+        {
+          "id": "s1-2",
+          "lesson": 2,
+          "title": "Getting a table",
+          "body": "Arriving at a restaurant, with or without a booking.",
+          "rows": [
+            [
+              "*un tavolo per due*",
+              "a table for two"
+            ],
+            [
+              "*ho prenotato*",
+              "I've booked"
+            ],
+            [
+              "*a nome di…*",
+              "in the name of…"
+            ],
+            [
+              "*dentro*",
+              "inside"
+            ],
+            [
+              "*fuori*",
+              "outside"
+            ],
+            [
+              "*il menù*",
+              "the menu"
+            ]
+          ],
+          "note": "Staff often ask *Quanti siete?*: how many of you are there?",
+          "examples": [
+            {
+              "italian": "— Buonasera, *un tavolo per due*?\n— Avete *prenotato*?\n— Sì, *a nome di* Shriman.",
+              "english": "— Good evening, a table for two?\n— Have you booked?\n— Yes, in the name of Shriman.",
+              "why": "Prenotare: to book. Perfect tense with avere."
+            },
+            {
+              "italian": "— *Quanti siete?*\n— *Siamo in quattro.*",
+              "english": "— How many of you are there?\n— There are four of us.",
+              "why": "Siamo in quattro: there are four of us."
+            },
+            {
+              "italian": "Possiamo *sederci fuori*?",
+              "english": "Can we sit outside?",
+              "why": "Modal + reflexive: sederci joins the infinitive."
+            },
+            {
+              "italian": "Ci porta *il menù*, per favore?",
+              "english": "Could you bring us the menu, please?",
+              "why": "Ci porta…? is the polite Lei form: would you bring us…?"
+            }
+          ]
+        },
+        {
+          "id": "s1-3",
+          "lesson": 3,
+          "title": "Ordering a meal",
+          "body": "An Italian menu runs in courses. You don't have to order every one.",
+          "rows": [
+            [
+              "*l'antipasto*",
+              "starter"
+            ],
+            [
+              "*il primo*",
+              "pasta, rice or soup"
+            ],
+            [
+              "*il secondo*",
+              "meat or fish"
+            ],
+            [
+              "*il contorno*",
+              "side dish"
+            ],
+            [
+              "*il dolce*",
+              "dessert"
+            ],
+            [
+              "*il vino della casa*",
+              "house wine"
+            ]
+          ],
+          "note": "Start your order with *per me…*: for me…",
+          "examples": [
+            {
+              "italian": "— *Cosa prendete?*\n— *Per me* gli spaghetti alle vongole.",
+              "english": "— What will you have?\n— Spaghetti with clams for me.",
+              "why": "Per me… is how you start your own order."
+            },
+            {
+              "italian": "*Come secondo*, vorrei il pesce del giorno.",
+              "english": "For the main course, I'd like the fish of the day.",
+              "why": "Come… means as, or for, a course."
+            },
+            {
+              "italian": "Che cosa *ci consiglia*?",
+              "english": "What do you recommend?",
+              "why": "Consigliare: to recommend. Lei form, with ci for us."
+            },
+            {
+              "italian": "*Mezzo litro* di vino rosso *della casa*, per favore.",
+              "english": "Half a litre of the house red, please.",
+              "why": "Della = di + la."
+            }
+          ]
+        },
+        {
+          "id": "s1-4",
+          "lesson": 4,
+          "title": "What I can't eat",
+          "body": "Saying what you don't eat, and asking what is in a dish.",
+          "rows": [
+            [
+              "*sono vegetariano/a*",
+              "I'm vegetarian"
+            ],
+            [
+              "*sono allergico/a a…*",
+              "I'm allergic to…"
+            ],
+            [
+              "*senza glutine*",
+              "gluten-free"
+            ],
+            [
+              "*senza carne*",
+              "without meat"
+            ],
+            [
+              "*piccante*",
+              "spicy"
+            ],
+            [
+              "*c'è…?*",
+              "is there… in it?"
+            ]
+          ],
+          "note": "The adjective agrees with you: a man is *vegetariano*, a woman *vegetariana*.",
+          "examples": [
+            {
+              "italian": "*C'è* la carne in questo piatto?",
+              "english": "Is there meat in this dish?",
+              "why": "C'è…? asks if something is in it."
+            },
+            {
+              "italian": "Sono *allergico alle* noci.",
+              "english": "I'm allergic to nuts.",
+              "why": "Allergico a: a + le = alle."
+            },
+            {
+              "italian": "Avete qualcosa *senza glutine*?",
+              "english": "Do you have anything gluten-free?",
+              "why": "Avete…? speaks to the restaurant as voi."
+            },
+            {
+              "italian": "Non troppo *piccante*, per favore.",
+              "english": "Not too spicy, please.",
+              "why": "Troppo: too, as in Module 6."
+            }
+          ]
+        },
+        {
+          "id": "s1-5",
+          "lesson": 5,
+          "title": "The bill",
+          "body": "Asking for the bill and paying. The bill never comes until you ask.",
+          "rows": [
+            [
+              "*il conto*",
+              "the bill"
+            ],
+            [
+              "*il coperto*",
+              "cover charge"
+            ],
+            [
+              "*la mancia*",
+              "the tip"
+            ],
+            [
+              "*con la carta*",
+              "by card"
+            ],
+            [
+              "*in contanti*",
+              "in cash"
+            ],
+            [
+              "*il resto*",
+              "the change"
+            ]
+          ],
+          "note": "*Il coperto* is a set charge per person for bread and the table. Tipping is optional.",
+          "examples": [
+            {
+              "italian": "*Il conto*, per favore.",
+              "english": "The bill, please.",
+              "why": "The simplest way to ask."
+            },
+            {
+              "italian": "Posso pagare *con la carta*?",
+              "english": "Can I pay by card?",
+              "why": "Con la carta: by card. In contanti: in cash."
+            },
+            {
+              "italian": "Possiamo pagare *separatamente*?",
+              "english": "Can we pay separately?",
+              "why": "Each person pays for their own."
+            },
+            {
+              "italian": "*Tenga il resto.*",
+              "english": "Keep the change.",
+              "why": "A fixed phrase. Tenga is the polite form of tenere."
+            },
+            {
+              "italian": "*È stato* tutto buonissimo, grazie!",
+              "english": "Everything was delicious, thanks!",
+              "why": "A finished meal: perfect tense with essere."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "section": "situations",
+      "icon": "shop",
+      "title": "Shops & markets",
+      "summary": "Quantities, sizes, paying",
+      "topics": [
+        {
+          "id": "s2-1",
+          "lesson": 1,
+          "title": "At the market",
+          "body": "Food stalls sell by weight. Ham and cheese are sold by the 100 grams.",
+          "rows": [
+            [
+              "*un etto*",
+              "100 grams"
+            ],
+            [
+              "*mezzo chilo*",
+              "half a kilo"
+            ],
+            [
+              "*un chilo*",
+              "a kilo"
+            ],
+            [
+              "*un po' di…*",
+              "a bit of…"
+            ],
+            [
+              "*quanto costa?*",
+              "how much is it?"
+            ],
+            [
+              "*quanto costano?*",
+              "how much are they?"
+            ]
+          ],
+          "note": "*Mi dà…?* (would you give me…?) is the usual way to ask for something.",
+          "examples": [
+            {
+              "italian": "— *Mi dà mezzo chilo* di pomodori?\n— *Ecco a Lei.*",
+              "english": "— Could I have half a kilo of tomatoes?\n— Here you are.",
+              "why": "Ecco a Lei: here you are, polite form."
+            },
+            {
+              "italian": "*Due etti* di prosciutto crudo, per favore.",
+              "english": "200 grams of cured ham, please.",
+              "why": "Etto: 100 grams. Due etti: 200 grams."
+            },
+            {
+              "italian": "— *Quanto costano* le pesche?\n— Tre euro *al chilo*.",
+              "english": "— How much are the peaches?\n— Three euros a kilo.",
+              "why": "Costano: plural, for the peaches."
+            },
+            {
+              "italian": "Posso *assaggiare*?",
+              "english": "Can I taste it?",
+              "why": "Common at cheese and olive stalls."
+            }
+          ]
+        },
+        {
+          "id": "s2-2",
+          "lesson": 2,
+          "title": "Buying clothes",
+          "body": "Trying things on and asking for another size or colour.",
+          "rows": [
+            [
+              "*la taglia*",
+              "size (clothes)"
+            ],
+            [
+              "*il numero*",
+              "size (shoes)"
+            ],
+            [
+              "*il camerino*",
+              "fitting room"
+            ],
+            [
+              "*provare*",
+              "to try on"
+            ],
+            [
+              "*stretto*",
+              "tight"
+            ],
+            [
+              "*largo*",
+              "loose"
+            ]
+          ],
+          "note": "*Stretto* and *largo* agree with the clothes: *la giacca è stretta*.",
+          "examples": [
+            {
+              "italian": "Posso *provare* questa giacca?",
+              "english": "Can I try on this jacket?",
+              "why": "Provare: to try, or to try on."
+            },
+            {
+              "italian": "— *Che taglia* porta?\n— La cinquanta.",
+              "english": "— What size do you wear?\n— A fifty.",
+              "why": "Portare: to wear. Porta is the Lei form."
+            },
+            {
+              "italian": "Questi pantaloni sono *troppo stretti*.",
+              "english": "These trousers are too tight.",
+              "why": "Pantaloni is always plural, so stretti."
+            },
+            {
+              "italian": "*Ce l'avete* in blu?",
+              "english": "Do you have it in blue?",
+              "why": "Ce l'avete…? Do you have it…? Blu never changes."
+            }
+          ]
+        },
+        {
+          "id": "s2-3",
+          "lesson": 3,
+          "title": "At the till",
+          "body": "Paying and finishing up in any shop.",
+          "rows": [
+            [
+              "*la cassa*",
+              "the till"
+            ],
+            [
+              "*lo sconto*",
+              "discount"
+            ],
+            [
+              "*un sacchetto*",
+              "a bag"
+            ],
+            [
+              "*il bancomat*",
+              "debit card"
+            ],
+            [
+              "*lo scontrino*",
+              "the receipt"
+            ],
+            [
+              "*è tutto*",
+              "that's all"
+            ]
+          ],
+          "note": "Bags usually cost a few cents, so you'll often be asked if you want one.",
+          "examples": [
+            {
+              "italian": "— *Altro?*\n— No, *è tutto*, grazie.",
+              "english": "— Anything else?\n— No, that's all, thanks.",
+              "why": "È tutto: that's everything."
+            },
+            {
+              "italian": "Vorrei *un sacchetto*, per favore.",
+              "english": "I'd like a bag, please.",
+              "why": "Un sacchetto: a small bag."
+            },
+            {
+              "italian": "C'è *uno sconto*?",
+              "english": "Is there a discount?",
+              "why": "Uno before s + consonant."
+            },
+            {
+              "italian": "Si può pagare *con il bancomat*?",
+              "english": "Can you pay by debit card?",
+              "why": "Il bancomat: debit card, and also the cash machine."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "section": "situations",
+      "icon": "transport",
+      "title": "Public transport & taxis",
+      "summary": "Tickets, buses, trains, taxis",
+      "topics": [
+        {
+          "id": "s3-1",
+          "lesson": 1,
+          "title": "Buying a ticket",
+          "body": "Train and bus tickets, and finding your platform.",
+          "rows": [
+            [
+              "*il biglietto*",
+              "ticket"
+            ],
+            [
+              "*solo andata*",
+              "one way"
+            ],
+            [
+              "*andata e ritorno*",
+              "return"
+            ],
+            [
+              "*il binario*",
+              "platform"
+            ],
+            [
+              "*convalidare*",
+              "to validate"
+            ],
+            [
+              "*la biglietteria*",
+              "ticket office"
+            ]
+          ],
+          "note": "Validate bus and regional train tickets before you travel, or risk a fine: *una multa*.",
+          "examples": [
+            {
+              "italian": "Un biglietto *per Firenze*, solo andata.",
+              "english": "A one-way ticket to Florence.",
+              "why": "Per + destination, as with partire per."
+            },
+            {
+              "italian": "— *Andata e ritorno?*\n— Sì, torno domani.",
+              "english": "— Return?\n— Yes, I'm coming back tomorrow.",
+              "why": "Torno domani: present tense for a near plan."
+            },
+            {
+              "italian": "Da quale *binario* parte il treno *per Roma*?",
+              "english": "Which platform does the train to Rome leave from?",
+              "why": "Partire per + destination."
+            },
+            {
+              "italian": "Dove posso *convalidare* il biglietto?",
+              "english": "Where can I validate the ticket?",
+              "why": "Look for the small machines on the platform or bus."
+            }
+          ]
+        },
+        {
+          "id": "s3-2",
+          "lesson": 2,
+          "title": "On the bus",
+          "body": "Getting on, getting off, and asking where to stop.",
+          "rows": [
+            [
+              "*la fermata*",
+              "stop"
+            ],
+            [
+              "*salire*",
+              "to get on"
+            ],
+            [
+              "*scendere*",
+              "to get off"
+            ],
+            [
+              "*la prossima*",
+              "the next one"
+            ],
+            [
+              "*il capolinea*",
+              "end of the line"
+            ],
+            [
+              "*permesso*",
+              "excuse me"
+            ]
+          ],
+          "note": "Say *permesso* when you need to get past people.",
+          "examples": [
+            {
+              "italian": "Questo autobus *va in centro*?",
+              "english": "Does this bus go to the centre?",
+              "why": "In centro: to the centre, no article."
+            },
+            {
+              "italian": "Scusi, *devo scendere* alla prossima.",
+              "english": "Excuse me, I need to get off at the next one.",
+              "why": "Dovere + infinitive. Alla = a + la."
+            },
+            {
+              "italian": "A che *fermata* devo scendere per il Duomo?",
+              "english": "Which stop do I get off at for the cathedral?",
+              "why": "A che fermata…? At which stop…?"
+            },
+            {
+              "italian": "*Permesso*, scendo!",
+              "english": "Excuse me, I'm getting off!",
+              "why": "Permesso: may I get past?"
+            }
+          ]
+        },
+        {
+          "id": "s3-3",
+          "lesson": 3,
+          "title": "Taking a taxi",
+          "body": "Giving the address, asking the price, and paying.",
+          "rows": [
+            [
+              "*il tassista*",
+              "taxi driver"
+            ],
+            [
+              "*il tassametro*",
+              "meter"
+            ],
+            [
+              "*la ricevuta*",
+              "receipt"
+            ],
+            [
+              "*all'aeroporto*",
+              "to the airport"
+            ],
+            [
+              "*alla stazione*",
+              "to the station"
+            ],
+            [
+              "*quanto viene?*",
+              "how much will it be?"
+            ]
+          ],
+          "note": "Official taxis are white in most cities and have a meter.",
+          "examples": [
+            {
+              "italian": "*All'aeroporto*, per favore.",
+              "english": "To the airport, please.",
+              "why": "A + l' = all'."
+            },
+            {
+              "italian": "*Quanto viene*, più o meno?",
+              "english": "Roughly how much will it be?",
+              "why": "Quanto viene? asks the total price."
+            },
+            {
+              "italian": "Può *fermarsi* qui?",
+              "english": "Can you stop here?",
+              "why": "Lei + reflexive: fermarsi."
+            },
+            {
+              "italian": "Mi fa *la ricevuta*, per favore?",
+              "english": "Could I have a receipt, please?",
+              "why": "Mi fa…? Would you make me…?"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

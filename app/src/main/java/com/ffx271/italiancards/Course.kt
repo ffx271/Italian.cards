@@ -5,7 +5,19 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** The course, read from assets/cards.json. Text wrapped in *asterisks* is emphasised. */
-data class Module(val id: Int, val title: String, val summary: String, val topics: List<Topic>)
+data class Module(
+    val id: Int,
+    val title: String,
+    val summary: String,
+    val topics: List<Topic>,
+    /** Grammar modules follow the course. Situations teach the words for a real-world setting. */
+    val isSituation: Boolean = false,
+    /** For a situation, the name of its icon: cafe, shop or transport. */
+    val icon: String? = null,
+) {
+    /** How the module is named on cards: "Module 3", or a situation's own title. */
+    val place: String get() = if (isSituation) title else "Module $id"
+}
 
 data class Topic(
     val id: String,
@@ -19,8 +31,8 @@ data class Topic(
 )
 
 data class Example(val italian: String, val english: String, val why: String) {
-    /** The sentence without emphasis marks, for speech. */
-    val spoken: String get() = italian.replace("*", "")
+    /** The sentence without emphasis marks or dialogue dashes, for speech. */
+    val spoken: String get() = italian.replace("*", "").replace("— ", "").replace("\n", " ")
 }
 
 fun loadCourse(context: Context): List<Module> =
@@ -32,6 +44,8 @@ fun parseCourse(json: String): List<Module> =
             id = m.getInt("id"),
             title = m.getString("title"),
             summary = m.getString("summary"),
+            isSituation = m.optString("section") == "situations",
+            icon = m.optString("icon").ifEmpty { null },
             topics = m.getJSONArray("topics").objects().map { t ->
                 Topic(
                     id = t.getString("id"),

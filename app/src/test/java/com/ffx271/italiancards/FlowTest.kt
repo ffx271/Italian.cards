@@ -1,5 +1,6 @@
 package com.ffx271.italiancards
 
+import androidx.compose.runtime.CompositionLocalProvider
 import android.content.Context
 import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
@@ -333,6 +334,31 @@ class FlowTest {
         shot("table-listen-purple-small")
     }
 
+    @Test fun situationsPreview() {
+        startApp()
+        shot("sit-1-home")
+        compose.onNodeWithText("Situations").performScrollTo()
+        shot("sit-2-home-scrolled")
+        val module = course.first { it.isSituation }
+        val topic = module.topics.first()
+        compose.setContent { ItalianCardsTheme { CardsScreen(module, topic, {}, {}, {}, {}) } }
+        shot("sit-3-scene")
+        swipeOn(); swipeOn()
+        shot("sit-4-dialogue")
+    }
+
+    @Test fun situationsPreviewEnglish() {
+        val module = course.first { it.isSituation }
+        val topic = module.topics.first()
+        compose.setContent {
+            ItalianCardsTheme(colors = ColorChoice.Blue) {
+                CompositionLocalProvider(LocalShowEnglish provides true) { CardsScreen(module, topic, {}, {}, {}, {}) }
+            }
+        }
+        swipeOn(); swipeOn()
+        shot("sit-5-dialogue-english")
+    }
+
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
         assertEquals(null, findResume(course, LastVisit("gone", 2)))
         assertEquals(null, findResume(course, null))
@@ -473,6 +499,6 @@ class EveryTopicTest(private val module: Int) {
     companion object {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "module {0}")
-        fun modules() = (0..6).map { arrayOf<Any>(it) }
+        fun modules() = (0..9).map { arrayOf<Any>(it) }
     }
 }

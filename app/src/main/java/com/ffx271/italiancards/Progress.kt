@@ -71,7 +71,7 @@ data class Resume(val module: Module, val topic: Topic, val card: Int) {
     val title: String get() = if (finished) "Next topic in ${module.title}" else topic.title
     val detail: String
         get() = if (finished) "Last time: ${topic.title}"
-        else "Module ${module.id}, card ${card + 1} of ${topic.examples.size + 1}"
+        else "${module.place}, card ${card + 1} of ${topic.examples.size + 1}"
 }
 
 /** Null before the first visit, or if the saved topic is no longer in the course. */
