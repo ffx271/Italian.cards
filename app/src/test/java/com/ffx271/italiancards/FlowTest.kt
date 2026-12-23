@@ -338,9 +338,8 @@ class FlowTest {
     @Test fun situationsPreview() {
         startApp()
         shot("sit-1-home")
-        repeat(2) { compose.onRoot().performTouchInput { swipeUp() } }
-        compose.waitForIdle()
-        shot("sit-2-home-scrolled")
+        compose.onNodeWithText("Situations").performClick()
+        shot("sit-2-home-situations")
     }
 
     @Test fun situationsPreviewCards() {

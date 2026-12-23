@@ -22,6 +22,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
@@ -147,6 +151,7 @@ private fun HomeScreen(
     onAbout: () -> Unit,
 ) {
     val menu = @Composable { HomeMenu(onSettings, onAbout) }
+    var situations by rememberSaveable { mutableStateOf(false) }
     Scaffold(
         // A strip of its own, so the button never covers a module.
         bottomBar = {
@@ -184,22 +189,27 @@ private fun HomeScreen(
                 }
             }
             if (resume != null) item { ContinueCard(resume) { onResume(resume) } }
-            course.groupBy { it.isSituation }.toSortedMap().forEach { (situations, modules) ->
-                item(key = "section-$situations") { SectionHeader(if (situations) "Situations" else "Grammar") }
-                items(modules, key = { it.id }) { module -> ModuleRow(module, openedIn(module)) { onModule(module) } }
+            item(key = "sections") { SectionChoice(situations) { situations = it } }
+            items(course.filter { it.isSituation == situations }, key = { it.id }) { module ->
+                ModuleRow(module, openedIn(module)) { onModule(module) }
             }
         }
     }
 }
 
+/** Switches the front page between the grammar modules and the situations. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SectionHeader(title: String) {
-    Text(
-        title,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 4.dp).semantics { heading() },
-    )
+private fun SectionChoice(situations: Boolean, onChoose: (Boolean) -> Unit) {
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+        listOf("Grammar" to false, "Situations" to true).forEachIndexed { i, (label, value) ->
+            SegmentedButton(
+                selected = situations == value,
+                onClick = { onChoose(value) },
+                shape = SegmentedButtonDefaults.itemShape(i, 2),
+            ) { Text(label) }
+        }
+    }
 }
 
 /** The front page menu. Add new options here. */
