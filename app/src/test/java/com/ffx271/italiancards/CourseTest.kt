@@ -33,4 +33,20 @@ class CourseTest {
         val last = seen.last()
         repeat(50) { assertNotEquals(last, pickTopic(module, emptySet(), last).id) }
     }
+
+    @Test fun tablesAreReadAloudSensibly() {
+        val all = course.flatMap { m -> m.topics.map { t -> "${t.id} ${t.title}: ${spokenTable(t.rows)}" } }
+        java.io.File("build/screens").mkdirs()
+        java.io.File("build/screens/spoken.txt").writeText(all.joinToString("\n"))
+        val dare = course.flatMap { it.topics }.first { it.title == "Fare and dare" }
+        assertEquals(
+            "fare. io faccio, tu fai, lui, lei fa, noi facciamo, voi fate, loro fanno. " +
+                "dare. io do, tu dai, lui, lei dà, noi diamo, voi date, loro danno",
+            spokenTable(dare.rows),
+        )
+        assertEquals("io mi alzo. tu ti alzi", spokenTable(listOf(listOf("io", "*mi*", "*alzo*"), listOf("tu", "*ti*", "*alzi*"))))
+        assertEquals("io sono andato, andata", spokenTable(listOf(listOf("io", "*sono*", "*andato/a*"))))
+        assertEquals(null, spokenTable(listOf(listOf("one", "two"))))
+        all.forEach { assertTrue(it, '*' !in it && '/' !in it && '→' !in it) }
+    }
 }

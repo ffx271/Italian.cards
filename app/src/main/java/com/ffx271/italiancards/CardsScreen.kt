@@ -24,7 +24,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -33,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +51,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.flow.drop
@@ -57,7 +61,7 @@ import kotlinx.coroutines.flow.drop
 fun CardsScreen(
     module: Module,
     topic: Topic,
-    onListen: (Example) -> Unit,
+    onListen: (String) -> Unit,
     onCardChanged: (Int) -> Unit,
     onNextTopic: () -> Unit,
     onClose: () -> Unit,
@@ -76,7 +80,7 @@ fun CardsScreen(
                 pageSpacing = 8.dp,
             ) { page ->
                 if (page == 0) {
-                    ExplanationCard(module, topic)
+                    ExplanationCard(module, topic, onListen)
                 } else {
                     ExampleCard(
                         example = topic.examples[page - 1],
@@ -159,7 +163,7 @@ fun lessonLabel(module: Module, topic: Topic): String =
     "Module ${module.id}, " + if (topic.lesson == 0) "extra lesson" else "Lesson ${topic.lesson}"
 
 @Composable
-private fun ExplanationCard(module: Module, topic: Topic) {
+private fun ExplanationCard(module: Module, topic: Topic, onListen: (String) -> Unit) {
     val colors = MaterialTheme.colorScheme
     FullCard(colors.surfaceContainerLowest, colors.onSurface) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -175,7 +179,24 @@ private fun ExplanationCard(module: Module, topic: Topic) {
                 modifier = Modifier.semantics { heading() },
             )
             Text(emphasised(topic.body, Bold), style = MaterialTheme.typography.bodyLarge, fontSize = 18.sp, lineHeight = 26.sp)
-            RuleTable(topic.rows)
+            val spoken = remember(topic.id) { spokenTable(topic.rows) }
+            if (spoken == null) {
+                RuleTable(topic.rows)
+            } else {
+                Box {
+                    RuleTable(topic.rows, firstRowEnd = 48.dp)
+                    FilledIconButton(
+                        onClick = { onListen(spoken) },
+                        colors = IconButtonDefaults.filledIconButtonColors(
+                            colors.tertiaryContainer,
+                            colors.onTertiaryContainer,
+                        ),
+                        modifier = Modifier.align(Alignment.TopEnd).padding(4.dp),
+                    ) {
+                        Icon(painterResource(R.drawable.ic_speaker), contentDescription = "Listen to the table")
+                    }
+                }
+            }
             if (topic.note.isNotEmpty()) {
                 Text(
                     emphasised(topic.note, Bold),
@@ -194,7 +215,7 @@ private fun ExplanationCard(module: Module, topic: Topic) {
 }
 
 @Composable
-fun RuleTable(rows: List<List<String>>) {
+fun RuleTable(rows: List<List<String>>, firstRowEnd: Dp = 0.dp) {
     val columns = rows.first().size
     // Give longer columns more room, within limits so no column gets squeezed.
     val weights = List(columns) { c -> rows.maxOf { it[c].replace("*", "").length }.coerceIn(7, 16).toFloat() }
@@ -207,7 +228,9 @@ fun RuleTable(rows: List<List<String>>) {
             Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            rows.forEach { row -> RuleRow(row, weights, Bold) }
+            rows.forEachIndexed { i, row ->
+                RuleRow(row, weights, Bold, if (i == 0) Modifier.padding(end = firstRowEnd) else Modifier)
+            }
         }
     }
 }
@@ -234,7 +257,7 @@ private fun ExampleCard(
     example: Example,
     number: Int,
     count: Int,
-    onListen: (Example) -> Unit,
+    onListen: (String) -> Unit,
     onNextTopic: () -> Unit,
     onClose: () -> Unit,
 ) {
@@ -255,7 +278,7 @@ private fun ExampleCard(
                 Text(example.english, style = MaterialTheme.typography.titleLarge, color = soft)
             }
             Button(
-                onClick = { onListen(example) },
+                onClick = { onListen(example.spoken) },
                 colors = ButtonDefaults.buttonColors(colors.tertiaryContainer, colors.onTertiaryContainer),
                 modifier = Modifier.heightIn(min = 56.dp),
             ) {

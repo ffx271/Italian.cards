@@ -107,11 +107,11 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
                     module = module,
                     topic = topic,
                     startCard = startCard,
-                    onListen = { example ->
+                    onListen = { text ->
                         if (speaker.state != SpeechState.Ready || speaker.needsVoiceChoice) {
                             pickingVoice = true
                         } else {
-                            speaker.speak(example.spoken)
+                            speaker.speak(text)
                         }
                     },
                     onCardChanged = { card ->
