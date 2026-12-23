@@ -5316,7 +5316,7 @@
               "why": "Da questa parte: this way."
             },
             {
-              "italian": "— Avete prenotato?\n— Sì, per le otto. Siamo in quattro.",
+              "italian": "— Avete prenotato?\n— Sì, *per le otto*. Siamo in quattro.",
               "english": "— Have you booked?\n— Yes, for eight o'clock. There are four of us.",
               "why": "Per le otto: for eight o'clock."
             },
@@ -5326,7 +5326,7 @@
               "why": "In ritardo: late. In anticipo: early."
             },
             {
-              "italian": "— Il tavolo non è ancora pronto.\n— Va bene, aspettiamo al bar.",
+              "italian": "— Il tavolo *non è ancora pronto*.\n— Va bene, aspettiamo al bar.",
               "english": "— The table isn't ready yet.\n— That's fine, we'll wait at the bar.",
               "why": "Non… ancora: not yet."
             }
@@ -5772,7 +5772,7 @@
               "why": "Ai = a + i."
             },
             {
-              "italian": "Verdure grigliate",
+              "italian": "*Verdure grigliate*",
               "english": "Grilled vegetables",
               "why": "Le verdure: vegetables in general."
             },

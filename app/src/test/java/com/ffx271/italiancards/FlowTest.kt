@@ -344,7 +344,7 @@ class FlowTest {
         repeat(5) {
             compose.onNodeWithContentDescription("Surprise me").performClick()
             compose.onNodeWithText(", scene ", substring = true).assertExists()
-            compose.onNodeWithContentDescription("Close").performClick()
+            compose.onNodeWithContentDescription("Back to modules").performClick()
         }
         compose.onNodeWithText("Reading the menu").assertIsDisplayed()
     }
