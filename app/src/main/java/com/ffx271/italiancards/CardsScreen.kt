@@ -273,7 +273,7 @@ private fun ExampleCard(
             Text(
                 emphasised(example.italian, SpanStyle(color = colors.tertiary), ITALIAN),
                 // A dialogue runs to several lines, so it gets a smaller size.
-                style = if ('\n' in example.italian) MaterialTheme.typography.headlineMedium
+                style = if ('\n' in example.italian) MaterialTheme.typography.headlineSmall
                 else MaterialTheme.typography.displaySmall,
                 fontWeight = FontWeight.Medium,
             )

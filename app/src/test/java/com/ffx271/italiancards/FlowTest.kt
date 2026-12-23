@@ -274,7 +274,7 @@ class FlowTest {
         compose.onNodeWithText("Continue").assertDoesNotExist()
         val saved = Progress(context)
         assertEquals(null, saved.last)
-        assertEquals(listOf(10, 12, 10, 8, 6, 0, 2), course.map(saved::openedIn))
+        assertEquals(listOf(10, 12, 10, 8, 6, 0, 2, 1, 1, 1), course.map(saved::openedIn))
         assertTrue(saved.seen.none { it.startsWith("m6-") })
     }
 
@@ -337,10 +337,13 @@ class FlowTest {
     @Test fun situationsPreview() {
         startApp()
         shot("sit-1-home")
-        compose.onNodeWithText("Situations").performScrollTo()
+        compose.onNodeWithText("Public transport & taxis").performScrollTo()
         shot("sit-2-home-scrolled")
-        compose.onNodeWithText("Café & restaurant").performClick()
-        compose.waitForIdle()
+    }
+
+    @Test fun situationsPreviewCards() {
+        val module = course.first { it.isSituation }
+        compose.setContent { ItalianCardsTheme { CardsScreen(module, module.topics.first(), {}, {}, {}, {}) } }
         shot("sit-3-scene")
         swipeOn(); swipeOn()
         shot("sit-4-dialogue")
