@@ -1,7 +1,6 @@
 package com.ffx271.italiancards
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,7 +27,6 @@ import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -43,7 +41,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -150,10 +147,6 @@ private fun HomeScreen(
     onAbout: () -> Unit,
 ) {
     val menu = @Composable { HomeMenu(onSettings, onAbout) }
-    if (LocalRetro.current) {
-        RetroHomeScreen(course, openedIn, resume, onResume, onModule, onSurprise, menu)
-        return
-    }
     Scaffold(
         // A strip of its own, so the button never covers a module.
         bottomBar = {
@@ -200,21 +193,11 @@ private fun HomeScreen(
 @Composable
 private fun HomeMenu(onSettings: () -> Unit, onAbout: () -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
-    val retro = LocalRetro.current
     Box {
         IconButton(onClick = { open = true }) {
-            if (retro) {
-                RetroIcon(RetroIcon.Menu, contentDescription = "Menu")
-            } else {
-                Icon(painterResource(R.drawable.ic_menu), contentDescription = "Menu")
-            }
+            Icon(painterResource(R.drawable.ic_menu), contentDescription = "Menu")
         }
-        DropdownMenu(
-            expanded = open,
-            onDismissRequest = { open = false },
-            shape = if (retro) RectangleShape else MenuDefaults.shape,
-            border = if (retro) BorderStroke(2.dp, MaterialTheme.colorScheme.onSurface) else null,
-        ) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             listOf("Settings" to onSettings, "About" to onAbout).forEach { (label, action) ->
                 DropdownMenuItem(
                     text = { Text(label) },
@@ -238,18 +221,6 @@ fun AppDialog(
     confirmEnabled: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    if (LocalRetro.current) {
-        RetroDialog(
-            title = title,
-            onDismiss = onDismiss,
-            buttons = {
-                if (onConfirm != null) RetroButton(onClick = onDismiss) { Text("Cancel") }
-                RetroDefaultButton(onClick = onConfirm ?: onDismiss, enabled = confirmEnabled) { Text(confirm) }
-            },
-            content = { content() },
-        )
-        return
-    }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
@@ -318,8 +289,7 @@ fun ModuleTitle(module: Module, opened: Int, countColor: Color) {
         )
         Text(
             "$opened of ${module.topics.size}",
-            // The pixel font is wide, so a smaller count keeps long names on one line.
-            style = MaterialTheme.typography.run { if (LocalRetro.current) bodySmall else bodyMedium },
+            style = MaterialTheme.typography.bodyMedium,
             color = countColor,
             modifier = Modifier
                 .alignByBaseline()

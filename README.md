@@ -33,7 +33,3 @@ Put `*asterisks*` around words to highlight them. In a topic, every row needs th
 
 Open the folder in Android Studio, or run `./gradlew assembleDebug testDebugUnitTest`.
 The tests check every card, walk through the app, and save screenshots in `app/build/screens`.
-
-## Credits
-
-The Retro color scheme uses the font Jersey 15, under the [SIL Open Font License](app/src/main/assets/licenses/Jersey15-OFL.txt).

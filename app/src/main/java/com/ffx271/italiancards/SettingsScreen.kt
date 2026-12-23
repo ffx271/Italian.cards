@@ -52,22 +52,6 @@ fun SettingsScreen(
 ) {
     // Kept here so the page doesn't jump when the color scheme swaps the layout around it.
     val scroll = rememberScrollState()
-    if (LocalRetro.current) {
-        RetroDesktop {
-            RetroWindow(
-                title = "Settings",
-                modifier = Modifier.weight(1f).padding(WindowMargin),
-                left = {
-                    IconButton(onClick = onClose) {
-                        RetroIcon(RetroIcon.CloseBox, contentDescription = "Back to modules")
-                    }
-                },
-            ) {
-                SettingsList(course, settings, speaker, progress, scroll, PaddingValues(16.dp))
-            }
-        }
-        return
-    }
     Scaffold { insets ->
         Column(Modifier.fillMaxSize().padding(insets)) {
             Row(Modifier.padding(start = 4.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -125,19 +109,12 @@ private fun SettingsSection(title: String, content: @Composable ColumnScope.() -
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.semantics { heading() },
         )
-        if (LocalRetro.current) {
-            Column(
-                Modifier.fillMaxWidth().retroBox(corner = 4).padding(horizontal = 14.dp, vertical = 4.dp),
-                content = content,
-            )
-        } else {
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.secondaryContainer,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(Modifier.padding(horizontal = 8.dp, vertical = 4.dp), content = content)
-            }
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(horizontal = 8.dp, vertical = 4.dp), content = content)
         }
     }
 }
@@ -153,22 +130,15 @@ private fun <T> Choices(options: List<T>, selected: T, label: (T) -> String, onC
 
 @Composable
 private fun ProgressSettings(course: List<Module>, progress: Progress) {
-    val retro = LocalRetro.current
     val opened = course.sumOf(progress::openedIn)
     var resetting by rememberSaveable { mutableStateOf(false) }
     Text(
         if (opened == 0) "You haven't opened any topics yet."
         else "You've opened $opened of ${course.sumOf { it.topics.size }} topics.",
-        if (retro) Modifier else Modifier.padding(horizontal = 12.dp),
+        Modifier.padding(horizontal = 12.dp),
     )
     if (opened > 0) {
-        if (retro) {
-            RetroButton(onClick = { resetting = true }, Modifier.padding(top = 12.dp, bottom = 4.dp)) {
-                Text("Reset progress")
-            }
-        } else {
-            TextButton(onClick = { resetting = true }) { Text("Reset progress") }
-        }
+        TextButton(onClick = { resetting = true }) { Text("Reset progress") }
     }
     if (resetting) ResetDialog(course, progress) { resetting = false }
 }
@@ -210,7 +180,7 @@ private const val ALL_MODULES = 0
 @Composable
 fun VoiceChoices(speaker: Speaker) {
     val context = LocalContext.current
-    val inset = if (LocalRetro.current) Modifier else Modifier.padding(horizontal = 12.dp)
+    val inset = Modifier.padding(horizontal = 12.dp)
     when {
         speaker.state == SpeechState.Unavailable -> Column {
             Text(
@@ -253,12 +223,8 @@ private fun ChoiceRow(label: String, selected: Boolean, detail: String? = null, 
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (LocalRetro.current) {
-            val icon = if (selected) RetroIcon.RadioOn else RetroIcon.RadioOff
-            RetroIcon(icon, contentDescription = null, Modifier.padding(end = 14.dp))
-        } else {
-            RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 12.dp))
-        }
+        RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 12.dp))
+
         Column {
             Text(label, style = MaterialTheme.typography.bodyLarge)
             if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall)

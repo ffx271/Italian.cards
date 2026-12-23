@@ -6,7 +6,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 
 /**
@@ -17,8 +16,6 @@ enum class ColorChoice(
     val label: String,
     val light: ColorScheme,
     val dark: ColorScheme,
-    /** Swaps in the pixel font and window frames from Retro.kt. */
-    val retro: Boolean = false,
 ) {
     Green(
         label = "Green",
@@ -77,23 +74,8 @@ enum class ColorChoice(
             highlight = 0xFFDCC4FF, button = 0xFFEADFFA, onButton = 0xFF3B2D56,
         ),
     ),
-    Retro(
-        label = "Retro",
-        light = twoTone(lightColorScheme(), ink = 0xFF000000, paper = 0xFFFFFFFF),
-        dark = twoTone(darkColorScheme(), ink = 0xFFFFFFFF, paper = 0xFF000000),
-        retro = true,
-    ),
 }
 
-/** Pure black and white. Retro draws its grays as dot patterns instead. */
-private fun twoTone(base: ColorScheme, ink: Long, paper: Long): ColorScheme = colors(
-    base = base,
-    background = paper, text = ink, softText = ink, dots = ink,
-    row = paper, menu = paper, ruleCard = paper,
-    accent = ink, onAccent = paper,
-    exampleCard = paper, onExampleCard = ink,
-    highlight = ink, button = ink, onButton = paper,
-)
 
 /** Maps the app's own color names to the Material roles its screens use. */
 private fun colors(
@@ -134,13 +116,10 @@ fun ItalianCardsTheme(
     colors: ColorChoice = ColorChoice.Green,
     content: @Composable () -> Unit,
 ) {
-    CompositionLocalProvider(LocalRetro provides colors.retro) {
-        MaterialTheme(
-            colorScheme = if (dark) colors.dark else colors.light,
-            typography = if (colors.retro) RetroTypography else MaterialTheme.typography,
-            content = content,
-        )
-    }
+    MaterialTheme(
+        colorScheme = if (dark) colors.dark else colors.light,
+        content = content,
+    )
 }
 
 @Composable

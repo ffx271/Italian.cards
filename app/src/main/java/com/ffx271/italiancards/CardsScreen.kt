@@ -66,11 +66,6 @@ fun CardsScreen(
     val pager = rememberPagerState(initialPage = startCard) { topic.examples.size + 1 }
     LaunchedEffect(pager) { snapshotFlow { pager.settledPage }.drop(1).collect { onCardChanged(it) } }
 
-    if (LocalRetro.current) {
-        RetroCardsScreen(module, topic, pager, onListen, onNextTopic, onClose)
-        return
-    }
-
     Scaffold { insets ->
         Column(Modifier.fillMaxSize().padding(insets)) {
             TopBar(pager.currentPage, pager.pageCount, onClose)
@@ -203,15 +198,6 @@ fun RuleTable(rows: List<List<String>>) {
     val columns = rows.first().size
     // Give longer columns more room, within limits so no column gets squeezed.
     val weights = List(columns) { c -> rows.maxOf { it[c].replace("*", "").length }.coerceIn(7, 16).toFloat() }
-    if (LocalRetro.current) {
-        Column(Modifier.fillMaxWidth().retroBox(corner = 4).padding(horizontal = 14.dp, vertical = 4.dp)) {
-            rows.forEachIndexed { i, row ->
-                val line = if (i < rows.lastIndex) Modifier.lineBelow(dotted = true) else Modifier
-                RuleRow(row, weights, SpanStyle(), line.padding(vertical = 6.dp))
-            }
-        }
-        return
-    }
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.secondaryContainer,
