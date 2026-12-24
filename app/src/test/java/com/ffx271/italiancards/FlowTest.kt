@@ -393,7 +393,8 @@ class FlowTest {
         compose.onAllNodesWithContentDescription("Opened").assertCountEquals(1)
         shot("lessons-2-back")
         compose.onNodeWithContentDescription("Hide lessons in Description").performClick()
-        compose.onNodeWithText("Possessives with family").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Show lessons in Description").assertExists()
+        compose.onAllNodesWithContentDescription("Opened").assertCountEquals(0)
     }
 
     @Test fun situationScenesAreListed() {
