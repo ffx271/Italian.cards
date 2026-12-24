@@ -1,6 +1,12 @@
 package com.ffx271.italiancards
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -61,6 +67,8 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
     var showingAbout by rememberSaveable { mutableStateOf(false) }
     // Which side of the front page switch is showing. Kept here so it survives a visit to the cards.
     var situations by rememberSaveable { mutableStateOf(false) }
+    // The module whose lesson list is open on the front page, if any.
+    var listing by rememberSaveable { mutableStateOf<Int?>(null) }
 
     val module = course.find { m -> m.topics.any { it.id == topicId } }
     val topic = module?.topics?.find { it.id == topicId }
@@ -73,6 +81,14 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
         progress.openTopic(next.id, round + next.id)
         startCard = 0
         topicId = next.id
+        speaker.stop()
+    }
+
+    /** Opens one chosen topic, from a module's lesson list. */
+    fun openLesson(t: Topic) {
+        progress.openTopic(t.id, progress.seen + t.id)
+        startCard = 0
+        topicId = t.id
         speaker.stop()
     }
 
@@ -102,6 +118,10 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
             resume = findResume(course, progress.last),
             onResume = ::resume,
             onModule = ::open,
+            listing = listing,
+            onToggleLessons = { m -> listing = if (listing == m.id) null else m.id },
+            isOpened = { it.id in progress.opened },
+            onLesson = ::openLesson,
             situations = situations,
             onSection = { situations = it },
             onSurprise = { open(course.filter { it.isSituation == situations }.random()) },
@@ -151,6 +171,10 @@ private fun HomeScreen(
     resume: Resume?,
     onResume: (Resume) -> Unit,
     onModule: (Module) -> Unit,
+    listing: Int?,
+    onToggleLessons: (Module) -> Unit,
+    isOpened: (Topic) -> Boolean,
+    onLesson: (Topic) -> Unit,
     situations: Boolean,
     onSection: (Boolean) -> Unit,
     onSurprise: () -> Unit,
@@ -197,7 +221,15 @@ private fun HomeScreen(
             if (resume != null) item { ContinueCard(resume) { onResume(resume) } }
             item(key = "sections") { SectionChoice(situations, onSection) }
             items(course.filter { it.isSituation == situations }, key = { it.id }) { module ->
-                ModuleRow(module, openedIn(module)) { onModule(module) }
+                ModuleRow(
+                    module = module,
+                    opened = openedIn(module),
+                    listing = listing == module.id,
+                    isOpened = isOpened,
+                    onClick = { onModule(module) },
+                    onToggleLessons = { onToggleLessons(module) },
+                    onLesson = onLesson,
+                )
             }
         }
     }
@@ -328,18 +360,31 @@ fun ModuleTitle(module: Module, opened: Int, countColor: Color) {
 }
 
 @Composable
-private fun ModuleRow(module: Module, opened: Int, onClick: () -> Unit) {
+private fun ModuleRow(
+    module: Module,
+    opened: Int,
+    listing: Boolean,
+    isOpened: (Topic) -> Boolean,
+    onClick: () -> Unit,
+    onToggleLessons: () -> Unit,
+    onLesson: (Topic) -> Unit,
+) {
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.secondaryContainer,
         modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
     ) {
+      Column {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            // Tapping the number or icon lists the module's lessons. Tapping anywhere else picks one at random.
             Surface(
+                onClick = onToggleLessons,
                 shape = CircleShape,
                 color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(40.dp),
+                modifier = Modifier.size(40.dp).semantics {
+                    contentDescription = (if (listing) "Hide lessons in " else "Show lessons in ") + module.title
+                },
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     val icon = when (module.icon) {
@@ -372,6 +417,60 @@ private fun ModuleRow(module: Module, opened: Int, onClick: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+        }
+        AnimatedVisibility(listing, enter = expandVertically(), exit = shrinkVertically()) {
+            Column(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp)) {
+                module.topics.forEachIndexed { i, topic ->
+                    // Show each lesson number once, on the first of its topics, so the list reads in groups.
+                    val first = i == 0 || module.topics[i - 1].lesson != topic.lesson
+                    LessonRow(module, topic, first, isOpened(topic)) { onLesson(topic) }
+                }
+            }
+        }
+      }
+    }
+}
+
+/** One line in a module's lesson list: the lesson or scene number, the title, and a tick once opened. */
+@Composable
+private fun LessonRow(module: Module, topic: Topic, showNumber: Boolean, opened: Boolean, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 44.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp)
+            .semantics(mergeDescendants = true) {},
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            when {
+                !showNumber -> ""
+                topic.lesson == 0 -> "+"
+                else -> "${topic.lesson}"
+            },
+            style = MaterialTheme.typography.labelLarge,
+            color = colors.primary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.width(40.dp).semantics {
+                contentDescription = when {
+                    module.isSituation -> "Scene ${topic.lesson}"
+                    topic.lesson == 0 -> "Extra lesson"
+                    else -> "Lesson ${topic.lesson}"
+                }
+            },
+        )
+        Spacer(Modifier.width(16.dp))
+        Text(topic.title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        if (opened) {
+            Icon(
+                painterResource(R.drawable.ic_check),
+                contentDescription = "Opened",
+                tint = colors.primary,
+                modifier = Modifier.size(18.dp),
+            )
         }
     }
 }
