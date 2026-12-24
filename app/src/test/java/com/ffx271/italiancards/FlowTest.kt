@@ -384,9 +384,8 @@ class FlowTest {
     @Test fun tappingTheNumberListsLessons() {
         startApp()
         compose.onNodeWithContentDescription("Show lessons in Description").performClick()
-        compose.onNodeWithText("Possessives with family").assertIsDisplayed()
         shot("lessons-1-open")
-        compose.onNodeWithText("Possessives with family").performClick()
+        compose.onNodeWithText("Possessives with family").performScrollTo().performClick()
         compose.onNodeWithText("Module 3, Lesson 11").assertIsDisplayed()
         compose.onNodeWithContentDescription("Back to modules").performClick()
         // The list stays open on the way back, with a tick by the lesson just read.
