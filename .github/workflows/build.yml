@@ -109,12 +109,21 @@ jobs:
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.build.outputs.version }}
         run: |
+          awk -v v="$VERSION" '$0 ~ "^## "v" " || $0 == "## "v { on=1; next } /^## / { on=0 } on' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Release $VERSION. See CHANGELOG.md." > notes.md
           if gh release view "v$VERSION" >/dev/null 2>&1; then
+            # A release made before this scheme has its APK as italian-cards.apk and is marked latest.
+            # Rename that APK (keeping the original build) and add the notes, then leave it alone.
+            ID=$(gh api "repos/$GH_REPO/releases/tags/v$VERSION" --jq .id)
+            OLD=$(gh api "repos/$GH_REPO/releases/$ID/assets" --jq '.[] | select(.name == "italian-cards.apk") | .id')
+            if [ -n "$OLD" ]; then
+              gh api -X PATCH "repos/$GH_REPO/releases/assets/$OLD" -f name="italian-cards-$VERSION.apk" --silent
+              gh api -X PATCH "repos/$GH_REPO/releases/$ID" -F body=@notes.md -f make_latest=false --silent
+              echo "Tidied up v$VERSION"
+            fi
             echo "v$VERSION is already released"
             exit 0
           fi
-          awk -v v="$VERSION" '$0 ~ "^## "v" " || $0 == "## "v { on=1; next } /^## / { on=0 } on' CHANGELOG.md > notes.md
-          [ -s notes.md ] || echo "Release $VERSION. See CHANGELOG.md." > notes.md
           cp app-release.apk "italian-cards-$VERSION.apk"
           gh release create "v$VERSION" "italian-cards-$VERSION.apk" \
             --target "$GITHUB_SHA" --latest=false \
