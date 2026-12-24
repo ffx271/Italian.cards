@@ -185,7 +185,7 @@ private fun ExplanationCard(module: Module, topic: Topic, onListen: (String) -> 
                 RuleTable(topic.rows)
             } else {
                 Box {
-                    RuleTable(topic.rows, firstRowEnd = 48.dp)
+                    RuleTable(topic.rows, endSpace = 48.dp)
                     FilledIconButton(
                         onClick = { onListen(spoken) },
                         colors = IconButtonDefaults.filledIconButtonColors(
@@ -216,7 +216,7 @@ private fun ExplanationCard(module: Module, topic: Topic, onListen: (String) -> 
 }
 
 @Composable
-fun RuleTable(rows: List<List<String>>, firstRowEnd: Dp = 0.dp) {
+fun RuleTable(rows: List<List<String>>, endSpace: Dp = 0.dp) {
     val columns = rows.first().size
     // Give longer columns more room, within limits so no column gets squeezed.
     val weights = List(columns) { c -> rows.maxOf { it[c].replace("*", "").length }.coerceIn(7, 16).toFloat() }
@@ -226,11 +226,13 @@ fun RuleTable(rows: List<List<String>>, firstRowEnd: Dp = 0.dp) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(
-            Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            // A table with a Listen button keeps a strip clear down its right edge for it, so every row
+            // has the same width and the columns line up.
+            Modifier.padding(start = 16.dp, end = maxOf(16.dp, endSpace), top = 12.dp, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            rows.forEachIndexed { i, row ->
-                RuleRow(row, weights, Bold, if (i == 0) Modifier.padding(end = firstRowEnd) else Modifier)
+            rows.forEach { row ->
+                RuleRow(row, weights, Bold)
             }
         }
     }

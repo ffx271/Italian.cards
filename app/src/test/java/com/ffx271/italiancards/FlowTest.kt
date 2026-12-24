@@ -369,6 +369,16 @@ class FlowTest {
         shot("sit-5-dialogue-english")
     }
 
+    @Test fun tableColumnsLineUpUnderListen() {
+        val module = course[2]
+        val topic = module.topics.first { it.id == "m3-11" }
+        compose.setContent { ItalianCardsTheme { CardsScreen(module, topic, {}, {}, {}, {}) } }
+        val first = compose.onNodeWithText("mia madre").fetchSemanticsNode().boundsInRoot.left
+        val second = compose.onNodeWithText("i miei fratelli").fetchSemanticsNode().boundsInRoot.left
+        assertEquals(first, second, 0.5f)
+        shot("align-m3-11")
+    }
+
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
         assertEquals(null, findResume(course, LastVisit("gone", 2)))
         assertEquals(null, findResume(course, null))
