@@ -1,0 +1,27 @@
+# Changelog
+
+## 1.0.0 (2026-12-24)
+
+First complete version: Italian grammar and real-world vocabulary on swipeable cards.
+
+### Grammar
+- Modules 1–7 of the A1–A2 course, from pronunciation to the future tense, plus an extra lesson on *molto*.
+- Each topic is an explanation card with a table, then examples to swipe through.
+
+### Situations
+- Eleven real-world situations for visitors to Italy: café and restaurant, reading the menu, shops and markets, money, public transport and taxis, directions, hotel, meeting people, making plans, pharmacy and doctor, emergencies.
+- Each scene has key phrases with their articles, then short dialogues.
+
+### Listening
+- **Listen** reads each example aloud in the phone's Italian voice, and the speaker icon on a table reads the whole table.
+- Choose between the phone's Italian voices, with a link to its text-to-speech settings.
+
+### Finding your way
+- A **Grammar / Situations** switch on the front page, and **Surprise me** for a random topic from the side you're on.
+- Tap a module's number or icon to list its topics and go straight to one. Topics are numbered the same way on the list and the cards.
+- **Continue** returns to the card you were on, and each module shows how many topics you've opened.
+
+### Settings
+- Light, dark or the phone's theme; Green, Blue or Purple color schemes.
+- English translations hidden by default, with a setting to show them.
+- Reset progress for one module or all of them.

@@ -1,10 +1,11 @@
 # Italian Cards
 
-A small Android app for revising Italian grammar (A1–A2), one swipeable card at a time.
+A small Android app for revising Italian (A1–A2), one swipeable card at a time.
 
-Pick a module, or tap **Surprise me**. It covers Modules 1–7 of the course, up to Lesson 24. You get one topic: an explanation card, then three examples.
-Tap **Listen** to hear an example in an Italian voice. **Continue** takes you back to the card you were on. Each module shows how many of its topics you have opened.
-The menu on the first screen has Settings (theme, color scheme, English translations, voice and resetting progress) and the app version.
+**Grammar** covers Modules 1–7 of the course. **Situations** covers words and phrases for visiting Italy: restaurants, menus,
+shops, money, transport, directions, hotels, meeting people, making plans, pharmacies and emergencies.
+Pick a module, tap its number or icon to choose a topic, or tap **Surprise me**. Each topic is an explanation card, then examples.
+Tap **Listen** to hear them in an Italian voice. See [CHANGELOG.md](CHANGELOG.md) for everything in each version.
 
 ## Install
 
@@ -13,6 +14,10 @@ Open this link on your phone, then open the downloaded file. Allow installs from
 **[Download the latest version](https://github.com/ffx271/Italian.cards/releases/latest/download/italian-cards.apk)**
 
 Every signed build of `main` is posted there, and installs over the previous one.
+
+Each version also has its own permanent release, such as [v1.0.0](https://github.com/ffx271/Italian.cards/releases/tag/v1.0.0),
+with the APK named for it (`italian-cards-1.0.0.apk`). To make a new one, change [`version.txt`](version.txt) and add a section
+to [`CHANGELOG.md`](CHANGELOG.md); the release notes come from that section.
 
 ### Signing
 

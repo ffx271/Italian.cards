@@ -13,15 +13,11 @@ jobs:
       version: ${{ steps.version.outputs.name }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      # version.txt holds major.minor (e.g. 1.0). The patch number counts the commits since it last
-      # changed, so the commit that sets 1.0 builds 1.0.0, the next one 1.0.1, and so on.
-      - name: Work out the version
+      # version.txt holds the app's version (e.g. 1.0.0). Bump it, with a CHANGELOG.md entry, for each release.
+      - name: Read the version
         id: version
         run: |
-          SINCE=$(git log -1 --format=%H -- version.txt)
-          NAME="$(tr -d '[:space:]' < version.txt).$(git rev-list --count "$SINCE"..HEAD)"
+          NAME="$(tr -d '[:space:]' < version.txt)"
           echo "VERSION_NAME=$NAME" >> "$GITHUB_ENV"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           echo "Version $NAME"
@@ -98,17 +94,42 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: CHANGELOG.md
       - uses: actions/download-artifact@v4
         with:
           name: italian-cards-apk
-      - name: Publish the APK
+      # A new version in version.txt gets its own permanent release, tagged v1.0.0 and so on, with the
+      # APK named for it and the notes from CHANGELOG.md. Not marked latest, so the download link
+      # below keeps following main. A version that already has a release is left untouched.
+      - name: Publish a versioned release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.build.outputs.version }}
         run: |
-          mv app-release.apk italian-cards.apk
-          gh release create "v$VERSION" italian-cards.apk \
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "v$VERSION is already released"
+            exit 0
+          fi
+          awk -v v="$VERSION" '$0 ~ "^## "v" " || $0 == "## "v { on=1; next } /^## / { on=0 } on' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Release $VERSION. See CHANGELOG.md." > notes.md
+          cp app-release.apk "italian-cards-$VERSION.apk"
+          gh release create "v$VERSION" "italian-cards-$VERSION.apk" \
+            --target "$GITHUB_SHA" --latest=false \
+            --title "Italian Cards $VERSION" --notes-file notes.md
+      # Every build of main replaces one rolling release, so .../releases/latest/download/italian-cards.apk
+      # always gets the newest build.
+      - name: Publish the latest build of main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          cp app-release.apk italian-cards.apk
+          gh release delete build-main --yes --cleanup-tag || true
+          gh release create build-main italian-cards.apk \
             --target "$GITHUB_SHA" --latest \
-            --title "Italian Cards $VERSION" \
-            --notes "Download italian-cards.apk on your phone and open it. It installs over the previous signed version."
+            --title "Italian Cards $VERSION (build $GITHUB_RUN_NUMBER)" \
+            --notes "Latest build of main (${GITHUB_SHA::7}). Download italian-cards.apk on your phone and open it. It installs over the previous signed version."
