@@ -2,6 +2,8 @@ package com.ffx271.italiancards
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.foundation.layout.size
+import android.provider.Settings
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -182,14 +184,11 @@ fun VoiceChoices(speaker: Speaker) {
     val context = LocalContext.current
     val inset = Modifier.padding(horizontal = 12.dp)
     when {
-        speaker.state == SpeechState.Unavailable -> Column {
-            Text(
-                "No Italian voice found. Install Italian voice data in your phone's text-to-speech settings, " +
-                    "then come back.",
-                inset,
-            )
-            TextButton(onClick = { openSpeechSettings(context) }) { Text("Open settings") }
-        }
+        speaker.state == SpeechState.Unavailable -> Text(
+            "No Italian voice found. Install Italian voice data in your phone's text-to-speech settings, " +
+                "then come back.",
+            inset,
+        )
         speaker.state == SpeechState.Starting -> Text("Getting the voices ready…", inset)
         speaker.voices.isEmpty() -> Text("Your phone will use its standard Italian voice.", inset)
         else -> Column {
@@ -208,11 +207,39 @@ fun VoiceChoices(speaker: Speaker) {
             }
         }
     }
+    Text(
+        "The speech engine, its voices and downloads are set in your phone's text-to-speech settings.",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = inset.padding(top = 12.dp),
+    )
+    TextButton(
+        onClick = {
+            speaker.visitingSettings()
+            openSpeechSettings(context)
+        },
+        modifier = Modifier.padding(horizontal = 0.dp),
+    ) {
+        Text("Text-to-speech settings")
+        Icon(painterResource(R.drawable.ic_open_in_new), contentDescription = null, Modifier.padding(start = 8.dp).size(18.dp))
+    }
 }
 
+/**
+ * Opens the phone's text-to-speech settings. Where they live varies (Pixel: Accessibility, Samsung:
+ * General management or Accessibility), so this asks Android for the page directly, and falls back to
+ * Accessibility, then to Settings itself.
+ */
 private fun openSpeechSettings(context: Context) {
-    runCatching { context.startActivity(Intent("com.android.settings.TTS_SETTINGS")) }
+    val pages = listOf(
+        Intent(TTS_SETTINGS),
+        Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS),
+        Intent(Settings.ACTION_SETTINGS),
+    )
+    pages.firstOrNull { runCatching { context.startActivity(it) }.isSuccess }
 }
+
+const val TTS_SETTINGS = "com.android.settings.TTS_SETTINGS"
 
 @Composable
 private fun ChoiceRow(label: String, selected: Boolean, detail: String? = null, onClick: () -> Unit) {
