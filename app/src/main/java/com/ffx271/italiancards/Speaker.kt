@@ -25,11 +25,17 @@ class Speaker(context: Context) {
     var chosenVoice by mutableStateOf(prefs.getString(KEY_VOICE, null))
         private set
 
+    /** Set when the user goes to the phone's speech settings, so the voices are read again on return. */
+    private var settingsVisited = false
+
     init { connect() }
 
-    /** Also called when the user returns to the app, in case they just installed a voice. */
+    fun visitingSettings() { settingsVisited = true }
+
+    /** Also called when the user returns to the app, in case they just installed a voice or changed engine. */
     fun connect() {
-        if (engine != null && state != SpeechState.Unavailable) return
+        if (engine != null && state != SpeechState.Unavailable && !settingsVisited) return
+        settingsVisited = false
         engine?.shutdown()
         state = SpeechState.Starting
         engine = TextToSpeech(appContext) { status -> onEngineReady(status) }

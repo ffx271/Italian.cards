@@ -405,6 +405,17 @@ class FlowTest {
         shot("lessons-3-hotel")
     }
 
+    @Test fun voiceSettingsLinkOpensTextToSpeech() {
+        startApp()
+        compose.onNodeWithContentDescription("Menu").performClick()
+        compose.onNodeWithText("Settings").performClick()
+        compose.onNodeWithText("Text-to-speech settings").performScrollTo()
+        captureScreenRoboImage("build/screens/voice-settings.png")
+        compose.onNodeWithText("Text-to-speech settings").performClick()
+        val started = shadowOf(context as android.app.Application).nextStartedActivity
+        assertEquals(TTS_SETTINGS, started.action)
+    }
+
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
         assertEquals(null, findResume(course, LastVisit("gone", 2)))
         assertEquals(null, findResume(course, null))
