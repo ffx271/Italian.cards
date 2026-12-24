@@ -10,8 +10,21 @@ jobs:
     timeout-minutes: 30
     outputs:
       signed: ${{ steps.signature.outputs.signed }}
+      version: ${{ steps.version.outputs.name }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # version.txt holds major.minor (e.g. 1.0). The patch number counts the commits since it last
+      # changed, so the commit that sets 1.0 builds 1.0.0, the next one 1.0.1, and so on.
+      - name: Work out the version
+        id: version
+        run: |
+          SINCE=$(git log -1 --format=%H -- version.txt)
+          NAME="$(tr -d '[:space:]' < version.txt).$(git rev-list --count "$SINCE"..HEAD)"
+          echo "VERSION_NAME=$NAME" >> "$GITHUB_ENV"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "Version $NAME"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -92,9 +105,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
           mv app-release.apk italian-cards.apk
-          gh release create "v0.2.$GITHUB_RUN_NUMBER" italian-cards.apk \
+          gh release create "v$VERSION" italian-cards.apk \
             --target "$GITHUB_SHA" --latest \
-            --title "Italian Cards 0.2.$GITHUB_RUN_NUMBER" \
+            --title "Italian Cards $VERSION" \
             --notes "Download italian-cards.apk on your phone and open it. It installs over the previous signed version."
