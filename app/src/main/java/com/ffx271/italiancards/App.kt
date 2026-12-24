@@ -420,10 +420,9 @@ private fun ModuleRow(
         }
         AnimatedVisibility(listing, enter = expandVertically(), exit = shrinkVertically()) {
             Column(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp)) {
+                // Topics are numbered 1, 2, 3… within the module, the same way for grammar and situations.
                 module.topics.forEachIndexed { i, topic ->
-                    // Show each lesson number once, on the first of its topics, so the list reads in groups.
-                    val first = i == 0 || module.topics[i - 1].lesson != topic.lesson
-                    LessonRow(module, topic, first, isOpened(topic)) { onLesson(topic) }
+                    LessonRow(module, i + 1, topic, isOpened(topic)) { onLesson(topic) }
                 }
             }
         }
@@ -431,9 +430,9 @@ private fun ModuleRow(
     }
 }
 
-/** One line in a module's lesson list: the lesson or scene number, the title, and a tick once opened. */
+/** One line in a module's lesson list: its number within the module, the title, and a tick once opened. */
 @Composable
-private fun LessonRow(module: Module, topic: Topic, showNumber: Boolean, opened: Boolean, onClick: () -> Unit) {
+private fun LessonRow(module: Module, number: Int, topic: Topic, opened: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Row(
         Modifier
@@ -446,20 +445,12 @@ private fun LessonRow(module: Module, topic: Topic, showNumber: Boolean, opened:
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            when {
-                !showNumber -> ""
-                topic.lesson == 0 -> "+"
-                else -> "${topic.lesson}"
-            },
+            "$number",
             style = MaterialTheme.typography.labelLarge,
             color = colors.primary,
             textAlign = TextAlign.Center,
             modifier = Modifier.width(40.dp).semantics {
-                contentDescription = when {
-                    module.isSituation -> "Scene ${topic.lesson}"
-                    topic.lesson == 0 -> "Extra lesson"
-                    else -> "Lesson ${topic.lesson}"
-                }
+                contentDescription = if (module.isSituation) "Scene $number" else "Topic $number"
             },
         )
         Spacer(Modifier.width(16.dp))
