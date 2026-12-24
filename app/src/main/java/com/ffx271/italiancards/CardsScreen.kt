@@ -230,14 +230,15 @@ fun RuleTable(rows: List<List<String>>, firstRowEnd: Dp = 0.dp) {
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             rows.forEachIndexed { i, row ->
-                RuleRow(row, weights, Bold, if (i == 0) Modifier.padding(end = firstRowEnd) else Modifier)
+                // The first row leaves room for the Listen button inside its last cell, so the columns stay lined up.
+                RuleRow(row, weights, Bold, lastCellEnd = if (i == 0) firstRowEnd else 0.dp)
             }
         }
     }
 }
 
 @Composable
-private fun RuleRow(row: List<String>, weights: List<Float>, mark: SpanStyle, modifier: Modifier = Modifier) {
+private fun RuleRow(row: List<String>, weights: List<Float>, mark: SpanStyle, modifier: Modifier = Modifier, lastCellEnd: Dp = 0.dp) {
     // Read each row as one item in TalkBack.
     Row(
         modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
@@ -247,7 +248,7 @@ private fun RuleRow(row: List<String>, weights: List<Float>, mark: SpanStyle, mo
             Text(
                 emphasised(cell, mark),
                 style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.weight(weights[c]),
+                modifier = Modifier.weight(weights[c]).padding(end = if (c == row.lastIndex) lastCellEnd else 0.dp),
             )
         }
     }
