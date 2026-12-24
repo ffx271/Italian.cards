@@ -159,9 +159,11 @@ fun FillingColumn(
     }
 }
 
-fun lessonLabel(module: Module, topic: Topic): String =
-    if (module.isSituation) "${module.title}, scene ${topic.lesson}"
-    else "Module ${module.id}, " + if (topic.lesson == 0) "extra lesson" else "Lesson ${topic.lesson}"
+/** Matches the numbering in the front page's lesson lists: 1, 2, 3… within the module. */
+fun lessonLabel(module: Module, topic: Topic): String {
+    val number = module.topics.indexOf(topic) + 1
+    return if (module.isSituation) "${module.title}, scene $number" else "Module ${module.id}, topic $number"
+}
 
 @Composable
 private fun ExplanationCard(module: Module, topic: Topic, onListen: (String) -> Unit) {
