@@ -420,7 +420,11 @@ private fun ModuleRow(
         }
         AnimatedVisibility(listing, enter = expandVertically(), exit = shrinkVertically()) {
             Column(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp)) {
-                module.topics.forEach { topic -> LessonRow(module, topic, isOpened(topic)) { onLesson(topic) } }
+                module.topics.forEachIndexed { i, topic ->
+                    // Show each lesson number once, on the first of its topics, so the list reads in groups.
+                    val first = i == 0 || module.topics[i - 1].lesson != topic.lesson
+                    LessonRow(module, topic, first, isOpened(topic)) { onLesson(topic) }
+                }
             }
         }
       }
@@ -429,7 +433,7 @@ private fun ModuleRow(
 
 /** One line in a module's lesson list: the lesson or scene number, the title, and a tick once opened. */
 @Composable
-private fun LessonRow(module: Module, topic: Topic, opened: Boolean, onClick: () -> Unit) {
+private fun LessonRow(module: Module, topic: Topic, showNumber: Boolean, opened: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Row(
         Modifier
@@ -442,7 +446,11 @@ private fun LessonRow(module: Module, topic: Topic, opened: Boolean, onClick: ()
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            if (topic.lesson == 0) "+" else "${topic.lesson}",
+            when {
+                !showNumber -> ""
+                topic.lesson == 0 -> "+"
+                else -> "${topic.lesson}"
+            },
             style = MaterialTheme.typography.labelLarge,
             color = colors.primary,
             textAlign = TextAlign.Center,
