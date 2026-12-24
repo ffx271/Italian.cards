@@ -21,7 +21,8 @@ android {
         // The GitHub build number, so each new build counts as an update.
         val build = System.getenv("GITHUB_RUN_NUMBER") ?: "1"
         versionCode = build.toInt()
-        versionName = "0.2.$build"
+        // Set by the workflow from version.txt; see the "Work out the version" step.
+        versionName = System.getenv("VERSION_NAME") ?: "dev"
         // ISO 8601 date shown in About. A fixed zone stops evening builds showing tomorrow's UTC date.
         buildConfigField("String", "BUILD_DATE", "\"${LocalDate.now(ZoneId.of("America/New_York"))}\"")
     }
