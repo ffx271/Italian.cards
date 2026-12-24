@@ -53,4 +53,10 @@ class CourseTest {
         assertEquals("posso aiutarti", spokenTable(listOf(listOf("*posso aiutarti*"), listOf("*voglio lo vedere ✗*"))))
         all.forEach { assertTrue(it, '*' !in it && '/' !in it && '→' !in it) }
     }
+
+    @Test fun everySituationHasAnIcon() {
+        val known = setOf("cafe", "menu", "shop", "money", "transport", "directions", "hotel", "people", "plans", "pharmacy", "sos")
+        course.filter { it.isSituation }.forEach { assertTrue(it.title, it.icon in known) }
+        assertEquals(11, course.count { it.isSituation })
+    }
 }

@@ -345,6 +345,13 @@ private fun ModuleRow(module: Module, opened: Int, onClick: () -> Unit) {
                     val icon = when (module.icon) {
                         "cafe" -> R.drawable.ic_cafe
                         "menu" -> R.drawable.ic_menu_book
+                        "money" -> R.drawable.ic_money
+                        "hotel" -> R.drawable.ic_hotel
+                        "directions" -> R.drawable.ic_directions
+                        "people" -> R.drawable.ic_people
+                        "plans" -> R.drawable.ic_plans
+                        "pharmacy" -> R.drawable.ic_pharmacy
+                        "sos" -> R.drawable.ic_sos
                         "shop" -> R.drawable.ic_shop
                         "transport" -> R.drawable.ic_transport
                         else -> null
