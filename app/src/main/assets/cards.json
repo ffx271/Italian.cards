@@ -6103,6 +6103,180 @@
       ]
     },
     {
+      "id": 105,
+      "section": "situations",
+      "icon": "money",
+      "title": "Money",
+      "summary": "Cash machines, cards, phones, change",
+      "topics": [
+        {
+          "id": "s5-1",
+          "lesson": 1,
+          "title": "Cash machine",
+          "body": "Cash machines are called *bancomat* or ATM. Bank machines usually charge less than stand-alone ones.",
+          "rows": [
+            [
+              "*il bancomat*",
+              "cash machine"
+            ],
+            [
+              "*prelevare*",
+              "to withdraw"
+            ],
+            [
+              "*la commissione*",
+              "the fee"
+            ],
+            [
+              "*il PIN*",
+              "PIN"
+            ],
+            [
+              "*in euro*",
+              "in euros"
+            ],
+            [
+              "*fuori servizio*",
+              "out of order"
+            ]
+          ],
+          "note": "If the screen offers to charge you in dollars, choose *euro*: the machine's exchange rate is usually worse.",
+          "examples": [
+            {
+              "italian": "Scusi, c'è *un bancomat* qui vicino?",
+              "english": "Excuse me, is there a cash machine near here?",
+              "why": "Qui vicino: near here."
+            },
+            {
+              "italian": "Vorrei *prelevare* cento euro.",
+              "english": "I'd like to withdraw a hundred euros.",
+              "why": "Prelevare: to take out cash."
+            },
+            {
+              "italian": "*La commissione* è di tre euro.",
+              "english": "The fee is three euros.",
+              "why": "Check the fee on screen before you confirm."
+            },
+            {
+              "italian": "Il bancomat è *fuori servizio*.",
+              "english": "The cash machine is out of order.",
+              "why": "Fuori servizio: out of order."
+            }
+          ]
+        },
+        {
+          "id": "s5-2",
+          "lesson": 2,
+          "title": "Card, phone or cash",
+          "body": "Most places take cards and phones, but small bars, market stalls and some taxis still prefer cash.",
+          "rows": [
+            [
+              "*con la carta*",
+              "by card"
+            ],
+            [
+              "*con il telefono*",
+              "with my phone"
+            ],
+            [
+              "*contactless*",
+              "tap to pay"
+            ],
+            [
+              "*solo contanti*",
+              "cash only"
+            ],
+            [
+              "*accettate…?*",
+              "do you take…?"
+            ],
+            [
+              "*la carta non passa*",
+              "the card isn't going through"
+            ]
+          ],
+          "note": "Look for a *solo contanti* sign at the till before you order.",
+          "examples": [
+            {
+              "italian": "Posso pagare *con il telefono*?",
+              "english": "Can I pay with my phone?",
+              "why": "Con il telefono: with your phone."
+            },
+            {
+              "italian": "— *Accettate* American Express?\n— No, mi dispiace, solo Visa e Mastercard.",
+              "english": "— Do you take American Express?\n— No, sorry, only Visa and Mastercard.",
+              "why": "Accettate…? Do you take…? Voi, to the business."
+            },
+            {
+              "italian": "Scusi, qui *solo contanti*?",
+              "english": "Excuse me, is it cash only here?",
+              "why": "Solo contanti: cash only."
+            },
+            {
+              "italian": "— *La carta non passa.*\n— Provo con un'altra.",
+              "english": "— The card isn't going through.\n— I'll try another one.",
+              "why": "Passare: to go through."
+            }
+          ]
+        },
+        {
+          "id": "s5-3",
+          "lesson": 3,
+          "title": "Cash and change",
+          "body": "Small shops may struggle to break a €50 note, so keep some smaller notes and coins.",
+          "rows": [
+            [
+              "*la banconota*",
+              "banknote"
+            ],
+            [
+              "*la moneta*",
+              "coin"
+            ],
+            [
+              "*gli spiccioli*",
+              "small change"
+            ],
+            [
+              "*il resto*",
+              "change"
+            ],
+            [
+              "*ha da cambiare?*",
+              "do you have change?"
+            ],
+            [
+              "*cambiare*",
+              "to change, to exchange"
+            ]
+          ],
+          "note": "*Da* gives a note's value: *una banconota da venti*, a twenty.",
+          "examples": [
+            {
+              "italian": "Mi dispiace, ho solo *una banconota da cinquanta*.",
+              "english": "Sorry, I only have a fifty.",
+              "why": "Da: worth."
+            },
+            {
+              "italian": "— Ha *spiccioli*?\n— Un attimo, guardo.",
+              "english": "— Do you have any change?\n— One moment, I'll look.",
+              "why": "Gli spiccioli: coins, small change."
+            },
+            {
+              "italian": "Scusi, *ha da cambiare* venti euro?",
+              "english": "Excuse me, can you change twenty euros?",
+              "why": "Ha da cambiare…? Can you change…?"
+            },
+            {
+              "italian": "Scusi, *il resto* non è giusto.",
+              "english": "Excuse me, the change isn't right.",
+              "why": "Giusto: right, correct."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 104,
       "section": "situations",
       "icon": "transport",
@@ -6271,6 +6445,1119 @@
               "italian": "Mi fa *la ricevuta*, per favore?",
               "english": "Could I have a receipt, please?",
               "why": "Mi fa…? Would you make me…?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "section": "situations",
+      "icon": "directions",
+      "title": "Directions",
+      "summary": "Asking the way, landmarks",
+      "topics": [
+        {
+          "id": "s7-1",
+          "lesson": 1,
+          "title": "Asking the way",
+          "body": "Stopping someone and asking where something is.",
+          "rows": [
+            [
+              "*scusi, dov'è…?*",
+              "excuse me, where is…?"
+            ],
+            [
+              "*è lontano?*",
+              "is it far?"
+            ],
+            [
+              "*qui vicino*",
+              "near here"
+            ],
+            [
+              "*a piedi*",
+              "on foot"
+            ],
+            [
+              "*mi sono perso/a*",
+              "I'm lost"
+            ],
+            [
+              "*sulla mappa*",
+              "on the map"
+            ]
+          ],
+          "note": "*Scusi* is polite and gets anyone's attention. Use *scusa* with friends.",
+          "examples": [
+            {
+              "italian": "*Scusi, dov'è* la stazione?",
+              "english": "Excuse me, where is the station?",
+              "why": "Dov'è = dove è."
+            },
+            {
+              "italian": "— *È lontano?*\n— No, sono dieci minuti *a piedi*.",
+              "english": "— Is it far?\n— No, it's ten minutes on foot.",
+              "why": "Sono dieci minuti: it's ten minutes."
+            },
+            {
+              "italian": "C'è una farmacia *qui vicino*?",
+              "english": "Is there a pharmacy near here?",
+              "why": "C'è…? Is there…?"
+            },
+            {
+              "italian": "*Mi sono perso.* Mi può aiutare?",
+              "english": "I'm lost. Can you help me?",
+              "why": "Reflexive perfect: mi sono perso. A woman says persa."
+            }
+          ]
+        },
+        {
+          "id": "s7-2",
+          "lesson": 2,
+          "title": "Understanding directions",
+          "body": "Directions come as polite commands: *vada*, *giri*, *prenda*. You only need to recognize them.",
+          "rows": [
+            [
+              "*a destra*",
+              "right"
+            ],
+            [
+              "*a sinistra*",
+              "left"
+            ],
+            [
+              "*sempre dritto*",
+              "straight ahead"
+            ],
+            [
+              "*all'angolo*",
+              "at the corner"
+            ],
+            [
+              "*al semaforo*",
+              "at the lights"
+            ],
+            [
+              "*la prima strada*",
+              "the first street"
+            ],
+            [
+              "*attraversare*",
+              "to cross"
+            ]
+          ],
+          "note": "*Vada* is go, *giri* is turn, *prenda* is take.",
+          "examples": [
+            {
+              "italian": "Vada *sempre dritto*, poi giri *a destra*.",
+              "english": "Go straight ahead, then turn right.",
+              "why": "Vada, giri: polite commands."
+            },
+            {
+              "italian": "Prenda *la prima strada* a sinistra.",
+              "english": "Take the first street on the left.",
+              "why": "Prenda: take."
+            },
+            {
+              "italian": "*Al semaforo*, attraversi la strada.",
+              "english": "At the lights, cross the street.",
+              "why": "Attraversi: cross."
+            },
+            {
+              "italian": "Il museo è *all'angolo*, di fronte alla chiesa.",
+              "english": "The museum is on the corner, opposite the church.",
+              "why": "Di fronte a: opposite."
+            }
+          ]
+        },
+        {
+          "id": "s7-3",
+          "lesson": 3,
+          "title": "Places in town",
+          "body": "The places you'll ask about most.",
+          "rows": [
+            [
+              "*la piazza*",
+              "square"
+            ],
+            [
+              "*la chiesa*",
+              "church"
+            ],
+            [
+              "*il duomo*",
+              "cathedral"
+            ],
+            [
+              "*il museo*",
+              "museum"
+            ],
+            [
+              "*la farmacia*",
+              "pharmacy"
+            ],
+            [
+              "*il bagno*",
+              "restroom"
+            ]
+          ],
+          "note": "Public restrooms are rare. Bars let customers use theirs, so buy a coffee first.",
+          "examples": [
+            {
+              "italian": "Scusi, dov'è *il bagno*?",
+              "english": "Excuse me, where's the restroom?",
+              "why": "Il bagno: the bathroom, restroom."
+            },
+            {
+              "italian": "*Il museo* è aperto oggi?",
+              "english": "Is the museum open today?",
+              "why": "Aperto: open. Chiuso: closed."
+            },
+            {
+              "italian": "A che ora chiude *il duomo*?",
+              "english": "What time does the cathedral close?",
+              "why": "Chiudere: to close."
+            },
+            {
+              "italian": "Ci vediamo *in piazza* alle sei.",
+              "english": "See you in the square at six.",
+              "why": "In piazza: no article."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "section": "situations",
+      "icon": "hotel",
+      "title": "Hotel",
+      "summary": "Check-in, early arrival, problems, check-out",
+      "topics": [
+        {
+          "id": "s6-1",
+          "lesson": 1,
+          "title": "Checking in",
+          "body": "Hotels must register every guest, so expect to show your passport.",
+          "rows": [
+            [
+              "*ho una prenotazione*",
+              "I have a booking"
+            ],
+            [
+              "*la camera*",
+              "the room"
+            ],
+            [
+              "*la chiave*",
+              "the key"
+            ],
+            [
+              "*un documento*",
+              "ID"
+            ],
+            [
+              "*il passaporto*",
+              "passport"
+            ],
+            [
+              "*la colazione*",
+              "breakfast"
+            ]
+          ],
+          "note": "*Un documento* means any photo ID. For visitors, that's the passport.",
+          "examples": [
+            {
+              "italian": "Buongiorno, *ho una prenotazione* a nome Shriman.",
+              "english": "Good morning, I have a booking under Shriman.",
+              "why": "The same phrase as at a restaurant."
+            },
+            {
+              "italian": "— Mi dà *un documento*, per favore?\n— Ecco *il passaporto*.",
+              "english": "— Could I have some ID, please?\n— Here's my passport.",
+              "why": "Ecco: here is."
+            },
+            {
+              "italian": "A che ora è *la colazione*?",
+              "english": "What time is breakfast?",
+              "why": "A che ora…? At what time…?"
+            },
+            {
+              "italian": "Qual è *la password del wifi*?",
+              "english": "What's the wifi password?",
+              "why": "Qual è: what is. No apostrophe in qual è."
+            }
+          ]
+        },
+        {
+          "id": "s6-2",
+          "lesson": 2,
+          "title": "Arriving early",
+          "body": "Flights from the US land in the morning, long before check-in. Leave your bags and come back.",
+          "rows": [
+            [
+              "*la camera non è ancora pronta*",
+              "the room isn't ready yet"
+            ],
+            [
+              "*lasciare i bagagli*",
+              "to leave the bags"
+            ],
+            [
+              "*il deposito bagagli*",
+              "luggage storage"
+            ],
+            [
+              "*il check-in*",
+              "check-in"
+            ],
+            [
+              "*tornare*",
+              "to come back"
+            ],
+            [
+              "*la tassa di soggiorno*",
+              "city tax"
+            ]
+          ],
+          "note": "City tax is charged per person per night, and is often paid separately at the desk.",
+          "examples": [
+            {
+              "italian": "— *La camera non è ancora pronta.*\n— Posso *lasciare i bagagli*?",
+              "english": "— The room isn't ready yet.\n— Can I leave my bags?",
+              "why": "Non… ancora: not yet."
+            },
+            {
+              "italian": "— A che ora è *il check-in*?\n— Dalle tre.",
+              "english": "— What time is check-in?\n— From three.",
+              "why": "Dalle = da + le, as with times."
+            },
+            {
+              "italian": "C'è *un deposito bagagli*?",
+              "english": "Is there luggage storage?",
+              "why": "Useful at stations too."
+            },
+            {
+              "italian": "Va bene, *torniamo* più tardi.",
+              "english": "OK, we'll come back later.",
+              "why": "Present tense for a near plan."
+            },
+            {
+              "italian": "*La tassa di soggiorno* si paga in contanti?",
+              "english": "Is the city tax paid in cash?",
+              "why": "Si paga: is it paid. Impersonal si."
+            }
+          ]
+        },
+        {
+          "id": "s6-3",
+          "lesson": 3,
+          "title": "A problem in the room",
+          "body": "Reporting what doesn't work, and asking for another room.",
+          "rows": [
+            [
+              "*non funziona*",
+              "doesn't work"
+            ],
+            [
+              "*l'aria condizionata*",
+              "air conditioning"
+            ],
+            [
+              "*il riscaldamento*",
+              "heating"
+            ],
+            [
+              "*l'acqua calda*",
+              "hot water"
+            ],
+            [
+              "*rumoroso*",
+              "noisy"
+            ],
+            [
+              "*cambiare camera*",
+              "to change rooms"
+            ]
+          ],
+          "note": "*Non funziona* works for almost anything: the light, the shower, the TV.",
+          "examples": [
+            {
+              "italian": "*L'aria condizionata non funziona.*",
+              "english": "The air conditioning doesn't work.",
+              "why": "Funzionare: to work, for machines."
+            },
+            {
+              "italian": "Non c'è *l'acqua calda*.",
+              "english": "There's no hot water.",
+              "why": "Non c'è: there isn't."
+            },
+            {
+              "italian": "La camera è molto *rumorosa*.",
+              "english": "The room is very noisy.",
+              "why": "Rumorosa agrees with camera."
+            },
+            {
+              "italian": "È possibile *cambiare camera*?",
+              "english": "Is it possible to change rooms?",
+              "why": "È possibile…? Is it possible…?"
+            }
+          ]
+        },
+        {
+          "id": "s6-4",
+          "lesson": 4,
+          "title": "Checking out",
+          "body": "Settling the bill and leaving your bags until your train or flight.",
+          "rows": [
+            [
+              "*il check-out*",
+              "check-out"
+            ],
+            [
+              "*lasciare la camera*",
+              "to leave the room"
+            ],
+            [
+              "*il conto*",
+              "the bill"
+            ],
+            [
+              "*il minibar*",
+              "minibar"
+            ],
+            [
+              "*la ricevuta*",
+              "receipt"
+            ],
+            [
+              "*fino a*",
+              "until"
+            ]
+          ],
+          "note": "Most hotels will keep your bags after check-out too.",
+          "examples": [
+            {
+              "italian": "Entro che ora devo *lasciare la camera*?",
+              "english": "By what time do I have to leave the room?",
+              "why": "Entro: by, no later than."
+            },
+            {
+              "italian": "— Ha preso qualcosa *dal minibar*?\n— No, niente.",
+              "english": "— Did you take anything from the minibar?\n— No, nothing.",
+              "why": "Niente: nothing, as in Module 6."
+            },
+            {
+              "italian": "Posso lasciare i bagagli *fino alle* quattro?",
+              "english": "Can I leave my bags until four?",
+              "why": "Fino a + le = fino alle."
+            },
+            {
+              "italian": "Mi può chiamare *un taxi* per le dieci?",
+              "english": "Could you call me a taxi for ten?",
+              "why": "Per le dieci: for ten o'clock."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "section": "situations",
+      "icon": "people",
+      "title": "Meeting people",
+      "summary": "Introductions, small talk, goodbyes",
+      "topics": [
+        {
+          "id": "s8-1",
+          "lesson": 1,
+          "title": "Introductions",
+          "body": "Meeting someone for the first time.",
+          "rows": [
+            [
+              "*piacere*",
+              "nice to meet you"
+            ],
+            [
+              "*mi chiamo…*",
+              "my name is…"
+            ],
+            [
+              "*di dov'è?*",
+              "where are you from?"
+            ],
+            [
+              "*sono americano/a*",
+              "I'm American"
+            ],
+            [
+              "*sono qui in vacanza*",
+              "I'm here on vacation"
+            ],
+            [
+              "*per due settimane*",
+              "for two weeks"
+            ]
+          ],
+          "note": "Use *Lei* with strangers and older people. Switch to *tu* when they do.",
+          "examples": [
+            {
+              "italian": "— *Piacere*, Shriman.\n— Piacere, Giulia.",
+              "english": "— Nice to meet you, I'm Shriman.\n— Nice to meet you, I'm Giulia.",
+              "why": "Just piacere and your name."
+            },
+            {
+              "italian": "— *Di dov'è?*\n— *Sono americano.*",
+              "english": "— Where are you from?\n— I'm American.",
+              "why": "Di dov'è? is polite. Di dove sei? is the tu form."
+            },
+            {
+              "italian": "Abito *negli Stati Uniti*.",
+              "english": "I live in the United States.",
+              "why": "In + gli = negli."
+            },
+            {
+              "italian": "*Sono qui in vacanza* per due settimane.",
+              "english": "I'm here on vacation for two weeks.",
+              "why": "Per: for a length of time."
+            }
+          ]
+        },
+        {
+          "id": "s8-2",
+          "lesson": 2,
+          "title": "Small talk",
+          "body": "Work, first visits, and keeping the conversation going in Italian.",
+          "rows": [
+            [
+              "*che lavoro fa?*",
+              "what do you do?"
+            ],
+            [
+              "*sono analista*",
+              "I'm an analyst"
+            ],
+            [
+              "*è la prima volta?*",
+              "is it your first time?"
+            ],
+            [
+              "*parlo un po' d'italiano*",
+              "I speak a little Italian"
+            ],
+            [
+              "*più piano*",
+              "more slowly"
+            ],
+            [
+              "*come si dice…?*",
+              "how do you say…?"
+            ]
+          ],
+          "note": "No article with jobs after *essere*: *sono analista*.",
+          "examples": [
+            {
+              "italian": "— *Che lavoro fa?*\n— Sono analista.",
+              "english": "— What do you do?\n— I'm an analyst.",
+              "why": "Lei form. Che lavoro fai? with tu."
+            },
+            {
+              "italian": "— *È la prima volta* in Italia?\n— No, è la seconda.",
+              "english": "— Is it your first time in Italy?\n— No, it's the second.",
+              "why": "La prima volta: the first time."
+            },
+            {
+              "italian": "*Parlo un po' d'italiano*, ma sto imparando.",
+              "english": "I speak a little Italian, but I'm learning.",
+              "why": "Sto imparando: stare + gerund."
+            },
+            {
+              "italian": "Può parlare *più piano*, per favore?",
+              "english": "Could you speak more slowly, please?",
+              "why": "Più piano: more slowly."
+            },
+            {
+              "italian": "*Come si dice* receipt in italiano?",
+              "english": "How do you say receipt in Italian?",
+              "why": "Come si dice…? How do you say…?"
+            }
+          ]
+        },
+        {
+          "id": "s8-3",
+          "lesson": 3,
+          "title": "Saying goodbye",
+          "body": "Ending a conversation warmly.",
+          "rows": [
+            [
+              "*arrivederci*",
+              "goodbye"
+            ],
+            [
+              "*ciao*",
+              "hi, bye"
+            ],
+            [
+              "*a presto*",
+              "see you soon"
+            ],
+            [
+              "*buona serata*",
+              "have a good evening"
+            ],
+            [
+              "*buon viaggio*",
+              "have a good trip"
+            ],
+            [
+              "*grazie di tutto*",
+              "thanks for everything"
+            ]
+          ],
+          "note": "*Ciao* is for friends. *Arrivederci* is safe with anyone.",
+          "examples": [
+            {
+              "italian": "— *Buona serata!*\n— Grazie, altrettanto!",
+              "english": "— Have a good evening!\n— Thanks, you too!",
+              "why": "Altrettanto: same to you."
+            },
+            {
+              "italian": "*È stato un piacere.*",
+              "english": "It was a pleasure.",
+              "why": "Perfect tense with essere."
+            },
+            {
+              "italian": "Ci sentiamo *su WhatsApp*?",
+              "english": "Shall we keep in touch on WhatsApp?",
+              "why": "Sentirsi: to be in touch."
+            },
+            {
+              "italian": "*Grazie di tutto*, e *a presto*!",
+              "english": "Thanks for everything, and see you soon!",
+              "why": "A presto: see you soon."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "section": "situations",
+      "icon": "plans",
+      "title": "Making plans",
+      "summary": "Inviting, replying, times and places",
+      "topics": [
+        {
+          "id": "s9-1",
+          "lesson": 1,
+          "title": "Inviting",
+          "body": "Suggesting something to do together.",
+          "rows": [
+            [
+              "*ti va di…?*",
+              "do you feel like…?"
+            ],
+            [
+              "*andiamo a…?*",
+              "shall we go to…?"
+            ],
+            [
+              "*sei libero/a?*",
+              "are you free?"
+            ],
+            [
+              "*stasera*",
+              "tonight"
+            ],
+            [
+              "*domani*",
+              "tomorrow"
+            ],
+            [
+              "*sabato*",
+              "on Saturday"
+            ]
+          ],
+          "note": "Days need no preposition: *sabato* means on Saturday.",
+          "examples": [
+            {
+              "italian": "*Ti va di* prendere un aperitivo?",
+              "english": "Do you feel like getting an aperitivo?",
+              "why": "Ti va di + infinitive."
+            },
+            {
+              "italian": "*Sei libero* sabato sera?",
+              "english": "Are you free on Saturday evening?",
+              "why": "A woman is libera."
+            },
+            {
+              "italian": "*Andiamo a* mangiare una pizza?",
+              "english": "Shall we go and have a pizza?",
+              "why": "Andare a + infinitive."
+            },
+            {
+              "italian": "Che cosa fai *domani*?",
+              "english": "What are you doing tomorrow?",
+              "why": "Present tense for plans."
+            }
+          ]
+        },
+        {
+          "id": "s9-2",
+          "lesson": 2,
+          "title": "Yes, no, maybe",
+          "body": "Accepting, declining politely, or keeping it open.",
+          "rows": [
+            [
+              "*volentieri*",
+              "gladly"
+            ],
+            [
+              "*perché no?*",
+              "why not?"
+            ],
+            [
+              "*purtroppo non posso*",
+              "unfortunately I can't"
+            ],
+            [
+              "*ho già un impegno*",
+              "I already have plans"
+            ],
+            [
+              "*magari un'altra volta*",
+              "maybe another time"
+            ],
+            [
+              "*ti faccio sapere*",
+              "I'll let you know"
+            ]
+          ],
+          "note": "*Magari* on its own means maybe, or I wish.",
+          "examples": [
+            {
+              "italian": "— Ti va un caffè?\n— *Volentieri!*",
+              "english": "— Fancy a coffee?\n— I'd love to!",
+              "why": "Volentieri: gladly."
+            },
+            {
+              "italian": "*Purtroppo non posso*, *ho già un impegno*.",
+              "english": "Unfortunately I can't, I already have plans.",
+              "why": "Un impegno: a commitment."
+            },
+            {
+              "italian": "*Magari un'altra volta.*",
+              "english": "Maybe another time.",
+              "why": "A friendly no."
+            },
+            {
+              "italian": "Non lo so ancora, *ti faccio sapere*.",
+              "english": "I don't know yet, I'll let you know.",
+              "why": "Fare sapere: to let someone know."
+            }
+          ]
+        },
+        {
+          "id": "s9-3",
+          "lesson": 3,
+          "title": "Time and place",
+          "body": "Agreeing when and where to meet.",
+          "rows": [
+            [
+              "*a che ora?*",
+              "at what time?"
+            ],
+            [
+              "*dove ci vediamo?*",
+              "where shall we meet?"
+            ],
+            [
+              "*alle sette e mezza*",
+              "at seven thirty"
+            ],
+            [
+              "*davanti a…*",
+              "in front of…"
+            ],
+            [
+              "*va bene*",
+              "OK"
+            ],
+            [
+              "*sono in ritardo*",
+              "I'm running late"
+            ]
+          ],
+          "note": "*Ci vediamo* means we'll see each other: let's meet.",
+          "examples": [
+            {
+              "italian": "— *A che ora* ci vediamo?\n— *Alle sette e mezza.*",
+              "english": "— What time shall we meet?\n— At seven thirty.",
+              "why": "Alle + the hour."
+            },
+            {
+              "italian": "Ci vediamo *davanti al* duomo.",
+              "english": "Let's meet in front of the cathedral.",
+              "why": "Davanti a + il = davanti al."
+            },
+            {
+              "italian": "Scusa, *sono in ritardo* di dieci minuti.",
+              "english": "Sorry, I'm running ten minutes late.",
+              "why": "In ritardo di: late by."
+            },
+            {
+              "italian": "Domani *sarò* libero tutto il giorno.",
+              "english": "Tomorrow I'll be free all day.",
+              "why": "Sarò: future of essere, from Module 7."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "section": "situations",
+      "icon": "pharmacy",
+      "title": "Pharmacy & doctor",
+      "summary": "Everyday ailments, getting help",
+      "topics": [
+        {
+          "id": "s10-1",
+          "lesson": 1,
+          "title": "At the pharmacy",
+          "body": "Pharmacies have a green cross. Pharmacists give advice on everyday problems.",
+          "rows": [
+            [
+              "*la farmacia*",
+              "pharmacy"
+            ],
+            [
+              "*la ricetta*",
+              "prescription"
+            ],
+            [
+              "*senza ricetta*",
+              "without a prescription"
+            ],
+            [
+              "*mi fa male…*",
+              "my… hurts"
+            ],
+            [
+              "*ho il raffreddore*",
+              "I have a cold"
+            ],
+            [
+              "*la farmacia di turno*",
+              "duty pharmacy"
+            ]
+          ],
+          "note": "At night and on Sundays, a *farmacia di turno* stays open. Every pharmacy door shows where it is.",
+          "examples": [
+            {
+              "italian": "Ho *il raffreddore*. Mi può consigliare qualcosa?",
+              "english": "I have a cold. Can you recommend something?",
+              "why": "Consigliare: to recommend."
+            },
+            {
+              "italian": "*Mi fa male* la gola.",
+              "english": "My throat hurts.",
+              "why": "Mi fa male + one thing. Mi fanno male + several."
+            },
+            {
+              "italian": "Si può comprare *senza ricetta*?",
+              "english": "Can you buy it without a prescription?",
+              "why": "Si può: can one. Impersonal si."
+            },
+            {
+              "italian": "Dov'è *la farmacia di turno*?",
+              "english": "Where's the duty pharmacy?",
+              "why": "Di turno: on duty."
+            }
+          ]
+        },
+        {
+          "id": "s10-2",
+          "lesson": 2,
+          "title": "Common problems",
+          "body": "The everyday problems a pharmacist can help with.",
+          "rows": [
+            [
+              "*il mal di testa*",
+              "headache"
+            ],
+            [
+              "*il mal di gola*",
+              "sore throat"
+            ],
+            [
+              "*la tosse*",
+              "cough"
+            ],
+            [
+              "*la febbre*",
+              "fever"
+            ],
+            [
+              "*la scottatura*",
+              "sunburn"
+            ],
+            [
+              "*la puntura*",
+              "bite, sting"
+            ]
+          ],
+          "note": "*Ho mal di…* needs no article: *ho mal di testa*.",
+          "examples": [
+            {
+              "italian": "Ho *mal di testa* da stamattina.",
+              "english": "I've had a headache since this morning.",
+              "why": "Present + da for something still going on."
+            },
+            {
+              "italian": "Ho *la tosse* e un po' di *febbre*.",
+              "english": "I have a cough and a bit of a fever.",
+              "why": "Un po' di: a bit of."
+            },
+            {
+              "italian": "Avete qualcosa per *le punture di zanzara*?",
+              "english": "Do you have anything for mosquito bites?",
+              "why": "La zanzara: mosquito."
+            },
+            {
+              "italian": "*Mi sono scottato* al sole.",
+              "english": "I got sunburned.",
+              "why": "Reflexive perfect. A woman says scottata."
+            }
+          ]
+        },
+        {
+          "id": "s10-3",
+          "lesson": 3,
+          "title": "Seeing a doctor",
+          "body": "When a pharmacy isn't enough.",
+          "rows": [
+            [
+              "*il medico*",
+              "doctor"
+            ],
+            [
+              "*il pronto soccorso*",
+              "emergency room"
+            ],
+            [
+              "*l'assicurazione*",
+              "insurance"
+            ],
+            [
+              "*sono allergico/a a…*",
+              "I'm allergic to…"
+            ],
+            [
+              "*prendo…*",
+              "I take…"
+            ],
+            [
+              "*da quanto tempo?*",
+              "for how long?"
+            ]
+          ],
+          "note": "Keep your travel insurance details on your phone.",
+          "examples": [
+            {
+              "italian": "Ho bisogno di *un medico*.",
+              "english": "I need a doctor.",
+              "why": "Avere bisogno di: to need."
+            },
+            {
+              "italian": "— *Da quanto tempo* sta male?\n— Da due giorni.",
+              "english": "— How long have you been unwell?\n— For two days.",
+              "why": "Present + da again."
+            },
+            {
+              "italian": "Sono *allergico* alla penicillina.",
+              "english": "I'm allergic to penicillin.",
+              "why": "Tell the doctor or pharmacist."
+            },
+            {
+              "italian": "Ho *l'assicurazione* di viaggio.",
+              "english": "I have travel insurance.",
+              "why": "L'assicurazione: insurance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "section": "situations",
+      "icon": "sos",
+      "title": "Emergencies & problems",
+      "summary": "Help, lost things, things going wrong",
+      "topics": [
+        {
+          "id": "s11-1",
+          "lesson": 1,
+          "title": "Getting help",
+          "body": "112 is the emergency number in Italy and across the EU.",
+          "rows": [
+            [
+              "*aiuto!*",
+              "help!"
+            ],
+            [
+              "*il 112*",
+              "emergency number"
+            ],
+            [
+              "*un'ambulanza*",
+              "an ambulance"
+            ],
+            [
+              "*la polizia*",
+              "police"
+            ],
+            [
+              "*è urgente*",
+              "it's urgent"
+            ],
+            [
+              "*parla inglese?*",
+              "do you speak English?"
+            ]
+          ],
+          "note": "Say 112 as *centododici*.",
+          "examples": [
+            {
+              "italian": "*Aiuto!* Chiamate *un'ambulanza*!",
+              "english": "Help! Call an ambulance!",
+              "why": "Chiamate: a command to everyone around."
+            },
+            {
+              "italian": "*È urgente*, per favore.",
+              "english": "It's urgent, please.",
+              "why": "Urgente: urgent."
+            },
+            {
+              "italian": "Scusi, *parla inglese*?",
+              "english": "Excuse me, do you speak English?",
+              "why": "Lei form."
+            },
+            {
+              "italian": "Chiamo *il 112*.",
+              "english": "I'm calling 112.",
+              "why": "Il centododici."
+            }
+          ]
+        },
+        {
+          "id": "s11-2",
+          "lesson": 2,
+          "title": "Lost or stolen",
+          "body": "Reporting a lost or stolen passport, wallet or phone.",
+          "rows": [
+            [
+              "*ho perso…*",
+              "I've lost…"
+            ],
+            [
+              "*mi hanno rubato…*",
+              "someone stole…"
+            ],
+            [
+              "*il portafoglio*",
+              "wallet"
+            ],
+            [
+              "*il telefono*",
+              "phone"
+            ],
+            [
+              "*la denuncia*",
+              "police report"
+            ],
+            [
+              "*l'ambasciata*",
+              "embassy"
+            ]
+          ],
+          "note": "Insurers usually need a copy of the police report.",
+          "examples": [
+            {
+              "italian": "*Ho perso* il passaporto.",
+              "english": "I've lost my passport.",
+              "why": "Perdere → perso, with avere."
+            },
+            {
+              "italian": "*Mi hanno rubato* il portafoglio.",
+              "english": "Someone stole my wallet.",
+              "why": "The loro form with no subject means someone."
+            },
+            {
+              "italian": "Devo fare *la denuncia*.",
+              "english": "I need to file a police report.",
+              "why": "Fare la denuncia: to report it."
+            },
+            {
+              "italian": "Dov'è *l'ambasciata* americana?",
+              "english": "Where's the American embassy?",
+              "why": "The embassy can replace a passport."
+            }
+          ]
+        },
+        {
+          "id": "s11-3",
+          "lesson": 3,
+          "title": "Something's wrong",
+          "body": "Smaller problems: feeling unwell, a fall, a missed train.",
+          "rows": [
+            [
+              "*non mi sento bene*",
+              "I don't feel well"
+            ],
+            [
+              "*mi sono fatto/a male*",
+              "I've hurt myself"
+            ],
+            [
+              "*sono caduto/a*",
+              "I fell"
+            ],
+            [
+              "*la batteria è scarica*",
+              "the battery is dead"
+            ],
+            [
+              "*ho perso il treno*",
+              "I missed the train"
+            ],
+            [
+              "*gli oggetti smarriti*",
+              "lost and found"
+            ]
+          ],
+          "note": "*Perdere* means both to lose and to miss.",
+          "examples": [
+            {
+              "italian": "*Non mi sento bene*, devo sedermi.",
+              "english": "I don't feel well, I need to sit down.",
+              "why": "Sentirsi: to feel."
+            },
+            {
+              "italian": "*Sono caduto* e mi fa male la caviglia.",
+              "english": "I fell and my ankle hurts.",
+              "why": "Cadere takes essere."
+            },
+            {
+              "italian": "*Ho perso il treno.* Quando parte il prossimo?",
+              "english": "I missed the train. When does the next one leave?",
+              "why": "Perdere il treno: to miss the train."
+            },
+            {
+              "italian": "Dov'è l'ufficio *oggetti smarriti*?",
+              "english": "Where's the lost and found office?",
+              "why": "At stations and airports."
             }
           ]
         }

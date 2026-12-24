@@ -275,7 +275,7 @@ class FlowTest {
         compose.onNodeWithText("Continue").assertDoesNotExist()
         val saved = Progress(context)
         assertEquals(null, saved.last)
-        assertEquals(listOf(10, 12, 10, 8, 6, 0, 2, 1, 1, 1, 1), course.map(saved::openedIn))
+        assertEquals(listOf(10, 12, 10, 8, 6, 0, 2) + List(11) { 1 }, course.map(saved::openedIn))
         assertTrue(saved.seen.none { it.startsWith("m6-") })
     }
 
@@ -509,6 +509,6 @@ class EveryTopicTest(private val module: Int) {
     companion object {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "module {0}")
-        fun modules() = (0..10).map { arrayOf<Any>(it) }
+        fun modules() = (0..17).map { arrayOf<Any>(it) }
     }
 }
