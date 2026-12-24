@@ -1,5 +1,7 @@
 package com.ffx271.italiancards
 
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.runtime.CompositionLocalProvider
 import android.content.Context
@@ -377,6 +379,30 @@ class FlowTest {
         val second = compose.onNodeWithText("i miei fratelli").fetchSemanticsNode().boundsInRoot.left
         assertEquals(first, second, 0.5f)
         shot("align-m3-11")
+    }
+
+    @Test fun tappingTheNumberListsLessons() {
+        startApp()
+        compose.onNodeWithContentDescription("Show lessons in Description").performClick()
+        compose.onNodeWithText("Possessives with family").assertIsDisplayed()
+        shot("lessons-1-open")
+        compose.onNodeWithText("Possessives with family").performClick()
+        compose.onNodeWithText("Module 3, Lesson 11").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Back to modules").performClick()
+        // The list stays open on the way back, with a tick by the lesson just read.
+        compose.onNodeWithContentDescription("Hide lessons in Description").assertExists()
+        compose.onAllNodesWithContentDescription("Opened").assertCountEquals(1)
+        shot("lessons-2-back")
+        compose.onNodeWithContentDescription("Hide lessons in Description").performClick()
+        compose.onNodeWithText("Possessives with family").assertDoesNotExist()
+    }
+
+    @Test fun situationScenesAreListed() {
+        startApp()
+        compose.onNodeWithText("Situations").performClick()
+        compose.onNodeWithContentDescription("Show lessons in Hotel").performClick()
+        compose.onNodeWithText("Arriving early").assertIsDisplayed()
+        shot("lessons-3-hotel")
     }
 
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
