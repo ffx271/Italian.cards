@@ -330,7 +330,7 @@ private fun ExampleCard(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
                 val quiet = colors.onPrimaryContainer.copy(alpha = 0.16f)
                 CardControl(R.drawable.ic_topics, "Topics", "Topics", quiet, colors.onPrimaryContainer, onClose)
-                CardControl(R.drawable.ic_shuffle_round, "Shuffle", "Random topic", quiet, colors.onPrimaryContainer, onShuffle)
+                CardControl(R.drawable.ic_shuffle, "Shuffle", "Random topic", quiet, colors.onPrimaryContainer, onShuffle)
                 CardControl(R.drawable.ic_skip_next, "Next topic", "Next topic", colors.onPrimaryContainer, colors.primaryContainer, onNextTopic)
             }
         } else {
