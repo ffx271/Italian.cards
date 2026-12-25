@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1 (2026-12-25)
+
+### Fixed
+- **Next topic** now goes in list order: the next topic in the module, then the first topic of the next module. At the end of Grammar or Situations it starts again from the first.
+- **Continue** offers the next topic in order by name, instead of a random one.
+
+### Changed
+- The last example card has music-player style controls: **Topics** (back to the front page), **Shuffle** (a random topic from the same side) and **Next topic**.
+- The close button at the top left is now the Topics icon, and **Surprise me** uses the same shuffle icon as the cards.
+
 ## 1.0.0 (2026-12-24)
 
 First complete version: Italian grammar and real-world vocabulary on swipeable cards.
