@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.2 (2026-12-25)
+
+### Changed
+- The table's **Listen** button now sits beside the topic title, so tables have their full width.
+- Table columns are always at least as wide as their longest word, so a word is never split over two lines.
+
+### Fixed
+- Cards only ever show correct Italian. Module 5, topic 4 no longer shows a wrong form: the rule about where the pronoun goes is explained in the note instead.
+- Every table and example was proofread. *Come si dice "receipt" in italiano?* now has quotation marks around the English word.
+
 ## 1.0.1 (2026-12-25)
 
 ### Fixed
