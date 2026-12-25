@@ -116,3 +116,15 @@ private fun String.plain(): String = replace("*", "")
     .replace(Regex("""(\p{L}+)([aeio]), -([aeio])\b""")) { m -> "${m.groupValues[1]}${m.groupValues[2]}, ${m.groupValues[1]}${m.groupValues[3]}" }
     .replace(Regex("""(\p{L}+)([aeio])/([aeio])\b""")) { m -> "${m.groupValues[1]}${m.groupValues[2]}, ${m.groupValues[1]}${m.groupValues[3]}" }
     .trim()
+
+/**
+ * The topic after [topic] in list order: the next one in its module, or the first topic of the next
+ * module on the same side of the front page (grammar or situations), going back to the first at the end.
+ */
+fun nextTopic(course: List<Module>, topic: Topic): Topic {
+    val module = course.first { m -> topic in m.topics }
+    val i = module.topics.indexOf(topic)
+    if (i < module.topics.lastIndex) return module.topics[i + 1]
+    val side = course.filter { it.isSituation == module.isSituation }
+    return side[(side.indexOf(module) + 1) % side.size].topics.first()
+}

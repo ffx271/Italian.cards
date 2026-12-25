@@ -32,7 +32,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -52,9 +51,37 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.flow.drop
+
+/** A round icon button with a small label under it, for the last example card. */
+@Composable
+private fun CardControl(icon: Int, label: String, description: String, container: Color, content: Color, onClick: () -> Unit) {
+    Column(
+        Modifier
+            .width(96.dp)
+            .clickable(onClick = onClick, role = Role.Button)
+            .clearAndSetSemantics { contentDescription = description; role = Role.Button },
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Surface(shape = CircleShape, color = container, contentColor = content, modifier = Modifier.size(64.dp)) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(painterResource(icon), contentDescription = null, Modifier.size(28.dp))
+            }
+        }
+        Text(
+            label,
+            style = MaterialTheme.typography.labelMedium,
+            color = LocalContentColor.current.copy(alpha = 0.9f),
+            modifier = Modifier.padding(top = 6.dp),
+        )
+    }
+}
 
 /** One topic: an explanation card, then its examples, all swipeable in both directions. */
 @Composable
@@ -65,6 +92,7 @@ fun CardsScreen(
     onCardChanged: (Int) -> Unit,
     onNextTopic: () -> Unit,
     onClose: () -> Unit,
+    onShuffle: () -> Unit = {},
     startCard: Int = 0,
 ) {
     val pager = rememberPagerState(initialPage = startCard) { topic.examples.size + 1 }
@@ -88,6 +116,7 @@ fun CardsScreen(
                         count = topic.examples.size,
                         onListen = onListen,
                         onNextTopic = onNextTopic,
+                        onShuffle = onShuffle,
                         onClose = onClose,
                     )
                 }
@@ -101,7 +130,7 @@ fun CardsScreen(
 private fun TopBar(page: Int, count: Int, onClose: () -> Unit) {
     Box(Modifier.fillMaxWidth().padding(8.dp)) {
         IconButton(onClick = onClose) {
-            Icon(painterResource(R.drawable.ic_close), contentDescription = "Back to modules")
+            Icon(painterResource(R.drawable.ic_topics), contentDescription = "Back to modules")
         }
         Row(
             modifier = Modifier
@@ -264,6 +293,7 @@ private fun ExampleCard(
     count: Int,
     onListen: (String) -> Unit,
     onNextTopic: () -> Unit,
+    onShuffle: () -> Unit,
     onClose: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -296,17 +326,12 @@ private fun ExampleCard(
             Text(example.why, style = MaterialTheme.typography.bodyLarge)
         }
         if (number == count) {
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(
-                    onClick = onNextTopic,
-                    colors = ButtonDefaults.buttonColors(colors.onPrimaryContainer, colors.primaryContainer),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                ) { Text("Next topic", style = MaterialTheme.typography.titleMedium) }
-                TextButton(
-                    onClick = onClose,
-                    colors = ButtonDefaults.textButtonColors(contentColor = colors.onPrimaryContainer),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) { Text("Back to modules", style = MaterialTheme.typography.titleMedium) }
+            // Music-player style controls: back to the topic lists, shuffle, and skip to the next topic.
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
+                val quiet = colors.onPrimaryContainer.copy(alpha = 0.16f)
+                CardControl(R.drawable.ic_topics, "Topics", "Topics", quiet, colors.onPrimaryContainer, onClose)
+                CardControl(R.drawable.ic_shuffle_round, "Shuffle", "Random topic", quiet, colors.onPrimaryContainer, onShuffle)
+                CardControl(R.drawable.ic_skip_next, "Next topic", "Next topic", colors.onPrimaryContainer, colors.primaryContainer, onNextTopic)
             }
         } else {
             Text(

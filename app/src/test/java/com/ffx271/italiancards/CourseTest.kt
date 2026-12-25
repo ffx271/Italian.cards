@@ -59,4 +59,15 @@ class CourseTest {
         course.filter { it.isSituation }.forEach { assertTrue(it.title, it.icon in known) }
         assertEquals(11, course.count { it.isSituation })
     }
+
+    @Test fun nextTopicGoesInListOrder() {
+        val grammar = course.filter { !it.isSituation }
+        val situations = course.filter { it.isSituation }
+        val m3 = grammar[2]
+        assertEquals(m3.topics[1], nextTopic(course, m3.topics[0]))
+        assertEquals(grammar[3].topics.first(), nextTopic(course, m3.topics.last()))
+        assertEquals(grammar.first().topics.first(), nextTopic(course, grammar.last().topics.last()))
+        assertEquals(situations[1].topics.first(), nextTopic(course, situations[0].topics.last()))
+        assertEquals(situations.first().topics.first(), nextTopic(course, situations.last().topics.last()))
+    }
 }

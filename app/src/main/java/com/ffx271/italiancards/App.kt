@@ -95,7 +95,7 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
     fun resume(r: Resume) {
         situations = r.module.isSituation
         if (r.finished) {
-            open(r.module)
+            openLesson(r.next)
         } else {
             startCard = r.card
             topicId = r.topic.id
@@ -147,7 +147,8 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
                         speaker.stop()
                         progress.moveTo(topic.id, card)
                     },
-                    onNextTopic = { open(module) },
+                    onNextTopic = { openLesson(nextTopic(course, topic)) },
+                    onShuffle = { open(course.filter { it.isSituation == module.isSituation }.random()) },
                     onClose = ::goHome,
                 )
             }
