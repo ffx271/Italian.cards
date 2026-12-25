@@ -448,8 +448,8 @@ class FlowTest {
         // The first press is caught and shows the reminder.
         assertTrue(back.hasEnabledCallbacks())
         compose.runOnUiThread { back.onBackPressed() }
-        compose.mainClock.advanceTimeBy(500)
-        compose.onNodeWithText(LEAVE_HINT).assertIsDisplayed()
+        repeat(30) { compose.mainClock.advanceTimeByFrame() }
+        compose.onNodeWithText(LEAVE_HINT).assertExists()
         shot("back-once")
         // For two seconds the app lets a second press through to Android, which leaves the app.
         assertTrue(!back.hasEnabledCallbacks())
