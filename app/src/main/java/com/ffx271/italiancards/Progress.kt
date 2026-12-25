@@ -65,10 +65,10 @@ class Progress(context: Context) {
 }
 
 /** What the Continue card on the front page offers. */
-data class Resume(val module: Module, val topic: Topic, val card: Int) {
-    /** The user reached the last example, so the next step is another topic. */
+data class Resume(val module: Module, val topic: Topic, val card: Int, val next: Topic) {
+    /** The user reached the last example, so the next step is the next topic in order. */
     val finished: Boolean get() = card >= topic.examples.size
-    val title: String get() = if (finished) "Next topic in ${module.title}" else topic.title
+    val title: String get() = if (finished) "Next topic: ${next.title}" else topic.title
     val detail: String
         get() = if (finished) "Last time: ${topic.title}"
         else "${module.place}, card ${card + 1} of ${topic.examples.size + 1}"
@@ -78,5 +78,5 @@ data class Resume(val module: Module, val topic: Topic, val card: Int) {
 fun findResume(course: List<Module>, last: LastVisit?): Resume? {
     val module = course.find { m -> m.topics.any { it.id == last?.topicId } } ?: return null
     val topic = module.topics.first { it.id == last?.topicId }
-    return Resume(module, topic, last!!.card.coerceIn(0, topic.examples.size))
+    return Resume(module, topic, last!!.card.coerceIn(0, topic.examples.size), nextTopic(course, topic))
 }

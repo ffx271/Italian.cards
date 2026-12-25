@@ -84,11 +84,17 @@ class FlowTest {
         compose.onRoot().performTouchInput { swipeRight(width * 0.2f, width * 0.8f) }; compose.waitForIdle(); card(1)
         swipeOn(); swipeOn(); swipeOn(); card(4)
         shot("4-last-example")
-        compose.onNodeWithText("Next topic").performClick()
-        card(1)
-        compose.onNodeWithText("Module 5, topic", substring = true).assertIsDisplayed()
+        // Next topic goes to the one after it in the list.
+        val before = Progress(context).last!!.topicId
+        val expected = nextTopic(course, course.flatMap { it.topics }.first { it.id == before })
+        compose.onNodeWithContentDescription("Next topic").performClick()
+        compose.onNodeWithText(expected.title).assertIsDisplayed()
+        assertEquals(expected.id, Progress(context).last?.topicId)
         swipeOn(); swipeOn(); swipeOn()
-        compose.onNodeWithText("Back to modules").performClick()
+        compose.onNodeWithContentDescription("Random topic").performClick()
+        compose.onNodeWithText(", topic ", substring = true).assertIsDisplayed()
+        swipeOn(); swipeOn(); swipeOn()
+        compose.onNodeWithContentDescription("Topics").performClick()
         compose.onNodeWithText("Choose a module").assertIsDisplayed()
     }
 
@@ -186,11 +192,12 @@ class FlowTest {
         // Once the last example has been seen, Continue moves on to a new topic.
         swipeOn(); swipeOn(); swipeOn(); card(4)
         restart()
-        compose.onNodeWithText("Next topic in More grammar").assertIsDisplayed()
+        val next = nextTopic(course, first)
+        compose.onNodeWithText("Next topic: ${next.title}").assertIsDisplayed()
         shot("continue-2-finished")
         compose.onNodeWithText("Continue").performClick()
         card(1)
-        assertTrue(Progress(context).last?.topicId != first.id)
+        assertEquals(next.id, Progress(context).last?.topicId)
         assertEquals(2, Progress(context).seen.size)
     }
 
@@ -520,7 +527,7 @@ class FlowTest {
     @Test @Config(qualifiers = SMALL) fun smallPhoneLastCard() {
         showTopic("m3-12")
         swipeOn(); swipeOn(); swipeOn()
-        compose.onNodeWithText("Next topic").assertExists()
+        compose.onNodeWithContentDescription("Next topic").assertExists()
         shot("small-last-example")
     }
 
