@@ -55,6 +55,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.flow.drop
@@ -204,31 +206,30 @@ private fun ExplanationCard(module: Module, topic: Topic, onListen: (String) -> 
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.primary,
             )
-            Text(
-                topic.title,
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.semantics { heading() },
-            )
-            Text(emphasised(topic.body, Bold), style = MaterialTheme.typography.bodyLarge, fontSize = 18.sp, lineHeight = 26.sp)
             val spoken = remember(topic.id) { spokenTable(topic.rows) }
-            if (spoken == null) {
-                RuleTable(topic.rows)
-            } else {
-                Box {
-                    RuleTable(topic.rows, endSpace = 48.dp)
+            // The Listen button for the table sits beside the title, so the table keeps its full width.
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    topic.title,
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.weight(1f).semantics { heading() },
+                )
+                if (spoken != null) {
                     FilledIconButton(
                         onClick = { onListen(spoken) },
                         colors = IconButtonDefaults.filledIconButtonColors(
                             colors.tertiaryContainer,
                             colors.onTertiaryContainer,
                         ),
-                        modifier = Modifier.align(Alignment.TopEnd).padding(4.dp),
+                        modifier = Modifier.padding(start = 12.dp),
                     ) {
                         Icon(painterResource(R.drawable.ic_speaker), contentDescription = "Listen to the table")
                     }
                 }
             }
+            Text(emphasised(topic.body, Bold), style = MaterialTheme.typography.bodyLarge, fontSize = 18.sp, lineHeight = 26.sp)
+            RuleTable(topic.rows)
             if (topic.note.isNotEmpty()) {
                 Text(
                     emphasised(topic.note, Bold),
@@ -247,40 +248,54 @@ private fun ExplanationCard(module: Module, topic: Topic, onListen: (String) -> 
 }
 
 @Composable
-fun RuleTable(rows: List<List<String>>, endSpace: Dp = 0.dp) {
+fun RuleTable(rows: List<List<String>>) {
     val columns = rows.first().size
     // Give longer columns more room, within limits so no column gets squeezed.
     val weights = List(columns) { c -> rows.maxOf { it[c].replace("*", "").length }.coerceIn(7, 16).toFloat() }
+    val style = MaterialTheme.typography.bodyLarge
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    // Each column is at least as wide as its longest word, so a word is never split over two lines.
+    val longestWords = remember(rows, style, density) {
+        List(columns) { c ->
+            rows.maxOf { row ->
+                val text = emphasised(row[c], Bold)
+                Regex("""\S+""").findAll(text.text).maxOfOrNull { word ->
+                    measurer.measure(text.subSequence(word.range.first, word.range.last + 1), style, softWrap = false).size.width
+                } ?: 0
+            }.toFloat()
+        }
+    }
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.secondaryContainer,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(
-            // A table with a Listen button keeps a strip clear down its right edge for it, so every row
-            // has the same width and the columns line up.
-            Modifier.padding(start = 16.dp, end = maxOf(16.dp, endSpace), top = 12.dp, bottom = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            rows.forEach { row ->
-                RuleRow(row, weights, Bold)
+        BoxWithConstraints(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+            val gap = 12.dp
+            val widths = with(density) {
+                val available = constraints.maxWidth - gap.toPx() * (columns - 1)
+                columnWidths(available, weights, longestWords).map { it.toDp() }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                rows.forEach { row -> RuleRow(row, widths, gap, Bold) }
             }
         }
     }
 }
 
 @Composable
-private fun RuleRow(row: List<String>, weights: List<Float>, mark: SpanStyle, modifier: Modifier = Modifier) {
+private fun RuleRow(row: List<String>, widths: List<Dp>, gap: Dp, mark: SpanStyle) {
     // Read each row as one item in TalkBack.
     Row(
-        modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(gap),
     ) {
         row.forEachIndexed { c, cell ->
             Text(
                 emphasised(cell, mark),
                 style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.weight(weights[c]),
+                modifier = Modifier.width(widths[c]),
             )
         }
     }

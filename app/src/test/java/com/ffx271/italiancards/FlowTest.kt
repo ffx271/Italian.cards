@@ -423,6 +423,18 @@ class FlowTest {
         assertEquals(TTS_SETTINGS, started.action)
     }
 
+    @Test fun greetingsKeepsWordsWhole() {
+        showTopic("m4-7")
+        // Each cell's text fits on lines that break only at spaces.
+        compose.onNodeWithText("buongiorno, buonasera").assertExists()
+        shot("words-m4-7")
+    }
+
+    @Test @Config(qualifiers = SMALL) fun greetingsKeepsWordsWholeOnASmallPhone() {
+        showTopic("m4-7")
+        shot("words-m4-7-small")
+    }
+
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
         assertEquals(null, findResume(course, LastVisit("gone", 2)))
         assertEquals(null, findResume(course, null))
