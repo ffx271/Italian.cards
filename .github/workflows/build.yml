@@ -84,13 +84,6 @@ jobs:
           path: |
             app/build/screens
             app/build/reports
-      - name: Temporary - screenshots in the log
-        if: always()
-        run: |
-          sudo apt-get install -y -q imagemagick >/dev/null
-          cd app/build/screens
-          montage words-m4-7.png words-m4-7-small.png topics/m2-9.png topics/s2-6.png align-m3-11.png -resize 330x -tile 5x -geometry +6+6 -background '#88a' flow.jpg
-          echo "@@flow"; base64 -w 4000 flow.jpg; echo "@@end"
 
   # Posts signed builds of main for direct download. Only this job can write to the repository.
   release:
