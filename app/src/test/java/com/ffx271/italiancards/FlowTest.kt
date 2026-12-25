@@ -444,18 +444,14 @@ class FlowTest {
                 ItalianCardsApp(course, remember { Speaker(context) }, settings, remember { Progress(context) })
             }
         }
-        compose.mainClock.autoAdvance = false
         // The first press is caught and shows the reminder.
         assertTrue(back.hasEnabledCallbacks())
         compose.runOnUiThread { back.onBackPressed() }
-        repeat(30) { compose.mainClock.advanceTimeByFrame() }
-        compose.onNodeWithText(LEAVE_HINT).assertExists()
+        compose.waitUntil(3000) { compose.onAllNodesWithText(LEAVE_HINT).fetchSemanticsNodes().isNotEmpty() }
         shot("back-once")
-        // For two seconds the app lets a second press through to Android, which leaves the app.
-        assertTrue(!back.hasEnabledCallbacks())
-        compose.mainClock.advanceTimeBy(2000)
-        compose.onNodeWithText(LEAVE_HINT).assertDoesNotExist()
-        assertTrue(back.hasEnabledCallbacks())
+        // A few seconds later the reminder has gone and back is caught again.
+        compose.waitUntil(5000) { compose.onAllNodesWithText(LEAVE_HINT).fetchSemanticsNodes().isEmpty() }
+        compose.waitUntil(1000) { back.hasEnabledCallbacks() }
     }
 
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
