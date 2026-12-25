@@ -1,6 +1,12 @@
 package com.ffx271.italiancards
 
 import androidx.activity.compose.BackHandler
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.clickable
@@ -183,7 +189,21 @@ private fun HomeScreen(
     onAbout: () -> Unit,
 ) {
     val menu = @Composable { HomeMenu(onSettings, onAbout) }
+    // Back on the front page first shows a reminder. A second press within two seconds goes to Android,
+    // which leaves the app as usual.
+    val snackbar = remember { SnackbarHostState() }
+    var leaving by remember { mutableStateOf(false) }
+    BackHandler(enabled = !leaving) { leaving = true }
+    LaunchedEffect(leaving) {
+        if (leaving) {
+            val shown = launch { snackbar.showSnackbar(LEAVE_HINT, duration = SnackbarDuration.Indefinite) }
+            delay(2000)
+            shown.cancel()
+            leaving = false
+        }
+    }
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbar) },
         // A strip of its own, so the button never covers a module.
         bottomBar = {
             Box(
@@ -474,3 +494,5 @@ private fun VoiceDialog(speaker: Speaker, onDismiss: () -> Unit) {
         Column(Modifier.verticalScroll(rememberScrollState())) { VoiceChoices(speaker) }
     }
 }
+
+const val LEAVE_HINT = "Press back again to leave"

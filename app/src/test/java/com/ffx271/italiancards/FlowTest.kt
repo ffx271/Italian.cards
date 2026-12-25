@@ -435,6 +435,29 @@ class FlowTest {
         shot("words-m4-7-small")
     }
 
+    @Test fun backTwiceToLeave() {
+        lateinit var back: androidx.activity.OnBackPressedDispatcher
+        compose.setContent {
+            back = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
+            val settings = remember { AppSettings(context) }
+            ItalianCardsTheme(settings.theme.isDark(), settings.colors) {
+                ItalianCardsApp(course, remember { Speaker(context) }, settings, remember { Progress(context) })
+            }
+        }
+        compose.mainClock.autoAdvance = false
+        // The first press is caught and shows the reminder.
+        assertTrue(back.hasEnabledCallbacks())
+        compose.runOnUiThread { back.onBackPressed() }
+        compose.mainClock.advanceTimeBy(500)
+        compose.onNodeWithText(LEAVE_HINT).assertIsDisplayed()
+        shot("back-once")
+        // For two seconds the app lets a second press through to Android, which leaves the app.
+        assertTrue(!back.hasEnabledCallbacks())
+        compose.mainClock.advanceTimeBy(2000)
+        compose.onNodeWithText(LEAVE_HINT).assertDoesNotExist()
+        assertTrue(back.hasEnabledCallbacks())
+    }
+
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
         assertEquals(null, findResume(course, LastVisit("gone", 2)))
         assertEquals(null, findResume(course, null))
