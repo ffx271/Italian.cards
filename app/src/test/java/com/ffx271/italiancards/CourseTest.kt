@@ -70,4 +70,12 @@ class CourseTest {
         assertEquals(situations[1].topics.first(), nextTopic(course, situations[0].topics.last()))
         assertEquals(situations.first().topics.first(), nextTopic(course, situations.last().topics.last()))
     }
+
+    /** Tables and examples only ever show correct Italian. Mistakes are described in the English text. */
+    @Test fun noWrongItalianOnTheCards() {
+        course.flatMap { it.topics }.forEach { t ->
+            t.rows.flatten().forEach { assertTrue("${t.id}: $it", '✗' !in it) }
+            t.examples.forEach { assertTrue("${t.id}: ${it.italian}", '✗' !in it.italian) }
+        }
+    }
 }

@@ -33,6 +33,8 @@ Without them, each build gets a throwaway key and you have to uninstall the old 
 
 All the text is in [`app/src/main/assets/cards.json`](app/src/main/assets/cards.json).
 Put `*asterisks*` around words to highlight them. In a topic, every row needs the same number of columns.
+Every piece of Italian in a table or example must be correct. If a common mistake is worth knowing, describe it in the
+English text (the topic's explanation, note or an example's "why"), not as Italian on the card.
 
 ## Build
 
