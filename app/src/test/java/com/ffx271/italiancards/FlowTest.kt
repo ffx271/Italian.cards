@@ -1,5 +1,7 @@
 package com.ffx271.italiancards
 
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.isOn
@@ -409,6 +411,7 @@ class FlowTest {
     @Test fun situationScenesAreListed() {
         startApp()
         compose.onNodeWithText("Situations").performClick()
+        compose.onNode(hasScrollAction()).performScrollToNode(hasContentDescription("Show lessons in Hotel"))
         compose.onNodeWithContentDescription("Show lessons in Hotel").performClick()
         compose.onNodeWithText("Arriving early").assertIsDisplayed()
         shot("lessons-3-hotel")
