@@ -37,6 +37,12 @@ class Progress(context: Context) {
             .apply()
     }
 
+    /** Ticks or unticks a topic by hand, from the lesson list. */
+    fun setChecked(topicId: String, checked: Boolean) {
+        opened = if (checked) opened + topicId else opened - topicId
+        prefs.edit().putStringSet(KEY_OPENED, opened).apply()
+    }
+
     fun moveTo(topicId: String, card: Int) {
         last = LastVisit(topicId, card)
         prefs.edit().putString(KEY_TOPIC, topicId).putInt(KEY_CARD, card).apply()
@@ -64,19 +70,19 @@ class Progress(context: Context) {
     }
 }
 
-/** What the Continue card on the front page offers. */
-data class Resume(val module: Module, val topic: Topic, val card: Int, val next: Topic) {
-    /** The user reached the last example, so the next step is the next topic in order. */
-    val finished: Boolean get() = card >= topic.examples.size
-    val title: String get() = if (finished) "Next topic: ${next.title}" else topic.title
-    val detail: String
-        get() = if (finished) "Last time: ${topic.title}"
-        else "${module.place}, card ${card + 1} of ${topic.examples.size + 1}"
+/** The last topic viewed, offered on the front page's Where next? card. */
+data class Resume(val module: Module, val topic: Topic, val card: Int) {
+    val detail: String get() = "${module.place}, card ${card + 1} of ${topic.examples.size + 1}"
 }
+
+/** The first topic without a tick, in list order, on one side of the front page. Null if all are ticked. */
+fun firstUnchecked(course: List<Module>, situations: Boolean, opened: Set<String>): Pair<Module, Topic>? =
+    course.filter { it.isSituation == situations }
+        .firstNotNullOfOrNull { m -> m.topics.firstOrNull { it.id !in opened }?.let { m to it } }
 
 /** Null before the first visit, or if the saved topic is no longer in the course. */
 fun findResume(course: List<Module>, last: LastVisit?): Resume? {
     val module = course.find { m -> m.topics.any { it.id == last?.topicId } } ?: return null
     val topic = module.topics.first { it.id == last?.topicId }
-    return Resume(module, topic, last!!.card.coerceIn(0, topic.examples.size), nextTopic(course, topic))
+    return Resume(module, topic, last!!.card.coerceIn(0, topic.examples.size))
 }
