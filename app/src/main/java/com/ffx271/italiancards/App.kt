@@ -1,6 +1,9 @@
 package com.ffx271.italiancards
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.remember
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
@@ -99,14 +102,11 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
         speaker.stop()
     }
 
+    /** Reopens the last topic viewed, on the card where the user left it, ticked or not. */
     fun resume(r: Resume) {
         situations = r.module.isSituation
-        if (r.finished) {
-            openLesson(r.next)
-        } else {
-            startCard = r.card
-            topicId = r.topic.id
-        }
+        startCard = r.card
+        topicId = r.topic.id
     }
 
     fun goHome() {
@@ -124,6 +124,9 @@ fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSetting
             openedIn = progress::openedIn,
             resume = findResume(course, progress.last),
             onResume = ::resume,
+            firstUnchecked = firstUnchecked(course, situations, progress.opened),
+            onFirstUnchecked = ::openLesson,
+            onCheck = progress::setChecked,
             onModule = ::open,
             listing = listing,
             onToggleLessons = { m -> listing = if (listing == m.id) null else m.id },
@@ -178,6 +181,9 @@ private fun HomeScreen(
     openedIn: (Module) -> Int,
     resume: Resume?,
     onResume: (Resume) -> Unit,
+    firstUnchecked: Pair<Module, Topic>?,
+    onFirstUnchecked: (Topic) -> Unit,
+    onCheck: (String, Boolean) -> Unit,
     onModule: (Module) -> Unit,
     listing: Int?,
     onToggleLessons: (Module) -> Unit,
@@ -240,7 +246,9 @@ private fun HomeScreen(
                     menu()
                 }
             }
-            if (resume != null) item { ContinueCard(resume) { onResume(resume) } }
+            if (resume != null || firstUnchecked != null) {
+                item { WhereNextCard(resume, firstUnchecked, onResume, onFirstUnchecked) }
+            }
             item(key = "sections") { SectionChoice(situations, onSection) }
             items(course.filter { it.isSituation == situations }, key = { it.id }) { module ->
                 ModuleRow(
@@ -248,6 +256,7 @@ private fun HomeScreen(
                     opened = openedIn(module),
                     listing = listing == module.id,
                     isOpened = isOpened,
+                    onCheck = onCheck,
                     onClick = { onModule(module) },
                     onToggleLessons = { onToggleLessons(module) },
                     onLesson = onLesson,
@@ -340,23 +349,61 @@ private fun AboutRow(label: String, value: String) {
 }
 
 /** One tap back to the card the user was on. */
+/** Two ways back in: the last topic viewed, and the first topic without a tick on this side. */
 @Composable
-private fun ContinueCard(resume: Resume, onClick: () -> Unit) {
+private fun WhereNextCard(
+    resume: Resume?,
+    first: Pair<Module, Topic>?,
+    onResume: (Resume) -> Unit,
+    onFirst: (Topic) -> Unit,
+) {
     Surface(
-        onClick = onClick,
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.primaryContainer,
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
     ) {
-        Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp), Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.padding(vertical = 8.dp)) {
             Text(
-                "Continue",
+                "Where next?",
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.tertiary,
+                modifier = Modifier.padding(start = 20.dp, top = 6.dp, bottom = 2.dp),
             )
-            Text(resume.title, style = MaterialTheme.typography.titleLarge)
-            Text(resume.detail, style = MaterialTheme.typography.bodyMedium)
+            if (resume != null) {
+                WhereNextRow(R.drawable.ic_history, "Last viewed", resume.topic.title, resume.detail) { onResume(resume) }
+            }
+            if (resume != null && first != null) {
+                HorizontalDivider(
+                    Modifier.padding(start = 58.dp, end = 20.dp),
+                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.25f),
+                )
+            }
+            if (first != null) {
+                val (module, topic) = first
+                WhereNextRow(R.drawable.ic_flag, "First unchecked", topic.title, lessonLabel(module, topic)) { onFirst(topic) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WhereNextRow(icon: Int, label: String, title: String, detail: String, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 8.dp)
+            .semantics(mergeDescendants = true) {},
+        verticalAlignment = Alignment.Top,
+    ) {
+        Icon(
+            painterResource(icon),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.tertiary,
+            modifier = Modifier.padding(top = 2.dp).size(22.dp),
+        )
+        Column(Modifier.padding(start = 16.dp), Arrangement.spacedBy(2.dp)) {
+            Text(label, style = MaterialTheme.typography.labelMedium)
+            Text(title, style = MaterialTheme.typography.titleLarge)
+            Text(detail, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -387,6 +434,7 @@ private fun ModuleRow(
     opened: Int,
     listing: Boolean,
     isOpened: (Topic) -> Boolean,
+    onCheck: (String, Boolean) -> Unit,
     onClick: () -> Unit,
     onToggleLessons: () -> Unit,
     onLesson: (Topic) -> Unit,
@@ -444,7 +492,7 @@ private fun ModuleRow(
             Column(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp)) {
                 // Topics are numbered 1, 2, 3… within the module, the same way for grammar and situations.
                 module.topics.forEachIndexed { i, topic ->
-                    LessonRow(module, i + 1, topic, isOpened(topic)) { onLesson(topic) }
+                    LessonRow(module, i + 1, topic, isOpened(topic), { onCheck(topic.id, it) }) { onLesson(topic) }
                 }
             }
         }
@@ -454,35 +502,53 @@ private fun ModuleRow(
 
 /** One line in a module's lesson list: its number within the module, the title, and a tick once opened. */
 @Composable
-private fun LessonRow(module: Module, number: Int, topic: Topic, opened: Boolean, onClick: () -> Unit) {
+private fun LessonRow(
+    module: Module,
+    number: Int,
+    topic: Topic,
+    checked: Boolean,
+    onCheck: (Boolean) -> Unit,
+    onClick: () -> Unit,
+) {
     val colors = MaterialTheme.colorScheme
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 44.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp)
-            .semantics(mergeDescendants = true) {},
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            "$number",
-            style = MaterialTheme.typography.labelLarge,
-            color = colors.primary,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.width(40.dp).semantics {
-                contentDescription = if (module.isSituation) "Scene $number" else "Topic $number"
-            },
-        )
-        Spacer(Modifier.width(16.dp))
-        Text(topic.title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-        if (opened) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
+        // Tapping the number or title opens the topic.
+        Row(
+            Modifier
+                .weight(1f)
+                .heightIn(min = 44.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .clickable(onClick = onClick)
+                .padding(horizontal = 8.dp)
+                .semantics(mergeDescendants = true) {},
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                "$number",
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.primary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.width(40.dp).semantics {
+                    contentDescription = if (module.isSituation) "Scene $number" else "Topic $number"
+                },
+            )
+            Spacer(Modifier.width(16.dp))
+            Text(topic.title, style = MaterialTheme.typography.bodyLarge)
+        }
+        // Tapping the circle ticks or unticks the topic.
+        Box(
+            Modifier
+                .size(48.dp)
+                .clip(CircleShape)
+                .toggleable(value = checked, role = Role.Checkbox, onValueChange = onCheck)
+                .semantics { contentDescription = "Done: ${topic.title}" },
+            contentAlignment = Alignment.Center,
+        ) {
             Icon(
-                painterResource(R.drawable.ic_check),
-                contentDescription = "Opened",
-                tint = colors.primary,
-                modifier = Modifier.size(18.dp),
+                painterResource(if (checked) R.drawable.ic_check_circle else R.drawable.ic_unchecked),
+                contentDescription = null,
+                tint = if (checked) colors.primary else colors.outline,
+                modifier = Modifier.size(24.dp),
             )
         }
     }
