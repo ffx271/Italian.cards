@@ -1575,7 +1575,7 @@
     {
       "id": 4,
       "title": "Numbers and everyday",
-      "summary": "Numbers, time, expressions",
+      "summary": "Numbers, dates, time, expressions",
       "topics": [
         {
           "id": "m4-1",
@@ -1816,6 +1816,200 @@
               "italian": "*In estate* andiamo al mare.",
               "english": "In summer we go to the seaside.",
               "why": "Seasons take in, with no article."
+            }
+          ]
+        },
+        {
+          "id": "m4-10",
+          "lesson": 13,
+          "title": "The twelve months",
+          "body": "Months are masculine and take no capital letter. Most look like their English names.",
+          "rows": [
+            [
+              "*gennaio*",
+              "January"
+            ],
+            [
+              "*febbraio*",
+              "February"
+            ],
+            [
+              "*marzo*",
+              "March"
+            ],
+            [
+              "*aprile*",
+              "April"
+            ],
+            [
+              "*maggio*",
+              "May"
+            ],
+            [
+              "*giugno*",
+              "June"
+            ],
+            [
+              "*luglio*",
+              "July"
+            ],
+            [
+              "*agosto*",
+              "August"
+            ],
+            [
+              "*settembre*",
+              "September"
+            ],
+            [
+              "*ottobre*",
+              "October"
+            ],
+            [
+              "*novembre*",
+              "November"
+            ],
+            [
+              "*dicembre*",
+              "December"
+            ]
+          ],
+          "note": "Use *a* or *in* before a month, with no article: *a maggio*, *in agosto*.",
+          "examples": [
+            {
+              "italian": "Il mio compleanno è *a giugno*.",
+              "english": "My birthday is in June.",
+              "why": "A + month, no article."
+            },
+            {
+              "italian": "*In agosto* molti negozi sono chiusi.",
+              "english": "In August many shops are closed.",
+              "why": "In + month works too."
+            },
+            {
+              "italian": "Il corso comincia *il primo ottobre*.",
+              "english": "The course starts on the first of October.",
+              "why": "Il primo for the first of the month."
+            },
+            {
+              "italian": "*Febbraio* ha ventotto giorni.",
+              "english": "February has twenty-eight days.",
+              "why": "No capital letter, even at the start of a date."
+            }
+          ]
+        },
+        {
+          "id": "m4-11",
+          "lesson": 13,
+          "title": "Years",
+          "body": "Say a year as one number, with an article: *il 2022*. For in a year, *in* + *il* becomes *nel*.",
+          "rows": [
+            [
+              "2022",
+              "*duemilaventidue*"
+            ],
+            [
+              "1990",
+              "*millenovecentonovanta*"
+            ],
+            [
+              "in 2022",
+              "*nel 2022*"
+            ],
+            [
+              "since 2020",
+              "*dal 2020*"
+            ],
+            [
+              "15 March 2024",
+              "*il quindici marzo 2024*"
+            ]
+          ],
+          "note": "Years from 2000 start with *duemila*. Earlier years start with *mille*.",
+          "examples": [
+            {
+              "italian": "Mia figlia è nata *nel 2010*.",
+              "english": "My daughter was born in 2010.",
+              "why": "Nel = in + il, before the year."
+            },
+            {
+              "italian": "Siamo andati in Italia *nel 2022*.",
+              "english": "We went to Italy in 2022.",
+              "why": "Nel duemilaventidue."
+            },
+            {
+              "italian": "Abitiamo qui *dal 2020*.",
+              "english": "We've been living here since 2020.",
+              "why": "Present + da, as in Module 6."
+            },
+            {
+              "italian": "Oggi è *il primo gennaio 2027*.",
+              "english": "Today is the first of January 2027.",
+              "why": "Day, month, then year, with no di."
+            }
+          ]
+        },
+        {
+          "id": "m4-12",
+          "lesson": 13,
+          "title": "Last year, three years ago",
+          "body": "Words for when, counting back or forward from now.",
+          "rows": [
+            [
+              "this year",
+              "*quest'anno*"
+            ],
+            [
+              "last year",
+              "*l'anno scorso*"
+            ],
+            [
+              "next year",
+              "*l'anno prossimo*"
+            ],
+            [
+              "three years ago",
+              "*tre anni fa*"
+            ],
+            [
+              "in three years",
+              "*tra tre anni*"
+            ],
+            [
+              "last month",
+              "*il mese scorso*"
+            ],
+            [
+              "next month",
+              "*il mese prossimo*"
+            ]
+          ],
+          "note": "*Fa* always comes after the time: *due giorni fa*, *un mese fa*.",
+          "examples": [
+            {
+              "italian": "*L'anno scorso* siamo andati a Roma.",
+              "english": "Last year we went to Rome.",
+              "why": "A finished event: passato prossimo."
+            },
+            {
+              "italian": "Ho visitato Firenze *tre anni fa*.",
+              "english": "I visited Florence three years ago.",
+              "why": "Fa comes after the time."
+            },
+            {
+              "italian": "*L'anno prossimo* andremo in Sicilia.",
+              "english": "Next year we'll go to Sicily.",
+              "why": "Future tense, from Module 7."
+            },
+            {
+              "italian": "*Quest'anno* lavoro a Milano.",
+              "english": "This year I'm working in Milan.",
+              "why": "Questo + anno = quest'anno."
+            },
+            {
+              "italian": "Ci vediamo *tra* due mesi.",
+              "english": "See you in two months.",
+              "why": "Tra: from now, looking forward."
             }
           ]
         },
