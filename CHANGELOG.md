@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.3 (2026-12-26)
+
+### Added
+- Module 4 has three new topics after *Dates and seasons*: **The twelve months**, **Years** (*il 2022*, *nel 2022*, *dal 2020*, full dates) and **Last year, three years ago** (*quest'anno*, *l'anno scorso*, *tre anni fa*, *tra tre anni*).
+
+### Changed
+- On the front page, pressing back shows "Press back again to leave". A second press within two seconds leaves the app.
+
 ## 1.0.2 (2026-12-25)
 
 ### Changed
