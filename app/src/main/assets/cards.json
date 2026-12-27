@@ -444,6 +444,48 @@
               "why": "Formal you is Lei, with the lei verb form."
             }
           ]
+        },
+        {
+          "id": "m7-27",
+          "lesson": 24,
+          "title": "Written accents",
+          "body": "On longer words, an accent means the stress is on the *last syllable*. On short words it separates look-alikes.",
+          "rows": [
+            [
+              "*parlo*",
+              "I speak (PAR-lo)"
+            ],
+            [
+              "*parlò*",
+              "he spoke (par-LÒ)"
+            ],
+            [
+              "*da, dà*",
+              "from, gives"
+            ],
+            [
+              "*perché*",
+              "closed e: é"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Sarò* a casa alle otto.",
+              "english": "I'll be at home at eight.",
+              "why": "Say sa-RÒ. Always write this accent."
+            },
+            {
+              "italian": "Marco *parlerà* con il professore.",
+              "english": "Marco will speak to the teacher.",
+              "why": "Say par-le-RÀ."
+            },
+            {
+              "italian": "Marco *dà* il libro *a* Sara.",
+              "english": "Marco gives the book to Sara.",
+              "why": "Dà, with an accent, is from dare."
+            }
+          ]
         }
       ]
     },
@@ -1940,7 +1982,7 @@
             {
               "italian": "Abitiamo qui *dal 2020*.",
               "english": "We've been living here since 2020.",
-              "why": "Present + da, as in Module 6."
+              "why": "Present + da for something still going on."
             },
             {
               "italian": "Oggi è *il primo gennaio 2027*.",
@@ -1999,7 +2041,7 @@
             {
               "italian": "*L'anno prossimo* andremo in Sicilia.",
               "english": "Next year we'll go to Sicily.",
-              "why": "Future tense, from Module 7."
+              "why": "Future tense: andremo, we will go."
             },
             {
               "italian": "*Quest'anno* lavoro a Milano.",
@@ -2218,8 +2260,8 @@
     },
     {
       "id": 5,
-      "title": "More grammar",
-      "summary": "Pronouns, modals, reflexives, perfect tense",
+      "title": "Modals, reflexives and the perfect",
+      "summary": "Potere, dovere, reflexives, passato prossimo",
       "topics": [
         {
           "id": "m5-1",
@@ -2378,106 +2420,6 @@
           ]
         },
         {
-          "id": "m5-18",
-          "lesson": 15,
-          "title": "Me, you, him, it",
-          "body": "Direct object pronouns stand for the person or thing the verb acts on. They go just before the verb.",
-          "rows": [
-            [
-              "me",
-              "*mi*"
-            ],
-            [
-              "you",
-              "*ti*"
-            ],
-            [
-              "him, it (masculine)",
-              "*lo*"
-            ],
-            [
-              "her, it (feminine)",
-              "*la*"
-            ],
-            [
-              "you, formal",
-              "*La*"
-            ],
-            [
-              "us",
-              "*ci*"
-            ],
-            [
-              "you, plural",
-              "*vi*"
-            ],
-            [
-              "them (masculine or mixed)",
-              "*li*"
-            ],
-            [
-              "them (feminine)",
-              "*le*"
-            ]
-          ],
-          "note": "*Lo* and *la* become *l'* before a vowel: *l'aspetto*. *Non* goes before the pronoun: *non lo so*.",
-          "examples": [
-            {
-              "italian": "— Conosci Marco?\n— Sì, *lo* conosco bene.",
-              "english": "— Do you know Marco?\n— Yes, I know him well.",
-              "why": "Lo stands for Marco: masculine, singular."
-            },
-            {
-              "italian": "La chiave? Non *la* trovo.",
-              "english": "The key? I can't find it.",
-              "why": "La for a feminine thing. Non comes first."
-            },
-            {
-              "italian": "Le scarpe? *Le* prendo. I biglietti? *Li* compro domani.",
-              "english": "The shoes? I'll take them. The tickets? I'll buy them tomorrow.",
-              "why": "Le for feminine plural, li for masculine plural."
-            }
-          ]
-        },
-        {
-          "id": "m5-4",
-          "lesson": 15,
-          "title": "Pronouns with modals",
-          "body": "Attach the pronoun to the infinitive, which drops its final -e, or put it before the modal.",
-          "rows": [
-            [
-              "attached",
-              "*posso aiutarti*"
-            ],
-            [
-              "before",
-              "*ti posso aiutare*"
-            ],
-            [
-              "with lo",
-              "*voglio vederlo, lo voglio vedere*"
-            ]
-          ],
-          "note": "The pronoun never goes between the modal and the infinitive: it is either joined to the end of the infinitive or placed before the modal.",
-          "examples": [
-            {
-              "italian": "Posso *aiutarti*?",
-              "english": "Can I help you?",
-              "why": "Aiutare loses -e, then adds ti."
-            },
-            {
-              "italian": "*Ti* posso aiutare?",
-              "english": "Can I help you?",
-              "why": "Same meaning, pronoun first."
-            },
-            {
-              "italian": "Voglio *vederlo*.",
-              "english": "I want to see him.",
-              "why": "Vedere loses -e, then adds lo."
-            }
-          ]
-        },
-        {
           "id": "m5-5",
           "lesson": 15,
           "title": "Reflexive verbs",
@@ -2580,56 +2522,6 @@
               "italian": "Dobbiamo *svegliarci* alle sei.",
               "english": "We have to wake up at six.",
               "why": "Noi: svegliarci."
-            }
-          ]
-        },
-        {
-          "id": "m5-7",
-          "lesson": 15,
-          "title": "Reflexives in the past",
-          "body": "Pronoun + *essere* + participle, and the participle agrees.",
-          "rows": [
-            [
-              "io",
-              "*mi sono alzato/a*"
-            ],
-            [
-              "tu",
-              "*ti sei alzato/a*"
-            ],
-            [
-              "lui, lei",
-              "*si è alzato/a*"
-            ],
-            [
-              "noi",
-              "*ci siamo alzati/e*"
-            ],
-            [
-              "voi",
-              "*vi siete alzati/e*"
-            ],
-            [
-              "loro",
-              "*si sono alzati/e*"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "Le ragazze *si sono alzate* presto.",
-              "english": "The girls got up early.",
-              "why": "Never drop the pronoun: si sono alzate."
-            },
-            {
-              "italian": "Anna *si è vestita* in fretta.",
-              "english": "Anna got dressed quickly.",
-              "why": "Feminine singular: -a."
-            },
-            {
-              "italian": "Marco e Sara *si sono divertiti*.",
-              "english": "Marco and Sara had fun.",
-              "why": "Mixed group: -i."
             }
           ]
         },
@@ -2738,48 +2630,6 @@
           ]
         },
         {
-          "id": "m5-10",
-          "lesson": 16,
-          "title": "Agreement after lo, la, li, le",
-          "body": "With avere the participle normally stays in -o. It agrees when *lo, la, li, le* comes first.",
-          "rows": [
-            [
-              "lo",
-              "*l'ho visto*"
-            ],
-            [
-              "la",
-              "*l'ho vista*"
-            ],
-            [
-              "li",
-              "*li ho visti*"
-            ],
-            [
-              "le",
-              "*le ho viste*"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "Le chiavi? *Le ho viste* sul tavolo.",
-              "english": "The keys? I saw them on the table.",
-              "why": "Le chiavi: viste."
-            },
-            {
-              "italian": "I libri? *Li ho letti* tutti.",
-              "english": "The books? I've read them all.",
-              "why": "I libri: letti."
-            },
-            {
-              "italian": "La pizza? *L'ho mangiata* io.",
-              "english": "The pizza? I ate it.",
-              "why": "La pizza: mangiata."
-            }
-          ]
-        },
-        {
           "id": "m5-11",
           "lesson": 17,
           "title": "Perfect tense with essere",
@@ -2874,224 +2724,52 @@
           ]
         },
         {
-          "id": "m5-13",
-          "lesson": 18,
-          "title": "Never, no longer, not yet",
-          "body": "*Non* goes before the verb and the negative word after it. In the perfect it sits in the middle.",
+          "id": "m5-7",
+          "lesson": 15,
+          "title": "Reflexives in the past",
+          "body": "Pronoun + *essere* + participle, and the participle agrees.",
           "rows": [
             [
-              "*non… mai*",
-              "never"
+              "io",
+              "*mi sono alzato/a*"
             ],
             [
-              "*non… più*",
-              "no longer"
+              "tu",
+              "*ti sei alzato/a*"
             ],
             [
-              "*non… ancora*",
-              "not yet"
+              "lui, lei",
+              "*si è alzato/a*"
             ],
             [
-              "*non… neanche*",
-              "not even"
-            ]
-          ],
-          "note": "*Sei mai stato in Italia?* means “Have you ever been to Italy?” Leave out non.",
-          "examples": [
-            {
-              "italian": "*Non* vado *mai* al cinema.",
-              "english": "I never go to the cinema.",
-              "why": "Non + verb + mai."
-            },
-            {
-              "italian": "*Non* lavoro *più* lì.",
-              "english": "I no longer work there.",
-              "why": "Non + verb + più."
-            },
-            {
-              "italian": "*Non* ho *ancora* finito.",
-              "english": "I haven't finished yet.",
-              "why": "Perfect: between avere and finito."
-            }
-          ]
-        },
-        {
-          "id": "m5-14",
-          "lesson": 18,
-          "title": "Nobody and nothing",
-          "body": "Before the verb, no non. After the verb, *non* is needed.",
-          "rows": [
-            [
-              "*nessuno viene*",
-              "nobody is coming"
+              "noi",
+              "*ci siamo alzati/e*"
             ],
             [
-              "*non viene nessuno*",
-              "nobody is coming"
+              "voi",
+              "*vi siete alzati/e*"
             ],
             [
-              "*non vedo niente*",
-              "I see nothing"
+              "loro",
+              "*si sono alzati/e*"
             ]
           ],
           "note": "",
           "examples": [
             {
-              "italian": "*Nessuno* mi ha chiamato.",
-              "english": "Nobody called me.",
-              "why": "Nessuno comes first: no non."
+              "italian": "Le ragazze *si sono alzate* presto.",
+              "english": "The girls got up early.",
+              "why": "Never drop the pronoun: si sono alzate."
             },
             {
-              "italian": "*Non* ho visto *nessuno*.",
-              "english": "I didn't see anybody.",
-              "why": "Nessuno after the verb: add non."
+              "italian": "Anna *si è vestita* in fretta.",
+              "english": "Anna got dressed quickly.",
+              "why": "Feminine singular: -a."
             },
             {
-              "italian": "*Non* c'è *niente di* interessante.",
-              "english": "There is nothing interesting.",
-              "why": "Niente + di + adjective."
-            }
-          ]
-        },
-        {
-          "id": "m5-15",
-          "lesson": 18,
-          "title": "Question words",
-          "body": "Question word, then verb, then subject.",
-          "rows": [
-            [
-              "*che cosa*",
-              "what"
-            ],
-            [
-              "*chi*",
-              "who"
-            ],
-            [
-              "*dove*",
-              "where"
-            ],
-            [
-              "*quando*",
-              "when"
-            ],
-            [
-              "*come*",
-              "how"
-            ],
-            [
-              "*perché*",
-              "why, because"
-            ],
-            [
-              "*quanto*",
-              "how much"
-            ],
-            [
-              "*quanti*",
-              "how many"
-            ],
-            [
-              "*quale, quali*",
-              "which"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "*Dove* sono andati i tuoi genitori?",
-              "english": "Where did your parents go?",
-              "why": "The subject comes last."
-            },
-            {
-              "italian": "*Quanti* anni hai?",
-              "english": "How old are you?",
-              "why": "Quanto agrees: anni is masculine plural."
-            },
-            {
-              "italian": "*Quale* preferisci?",
-              "english": "Which one do you prefer?",
-              "why": "Several: quali."
-            }
-          ]
-        },
-        {
-          "id": "m5-16",
-          "lesson": 18,
-          "title": "Chi or che?",
-          "body": "*Chi* asks who, or means whoever. *Che* links back to a noun just before it.",
-          "rows": [
-            [
-              "question",
-              "*chi*"
-            ],
-            [
-              "whoever",
-              "*chi*"
-            ],
-            [
-              "after a noun",
-              "*che*"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "*Chi* parla italiano?",
-              "english": "Who speaks Italian?",
-              "why": "A question: chi, with a singular verb."
-            },
-            {
-              "italian": "La ragazza *che* parla è mia sorella.",
-              "english": "The girl who is speaking is my sister.",
-              "why": "After the noun ragazza: che."
-            },
-            {
-              "italian": "*Chi* studia impara.",
-              "english": "Whoever studies, learns.",
-              "why": "No noun before it: chi."
-            }
-          ]
-        },
-        {
-          "id": "m5-17",
-          "lesson": 18,
-          "title": "Tutto, tutta, tutti, tutte",
-          "body": "With a noun it agrees, and the article follows. Alone, *tutto* is everything and *tutti* is everyone.",
-          "rows": [
-            [
-              "*tutto il giorno*",
-              "all day"
-            ],
-            [
-              "*tutta la settimana*",
-              "all week"
-            ],
-            [
-              "*tutti i giorni*",
-              "every day"
-            ],
-            [
-              "*tutte le sere*",
-              "every evening"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "Ho lavorato *tutta* la settimana.",
-              "english": "I worked all week.",
-              "why": "Settimana is feminine: tutta."
-            },
-            {
-              "italian": "Sono arrivati *tutti*.",
-              "english": "Everyone has arrived.",
-              "why": "Alone, tutti takes a plural verb."
-            },
-            {
-              "italian": "Ho mangiato *tutto*.",
-              "english": "I ate everything.",
-              "why": "Alone, tutto means everything."
+              "italian": "Marco e Sara *si sono divertiti*.",
+              "english": "Marco and Sara had fun.",
+              "why": "Mixed group: -i."
             }
           ]
         }
@@ -3099,8 +2777,8 @@
     },
     {
       "id": 6,
-      "title": "Prepositions and review",
-      "summary": "Prepositions, c'è, niente, molto",
+      "title": "Prepositions",
+      "summary": "Di, a, da, in, con, su, per, tra",
       "topics": [
         {
           "id": "m6-1",
@@ -3459,6 +3137,105 @@
           ]
         },
         {
+          "id": "m6-18",
+          "lesson": 21,
+          "title": "Verbs and their prepositions",
+          "body": "Some verbs don't take the preposition you expect from English.",
+          "rows": [
+            [
+              "wait for",
+              "*aspettare*, nothing added"
+            ],
+            [
+              "leave for",
+              "*partire per*"
+            ],
+            [
+              "go to",
+              "*andare a, in*"
+            ],
+            [
+              "near",
+              "*vicino a*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Ti aspetto* dalle sei.",
+              "english": "I've been waiting for you since six.",
+              "why": "Aspettare already means wait for."
+            },
+            {
+              "italian": "*Parto per* Parigi tra tre giorni.",
+              "english": "I'm leaving for Paris in three days.",
+              "why": "Partire per, but andare a Parigi."
+            },
+            {
+              "italian": "I miei genitori *partono per la* Spagna.",
+              "english": "My parents are leaving for Spain.",
+              "why": "After per, a country keeps its article."
+            }
+          ]
+        },
+        {
+          "id": "m6-19",
+          "lesson": 21,
+          "title": "Rooms and places: short forms",
+          "body": "Everyday places use *in* with no article.",
+          "rows": [
+            [
+              "kitchen",
+              "*in cucina*"
+            ],
+            [
+              "bathroom",
+              "*in bagno*"
+            ],
+            [
+              "bedroom",
+              "*in camera*"
+            ],
+            [
+              "office",
+              "*in ufficio*"
+            ],
+            [
+              "classroom",
+              "*in classe*"
+            ],
+            [
+              "center",
+              "*in centro*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Tutti sono *in cucina*.",
+              "english": "Everyone is in the kitchen.",
+              "why": "In cucina, not nella cucina."
+            },
+            {
+              "italian": "Non c'è nessuno *in ufficio*.",
+              "english": "There isn't anybody in the office.",
+              "why": "In ufficio: no article."
+            },
+            {
+              "italian": "Ci sono molti bei negozi *in centro*.",
+              "english": "There are many beautiful shops in the center.",
+              "why": "In centro is a fixed phrase."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Merged prepositions and articles",
+      "summary": "Al, della, nel, c'è, formal you",
+      "topics": [
+        {
           "id": "m6-9",
           "lesson": 20,
           "title": "Merging a and di",
@@ -3725,48 +3502,6 @@
           ]
         },
         {
-          "id": "m6-14",
-          "lesson": 21,
-          "title": "Something good, nothing new",
-          "body": "*Qualcosa* and *niente* are singular. Add *di* before an adjective, which always ends in -o (or -e).",
-          "rows": [
-            [
-              "something good",
-              "*qualcosa di buono*"
-            ],
-            [
-              "nothing new",
-              "*niente di nuovo*"
-            ],
-            [
-              "nothing difficult",
-              "*niente di difficile*"
-            ],
-            [
-              "no milk",
-              "*non c'è latte*"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "Meno male che c'è *qualcosa di buono* nel frigo!",
-              "english": "Thank goodness there's something good in the fridge!",
-              "why": "Always masculine: buono, never buona."
-            },
-            {
-              "italian": "Non c'è *niente di interessante* in questo libro.",
-              "english": "There isn't anything interesting in this book.",
-              "why": "Niente + di + adjective."
-            },
-            {
-              "italian": "*Non c'è latte* nel frigo.",
-              "english": "There isn't any milk in the fridge.",
-              "why": "No niente di before a plain noun."
-            }
-          ]
-        },
-        {
           "id": "m6-15",
           "lesson": 21,
           "title": "There is or it is?",
@@ -3809,182 +3544,6 @@
               "italian": "*Non c'è* niente di nuovo nel giornale.",
               "english": "There isn't anything new in the newspaper.",
               "why": "There isn't: non c'è, not non è."
-            }
-          ]
-        },
-        {
-          "id": "m6-16",
-          "lesson": 21,
-          "title": "Gente, tutti, tutto",
-          "body": "*La gente* and *tutto* are singular. *Tutti* is plural.",
-          "rows": [
-            [
-              "people",
-              "*la gente è…*"
-            ],
-            [
-              "everything",
-              "*tutto è…*"
-            ],
-            [
-              "everyone",
-              "*tutti sono…*"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "*C'è molta gente* in piazza.",
-              "english": "There are a lot of people in the square.",
-              "why": "Gente is singular: c'è, not ci sono."
-            },
-            {
-              "italian": "*Tutti sono tornati* a casa a mezzanotte.",
-              "english": "Everyone went home at midnight.",
-              "why": "Tutti takes a plural verb and participle."
-            },
-            {
-              "italian": "*Tutto è* pronto.",
-              "english": "Everything is ready.",
-              "why": "Tutto takes a singular verb."
-            }
-          ]
-        },
-        {
-          "id": "m6-17",
-          "lesson": 21,
-          "title": "Le ho viste: the final check",
-          "body": "After *le* or *li*, the participle copies the last vowel.",
-          "rows": [
-            [
-              "*le*",
-              "*-e*",
-              "le chiavi"
-            ],
-            [
-              "*li*",
-              "*-i*",
-              "i biglietti"
-            ],
-            [
-              "*l'* (la)",
-              "*-a*",
-              "la pizza"
-            ],
-            [
-              "*l'* (lo)",
-              "*-o*",
-              "il libro"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "Le lettere? *Le* ho *mandate* ai miei nonni.",
-              "english": "The letters? I sent them to my grandparents.",
-              "why": "Le: mandate."
-            },
-            {
-              "italian": "Gli studenti? *Li* ho *visti* in biblioteca.",
-              "english": "The students? I saw them at the library.",
-              "why": "Li: visti."
-            },
-            {
-              "italian": "Le finestre? Nessuno *le* ha *aperte*.",
-              "english": "The windows? Nobody has opened them.",
-              "why": "Le: aperte, whoever the subject is."
-            }
-          ]
-        },
-        {
-          "id": "m6-18",
-          "lesson": 21,
-          "title": "Verbs and their prepositions",
-          "body": "Some verbs don't take the preposition you expect from English.",
-          "rows": [
-            [
-              "wait for",
-              "*aspettare*, nothing added"
-            ],
-            [
-              "leave for",
-              "*partire per*"
-            ],
-            [
-              "go to",
-              "*andare a, in*"
-            ],
-            [
-              "near",
-              "*vicino a*"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "*Ti aspetto* dalle sei.",
-              "english": "I've been waiting for you since six.",
-              "why": "Aspettare already means wait for."
-            },
-            {
-              "italian": "*Parto per* Parigi tra tre giorni.",
-              "english": "I'm leaving for Paris in three days.",
-              "why": "Partire per, but andare a Parigi."
-            },
-            {
-              "italian": "I miei genitori *partono per la* Spagna.",
-              "english": "My parents are leaving for Spain.",
-              "why": "After per, a country keeps its article."
-            }
-          ]
-        },
-        {
-          "id": "m6-19",
-          "lesson": 21,
-          "title": "Rooms and places: short forms",
-          "body": "Everyday places use *in* with no article.",
-          "rows": [
-            [
-              "kitchen",
-              "*in cucina*"
-            ],
-            [
-              "bathroom",
-              "*in bagno*"
-            ],
-            [
-              "bedroom",
-              "*in camera*"
-            ],
-            [
-              "office",
-              "*in ufficio*"
-            ],
-            [
-              "classroom",
-              "*in classe*"
-            ],
-            [
-              "center",
-              "*in centro*"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "Tutti sono *in cucina*.",
-              "english": "Everyone is in the kitchen.",
-              "why": "In cucina, not nella cucina."
-            },
-            {
-              "italian": "Non c'è nessuno *in ufficio*.",
-              "english": "There isn't anybody in the office.",
-              "why": "In ufficio: no article."
-            },
-            {
-              "italian": "Ci sono molti bei negozi *in centro*.",
-              "english": "There are many beautiful shops in the center.",
-              "why": "In centro is a fixed phrase."
             }
           ]
         },
@@ -4083,6 +3642,315 @@
               "why": "With the accent: there."
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Negatives, questions and quantities",
+      "summary": "Mai, niente, chi, che, tutto, molto",
+      "topics": [
+        {
+          "id": "m5-13",
+          "lesson": 18,
+          "title": "Never, no longer, not yet",
+          "body": "*Non* goes before the verb and the negative word after it. In the perfect it sits in the middle.",
+          "rows": [
+            [
+              "*non… mai*",
+              "never"
+            ],
+            [
+              "*non… più*",
+              "no longer"
+            ],
+            [
+              "*non… ancora*",
+              "not yet"
+            ],
+            [
+              "*non… neanche*",
+              "not even"
+            ]
+          ],
+          "note": "*Sei mai stato in Italia?* means “Have you ever been to Italy?” Leave out non.",
+          "examples": [
+            {
+              "italian": "*Non* vado *mai* al cinema.",
+              "english": "I never go to the cinema.",
+              "why": "Non + verb + mai."
+            },
+            {
+              "italian": "*Non* lavoro *più* lì.",
+              "english": "I no longer work there.",
+              "why": "Non + verb + più."
+            },
+            {
+              "italian": "*Non* ho *ancora* finito.",
+              "english": "I haven't finished yet.",
+              "why": "Perfect: between avere and finito."
+            }
+          ]
+        },
+        {
+          "id": "m5-14",
+          "lesson": 18,
+          "title": "Nobody and nothing",
+          "body": "Before the verb, no non. After the verb, *non* is needed.",
+          "rows": [
+            [
+              "*nessuno viene*",
+              "nobody is coming"
+            ],
+            [
+              "*non viene nessuno*",
+              "nobody is coming"
+            ],
+            [
+              "*non vedo niente*",
+              "I see nothing"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Nessuno* mi ha chiamato.",
+              "english": "Nobody called me.",
+              "why": "Nessuno comes first: no non."
+            },
+            {
+              "italian": "*Non* ho visto *nessuno*.",
+              "english": "I didn't see anybody.",
+              "why": "Nessuno after the verb: add non."
+            },
+            {
+              "italian": "*Non* c'è *niente di* interessante.",
+              "english": "There is nothing interesting.",
+              "why": "Niente + di + adjective."
+            }
+          ]
+        },
+        {
+          "id": "m6-14",
+          "lesson": 21,
+          "title": "Something good, nothing new",
+          "body": "*Qualcosa* and *niente* are singular. Add *di* before an adjective, which always ends in -o (or -e).",
+          "rows": [
+            [
+              "something good",
+              "*qualcosa di buono*"
+            ],
+            [
+              "nothing new",
+              "*niente di nuovo*"
+            ],
+            [
+              "nothing difficult",
+              "*niente di difficile*"
+            ],
+            [
+              "no milk",
+              "*non c'è latte*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Meno male che c'è *qualcosa di buono* nel frigo!",
+              "english": "Thank goodness there's something good in the fridge!",
+              "why": "Always masculine: buono, never buona."
+            },
+            {
+              "italian": "Non c'è *niente di interessante* in questo libro.",
+              "english": "There isn't anything interesting in this book.",
+              "why": "Niente + di + adjective."
+            },
+            {
+              "italian": "*Non c'è latte* nel frigo.",
+              "english": "There isn't any milk in the fridge.",
+              "why": "No niente di before a plain noun."
+            }
+          ]
+        },
+        {
+          "id": "m5-15",
+          "lesson": 18,
+          "title": "Question words",
+          "body": "Question word, then verb, then subject.",
+          "rows": [
+            [
+              "*che cosa*",
+              "what"
+            ],
+            [
+              "*chi*",
+              "who"
+            ],
+            [
+              "*dove*",
+              "where"
+            ],
+            [
+              "*quando*",
+              "when"
+            ],
+            [
+              "*come*",
+              "how"
+            ],
+            [
+              "*perché*",
+              "why, because"
+            ],
+            [
+              "*quanto*",
+              "how much"
+            ],
+            [
+              "*quanti*",
+              "how many"
+            ],
+            [
+              "*quale, quali*",
+              "which"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Dove* sono andati i tuoi genitori?",
+              "english": "Where did your parents go?",
+              "why": "The subject comes last."
+            },
+            {
+              "italian": "*Quanti* anni hai?",
+              "english": "How old are you?",
+              "why": "Quanto agrees: anni is masculine plural."
+            },
+            {
+              "italian": "*Quale* preferisci?",
+              "english": "Which one do you prefer?",
+              "why": "Several: quali."
+            }
+          ]
+        },
+        {
+          "id": "m5-16",
+          "lesson": 18,
+          "title": "Chi or che?",
+          "body": "*Chi* asks who, or means whoever. *Che* links back to a noun just before it.",
+          "rows": [
+            [
+              "question",
+              "*chi*"
+            ],
+            [
+              "whoever",
+              "*chi*"
+            ],
+            [
+              "after a noun",
+              "*che*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Chi* parla italiano?",
+              "english": "Who speaks Italian?",
+              "why": "A question: chi, with a singular verb."
+            },
+            {
+              "italian": "La ragazza *che* parla è mia sorella.",
+              "english": "The girl who is speaking is my sister.",
+              "why": "After the noun ragazza: che."
+            },
+            {
+              "italian": "*Chi* studia impara.",
+              "english": "Whoever studies, learns.",
+              "why": "No noun before it: chi."
+            }
+          ]
+        },
+        {
+          "id": "m5-17",
+          "lesson": 18,
+          "title": "Tutto, tutta, tutti, tutte",
+          "body": "With a noun it agrees, and the article follows. Alone, *tutto* is everything and *tutti* is everyone.",
+          "rows": [
+            [
+              "*tutto il giorno*",
+              "all day"
+            ],
+            [
+              "*tutta la settimana*",
+              "all week"
+            ],
+            [
+              "*tutti i giorni*",
+              "every day"
+            ],
+            [
+              "*tutte le sere*",
+              "every evening"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Ho lavorato *tutta* la settimana.",
+              "english": "I worked all week.",
+              "why": "Settimana is feminine: tutta."
+            },
+            {
+              "italian": "Sono arrivati *tutti*.",
+              "english": "Everyone has arrived.",
+              "why": "Alone, tutti takes a plural verb."
+            },
+            {
+              "italian": "Ho mangiato *tutto*.",
+              "english": "I ate everything.",
+              "why": "Alone, tutto means everything."
+            }
+          ]
+        },
+        {
+          "id": "m6-16",
+          "lesson": 21,
+          "title": "Gente, tutti, tutto",
+          "body": "*La gente* and *tutto* are singular. *Tutti* is plural.",
+          "rows": [
+            [
+              "people",
+              "*la gente è…*"
+            ],
+            [
+              "everything",
+              "*tutto è…*"
+            ],
+            [
+              "everyone",
+              "*tutti sono…*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*C'è molta gente* in piazza.",
+              "english": "There are a lot of people in the square.",
+              "why": "Gente is singular: c'è, not ci sono."
+            },
+            {
+              "italian": "*Tutti sono tornati* a casa a mezzanotte.",
+              "english": "Everyone went home at midnight.",
+              "why": "Tutti takes a plural verb and participle."
+            },
+            {
+              "italian": "*Tutto è* pronto.",
+              "english": "Everything is ready.",
+              "why": "Tutto takes a singular verb."
+            }
+          ]
         },
         {
           "id": "m6-22",
@@ -4167,9 +4035,566 @@
       ]
     },
     {
-      "id": 7,
-      "title": "Past and future",
-      "summary": "Imperfect, piacere, future tense",
+      "id": 9,
+      "title": "Object pronouns",
+      "summary": "Lo, la, gli, le, glielo, con me",
+      "topics": [
+        {
+          "id": "m5-18",
+          "lesson": 15,
+          "title": "Me, you, him, it",
+          "body": "Direct object pronouns stand for the person or thing the verb acts on. They go just before the verb.",
+          "rows": [
+            [
+              "me",
+              "*mi*"
+            ],
+            [
+              "you",
+              "*ti*"
+            ],
+            [
+              "him, it (masculine)",
+              "*lo*"
+            ],
+            [
+              "her, it (feminine)",
+              "*la*"
+            ],
+            [
+              "you, formal",
+              "*La*"
+            ],
+            [
+              "us",
+              "*ci*"
+            ],
+            [
+              "you, plural",
+              "*vi*"
+            ],
+            [
+              "them (masculine or mixed)",
+              "*li*"
+            ],
+            [
+              "them (feminine)",
+              "*le*"
+            ]
+          ],
+          "note": "*Lo* and *la* become *l'* before a vowel: *l'aspetto*. *Non* goes before the pronoun: *non lo so*.",
+          "examples": [
+            {
+              "italian": "— Conosci Marco?\n— Sì, *lo* conosco bene.",
+              "english": "— Do you know Marco?\n— Yes, I know him well.",
+              "why": "Lo stands for Marco: masculine, singular."
+            },
+            {
+              "italian": "La chiave? Non *la* trovo.",
+              "english": "The key? I can't find it.",
+              "why": "La for a feminine thing. Non comes first."
+            },
+            {
+              "italian": "Le scarpe? *Le* prendo. I biglietti? *Li* compro domani.",
+              "english": "The shoes? I'll take them. The tickets? I'll buy them tomorrow.",
+              "why": "Le for feminine plural, li for masculine plural."
+            }
+          ]
+        },
+        {
+          "id": "m5-4",
+          "lesson": 15,
+          "title": "Pronouns with modals",
+          "body": "Attach the pronoun to the infinitive, which drops its final -e, or put it before the modal.",
+          "rows": [
+            [
+              "attached",
+              "*posso aiutarti*"
+            ],
+            [
+              "before",
+              "*ti posso aiutare*"
+            ],
+            [
+              "with lo",
+              "*voglio vederlo, lo voglio vedere*"
+            ]
+          ],
+          "note": "The pronoun never goes between the modal and the infinitive: it is either joined to the end of the infinitive or placed before the modal.",
+          "examples": [
+            {
+              "italian": "Posso *aiutarti*?",
+              "english": "Can I help you?",
+              "why": "Aiutare loses -e, then adds ti."
+            },
+            {
+              "italian": "*Ti* posso aiutare?",
+              "english": "Can I help you?",
+              "why": "Same meaning, pronoun first."
+            },
+            {
+              "italian": "Voglio *vederlo*.",
+              "english": "I want to see him.",
+              "why": "Vedere loses -e, then adds lo."
+            }
+          ]
+        },
+        {
+          "id": "m5-10",
+          "lesson": 16,
+          "title": "Agreement after lo, la, li, le",
+          "body": "With avere the participle normally stays in -o. It agrees when *lo, la, li, le* comes first.",
+          "rows": [
+            [
+              "lo",
+              "*l'ho visto*"
+            ],
+            [
+              "la",
+              "*l'ho vista*"
+            ],
+            [
+              "li",
+              "*li ho visti*"
+            ],
+            [
+              "le",
+              "*le ho viste*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Le chiavi? *Le ho viste* sul tavolo.",
+              "english": "The keys? I saw them on the table.",
+              "why": "Le chiavi: viste."
+            },
+            {
+              "italian": "I libri? *Li ho letti* tutti.",
+              "english": "The books? I've read them all.",
+              "why": "I libri: letti."
+            },
+            {
+              "italian": "La pizza? *L'ho mangiata* io.",
+              "english": "The pizza? I ate it.",
+              "why": "La pizza: mangiata."
+            }
+          ]
+        },
+        {
+          "id": "m6-17",
+          "lesson": 21,
+          "title": "Le ho viste: the final check",
+          "body": "After *le* or *li*, the participle copies the last vowel.",
+          "rows": [
+            [
+              "*le*",
+              "*-e*",
+              "le chiavi"
+            ],
+            [
+              "*li*",
+              "*-i*",
+              "i biglietti"
+            ],
+            [
+              "*l'* (la)",
+              "*-a*",
+              "la pizza"
+            ],
+            [
+              "*l'* (lo)",
+              "*-o*",
+              "il libro"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Le lettere? *Le* ho *mandate* ai miei nonni.",
+              "english": "The letters? I sent them to my grandparents.",
+              "why": "Le: mandate."
+            },
+            {
+              "italian": "Gli studenti? *Li* ho *visti* in biblioteca.",
+              "english": "The students? I saw them at the library.",
+              "why": "Li: visti."
+            },
+            {
+              "italian": "Le finestre? Nessuno *le* ha *aperte*.",
+              "english": "The windows? Nobody has opened them.",
+              "why": "Le: aperte, whoever the subject is."
+            }
+          ]
+        },
+        {
+          "id": "m7-12",
+          "lesson": 23,
+          "title": "To me, to you, to him",
+          "body": "Indirect pronouns mean *to someone*. They go before the verb, or on the end of an infinitive.",
+          "rows": [
+            [
+              "to me",
+              "*mi*"
+            ],
+            [
+              "to you",
+              "*ti*"
+            ],
+            [
+              "to him",
+              "*gli*"
+            ],
+            [
+              "to her",
+              "*le*"
+            ],
+            [
+              "to you, formal",
+              "*Le*"
+            ],
+            [
+              "to us",
+              "*ci*"
+            ],
+            [
+              "to you, plural",
+              "*vi*"
+            ],
+            [
+              "to them",
+              "*gli*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Gli* scrivo.",
+              "english": "I write to him.",
+              "why": "Scrivere a Marco: gli. It can also mean to them."
+            },
+            {
+              "italian": "*Le* telefono.",
+              "english": "I'll phone her.",
+              "why": "Telefonare a Sara: le."
+            },
+            {
+              "italian": "Puoi dir*mi* l'ora?",
+              "english": "Can you tell me the time?",
+              "why": "Attached to the infinitive: dire + mi."
+            }
+          ]
+        },
+        {
+          "id": "m7-28",
+          "lesson": 23,
+          "title": "Object pronouns in the past",
+          "body": "With *avere*, *lo* and *la* become *l'*, and the participle agrees with the pronoun.",
+          "rows": [
+            [
+              "him, it (masculine)",
+              "*l'ho visto*"
+            ],
+            [
+              "her, it (feminine)",
+              "*l'ho vista*"
+            ],
+            [
+              "them (masculine)",
+              "*li ho visti*"
+            ],
+            [
+              "them (feminine)",
+              "*le ho viste*"
+            ],
+            [
+              "me",
+              "*mi ha visto*"
+            ],
+            [
+              "you",
+              "*ti ha visto*"
+            ]
+          ],
+          "note": "With *mi*, *ti*, *ci* and *vi*, the participle usually stays in *-o*.",
+          "examples": [
+            {
+              "italian": "Il film? *L'ho visto* ieri.",
+              "english": "The film? I saw it yesterday.",
+              "why": "L' = lo. Visto agrees with il film."
+            },
+            {
+              "italian": "La torta? *L'ho fatta* io.",
+              "english": "The cake? I made it.",
+              "why": "L' = la, so fatta agrees: feminine."
+            },
+            {
+              "italian": "I tuoi amici? *Li ho incontrati* in piazza.",
+              "english": "Your friends? I met them in the square.",
+              "why": "Li: masculine plural, so incontrati."
+            }
+          ]
+        },
+        {
+          "id": "m7-13",
+          "lesson": 23,
+          "title": "Le: them or to her?",
+          "body": "*Le* can mean them or to her. The participle agrees only when it means *them*.",
+          "rows": [
+            [
+              "*le ho viste*",
+              "I saw them"
+            ],
+            [
+              "*le ho telefonato*",
+              "I phoned her"
+            ],
+            [
+              "*le ho scritte*",
+              "I wrote them"
+            ],
+            [
+              "*le ho scritto*",
+              "I wrote to her"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "*Le* ho *telefonato* ieri.",
+              "english": "I phoned her yesterday.",
+              "why": "To her: no agreement, telefonato."
+            },
+            {
+              "italian": "Le chiavi? *Le* ho *date* a lei ieri.",
+              "english": "The keys? I gave them to her yesterday.",
+              "why": "Them: agreement, date."
+            },
+            {
+              "italian": "*Gli* ho *dato* il libro.",
+              "english": "I gave them the book.",
+              "why": "To them: gli, with no agreement."
+            }
+          ]
+        },
+        {
+          "id": "m7-14",
+          "lesson": 23,
+          "title": "Verbs that need a",
+          "body": "With these verbs the person is always *to* someone, so use mi, ti, gli, le.",
+          "rows": [
+            [
+              "phone",
+              "*telefonare a*"
+            ],
+            [
+              "write",
+              "*scrivere a*"
+            ],
+            [
+              "answer",
+              "*rispondere a*"
+            ],
+            [
+              "ask",
+              "*chiedere a*"
+            ],
+            [
+              "tell",
+              "*dire a*"
+            ],
+            [
+              "give",
+              "*dare a*"
+            ],
+            [
+              "call",
+              "*chiamare*, no a"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Ho telefonato a Marco, ma non *mi ha risposto*.",
+              "english": "I phoned Marco, but he didn't answer me.",
+              "why": "Rispondere a: mi means to me."
+            },
+            {
+              "italian": "*Le telefono* stasera.",
+              "english": "I'll phone her tonight.",
+              "why": "Telefonare a: le."
+            },
+            {
+              "italian": "*La chiamo* stasera.",
+              "english": "I'll call her tonight.",
+              "why": "Chiamare has no a: la."
+            }
+          ]
+        },
+        {
+          "id": "m7-29",
+          "lesson": 23,
+          "title": "Two pronouns: me lo, glielo",
+          "body": "When two pronouns meet, the one meaning *to someone* comes first and changes: mi → *me*, ti → *te*, ci → *ce*, vi → *ve*. Gli and le both become *glie* and join on.",
+          "rows": [
+            [
+              "it to me",
+              "*me lo*"
+            ],
+            [
+              "it to you",
+              "*te lo*"
+            ],
+            [
+              "it to him, her, them",
+              "*glielo*"
+            ],
+            [
+              "it to us",
+              "*ce lo*"
+            ],
+            [
+              "it to you, plural",
+              "*ve lo*"
+            ],
+            [
+              "it (feminine) to her",
+              "*gliela*"
+            ],
+            [
+              "them to him",
+              "*glieli*, *gliele*"
+            ]
+          ],
+          "note": "The second part follows the thing: *lo*, *la*, *li*, *le*. With an infinitive both join on the end: *dirtelo*.",
+          "examples": [
+            {
+              "italian": "Il libro? *Te lo* presto.",
+              "english": "The book? I'll lend it to you.",
+              "why": "Ti becomes te before lo."
+            },
+            {
+              "italian": "La lettera? *Gliela* mando domani.",
+              "english": "The letter? I'll send it to her tomorrow.",
+              "why": "Le + la = gliela."
+            },
+            {
+              "italian": "Posso *dirtelo* domani.",
+              "english": "I can tell you tomorrow.",
+              "why": "Both pronouns join the infinitive: dir + te + lo."
+            }
+          ]
+        },
+        {
+          "id": "m7-30",
+          "lesson": 23,
+          "title": "I sent it to her",
+          "body": "Two pronouns with *avere*: *lo* and *la* become *l'*, and the participle agrees with the thing.",
+          "rows": [
+            [
+              "I sent it to her (masculine thing)",
+              "*gliel'ho mandato*"
+            ],
+            [
+              "I sent it to her (feminine thing)",
+              "*gliel'ho mandata*"
+            ],
+            [
+              "I sent them to him (masculine)",
+              "*glieli ho mandati*"
+            ],
+            [
+              "I sent them to him (feminine)",
+              "*gliele ho mandate*"
+            ],
+            [
+              "he gave it to me",
+              "*me l'ha dato*"
+            ]
+          ],
+          "note": "The person never changes the participle. Only the thing does.",
+          "examples": [
+            {
+              "italian": "— Hai mandato la mail a Giulia?\n— Sì, *gliel'ho mandata* ieri.",
+              "english": "— Did you send the email to Giulia?\n— Yes, I sent it to her yesterday.",
+              "why": "La mail is feminine, so mandata."
+            },
+            {
+              "italian": "Il libro? *Me l'ha prestato* Marco.",
+              "english": "The book? Marco lent it to me.",
+              "why": "Mi becomes me before l'."
+            },
+            {
+              "italian": "Le foto? *Te le ho mandate* su WhatsApp.",
+              "english": "The photos? I sent them to you on WhatsApp.",
+              "why": "Le foto: feminine plural, so mandate."
+            }
+          ]
+        },
+        {
+          "id": "m7-31",
+          "lesson": 23,
+          "title": "With me, for you",
+          "body": "After a preposition, or for emphasis, use the stressed pronouns.",
+          "rows": [
+            [
+              "me",
+              "*me*"
+            ],
+            [
+              "you",
+              "*te*"
+            ],
+            [
+              "him",
+              "*lui*"
+            ],
+            [
+              "her",
+              "*lei*"
+            ],
+            [
+              "you, formal",
+              "*Lei*"
+            ],
+            [
+              "us",
+              "*noi*"
+            ],
+            [
+              "you, plural",
+              "*voi*"
+            ],
+            [
+              "them",
+              "*loro*"
+            ]
+          ],
+          "note": "*A me piace* stresses the person: I like it, whatever others think.",
+          "examples": [
+            {
+              "italian": "Vieni *con me*?",
+              "english": "Are you coming with me?",
+              "why": "Con + me."
+            },
+            {
+              "italian": "Questo regalo è *per te*.",
+              "english": "This present is for you.",
+              "why": "Per + te."
+            },
+            {
+              "italian": "*A me* piace il caffè, *a lui* no.",
+              "english": "I like coffee, he doesn't.",
+              "why": "A me, a lui: the stress is on the people."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "The imperfect",
+      "summary": "Habits, background, c'era",
       "topics": [
         {
           "id": "m7-1",
@@ -4643,369 +5068,14 @@
               "why": "To someone's house: a casa di."
             }
           ]
-        },
-        {
-          "id": "m7-12",
-          "lesson": 23,
-          "title": "To me, to you, to him",
-          "body": "Indirect pronouns mean *to someone*. They go before the verb, or on the end of an infinitive.",
-          "rows": [
-            [
-              "to me",
-              "*mi*"
-            ],
-            [
-              "to you",
-              "*ti*"
-            ],
-            [
-              "to him",
-              "*gli*"
-            ],
-            [
-              "to her",
-              "*le*"
-            ],
-            [
-              "to you, formal",
-              "*Le*"
-            ],
-            [
-              "to us",
-              "*ci*"
-            ],
-            [
-              "to you, plural",
-              "*vi*"
-            ],
-            [
-              "to them",
-              "*gli*"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "*Gli* scrivo.",
-              "english": "I write to him.",
-              "why": "Scrivere a Marco: gli. It can also mean to them."
-            },
-            {
-              "italian": "*Le* telefono.",
-              "english": "I'll phone her.",
-              "why": "Telefonare a Sara: le."
-            },
-            {
-              "italian": "Puoi dir*mi* l'ora?",
-              "english": "Can you tell me the time?",
-              "why": "Attached to the infinitive: dire + mi."
-            }
-          ]
-        },
-        {
-          "id": "m7-28",
-          "lesson": 23,
-          "title": "Object pronouns in the past",
-          "body": "With *avere*, *lo* and *la* become *l'*, and the participle agrees with the pronoun.",
-          "rows": [
-            [
-              "him, it (masculine)",
-              "*l'ho visto*"
-            ],
-            [
-              "her, it (feminine)",
-              "*l'ho vista*"
-            ],
-            [
-              "them (masculine)",
-              "*li ho visti*"
-            ],
-            [
-              "them (feminine)",
-              "*le ho viste*"
-            ],
-            [
-              "me",
-              "*mi ha visto*"
-            ],
-            [
-              "you",
-              "*ti ha visto*"
-            ]
-          ],
-          "note": "With *mi*, *ti*, *ci* and *vi*, the participle usually stays in *-o*.",
-          "examples": [
-            {
-              "italian": "Il film? *L'ho visto* ieri.",
-              "english": "The film? I saw it yesterday.",
-              "why": "L' = lo. Visto agrees with il film."
-            },
-            {
-              "italian": "La torta? *L'ho fatta* io.",
-              "english": "The cake? I made it.",
-              "why": "L' = la, so fatta agrees: feminine."
-            },
-            {
-              "italian": "I tuoi amici? *Li ho incontrati* in piazza.",
-              "english": "Your friends? I met them in the square.",
-              "why": "Li: masculine plural, so incontrati."
-            }
-          ]
-        },
-        {
-          "id": "m7-13",
-          "lesson": 23,
-          "title": "Le: them or to her?",
-          "body": "*Le* can mean them or to her. The participle agrees only when it means *them*.",
-          "rows": [
-            [
-              "*le ho viste*",
-              "I saw them"
-            ],
-            [
-              "*le ho telefonato*",
-              "I phoned her"
-            ],
-            [
-              "*le ho scritte*",
-              "I wrote them"
-            ],
-            [
-              "*le ho scritto*",
-              "I wrote to her"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "*Le* ho *telefonato* ieri.",
-              "english": "I phoned her yesterday.",
-              "why": "To her: no agreement, telefonato."
-            },
-            {
-              "italian": "Le chiavi? *Le* ho *date* a lei ieri.",
-              "english": "The keys? I gave them to her yesterday.",
-              "why": "Them: agreement, date."
-            },
-            {
-              "italian": "*Gli* ho *dato* il libro.",
-              "english": "I gave them the book.",
-              "why": "To them: gli, with no agreement."
-            }
-          ]
-        },
-        {
-          "id": "m7-14",
-          "lesson": 23,
-          "title": "Verbs that need a",
-          "body": "With these verbs the person is always *to* someone, so use mi, ti, gli, le.",
-          "rows": [
-            [
-              "phone",
-              "*telefonare a*"
-            ],
-            [
-              "write",
-              "*scrivere a*"
-            ],
-            [
-              "answer",
-              "*rispondere a*"
-            ],
-            [
-              "ask",
-              "*chiedere a*"
-            ],
-            [
-              "tell",
-              "*dire a*"
-            ],
-            [
-              "give",
-              "*dare a*"
-            ],
-            [
-              "call",
-              "*chiamare*, no a"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "Ho telefonato a Marco, ma non *mi ha risposto*.",
-              "english": "I phoned Marco, but he didn't answer me.",
-              "why": "Rispondere a: mi means to me."
-            },
-            {
-              "italian": "*Le telefono* stasera.",
-              "english": "I'll phone her tonight.",
-              "why": "Telefonare a: le."
-            },
-            {
-              "italian": "*La chiamo* stasera.",
-              "english": "I'll call her tonight.",
-              "why": "Chiamare has no a: la."
-            }
-          ]
-        },
-        {
-          "id": "m7-29",
-          "lesson": 23,
-          "title": "Two pronouns: me lo, glielo",
-          "body": "When two pronouns meet, the one meaning *to someone* comes first and changes: mi → *me*, ti → *te*, ci → *ce*, vi → *ve*. Gli and le both become *glie* and join on.",
-          "rows": [
-            [
-              "it to me",
-              "*me lo*"
-            ],
-            [
-              "it to you",
-              "*te lo*"
-            ],
-            [
-              "it to him, her, them",
-              "*glielo*"
-            ],
-            [
-              "it to us",
-              "*ce lo*"
-            ],
-            [
-              "it to you, plural",
-              "*ve lo*"
-            ],
-            [
-              "it (feminine) to her",
-              "*gliela*"
-            ],
-            [
-              "them to him",
-              "*glieli*, *gliele*"
-            ]
-          ],
-          "note": "The second part follows the thing: *lo*, *la*, *li*, *le*. With an infinitive both join on the end: *dirtelo*.",
-          "examples": [
-            {
-              "italian": "Il libro? *Te lo* presto.",
-              "english": "The book? I'll lend it to you.",
-              "why": "Ti becomes te before lo."
-            },
-            {
-              "italian": "La lettera? *Gliela* mando domani.",
-              "english": "The letter? I'll send it to her tomorrow.",
-              "why": "Le + la = gliela."
-            },
-            {
-              "italian": "Posso *dirtelo* domani.",
-              "english": "I can tell you tomorrow.",
-              "why": "Both pronouns join the infinitive: dir + te + lo."
-            }
-          ]
-        },
-        {
-          "id": "m7-30",
-          "lesson": 23,
-          "title": "I sent it to her",
-          "body": "Two pronouns with *avere*: *lo* and *la* become *l'*, and the participle agrees with the thing.",
-          "rows": [
-            [
-              "I sent it to her (masculine thing)",
-              "*gliel'ho mandato*"
-            ],
-            [
-              "I sent it to her (feminine thing)",
-              "*gliel'ho mandata*"
-            ],
-            [
-              "I sent them to him (masculine)",
-              "*glieli ho mandati*"
-            ],
-            [
-              "I sent them to him (feminine)",
-              "*gliele ho mandate*"
-            ],
-            [
-              "he gave it to me",
-              "*me l'ha dato*"
-            ]
-          ],
-          "note": "The person never changes the participle. Only the thing does.",
-          "examples": [
-            {
-              "italian": "— Hai mandato la mail a Giulia?\n— Sì, *gliel'ho mandata* ieri.",
-              "english": "— Did you send the email to Giulia?\n— Yes, I sent it to her yesterday.",
-              "why": "La mail is feminine, so mandata."
-            },
-            {
-              "italian": "Il libro? *Me l'ha prestato* Marco.",
-              "english": "The book? Marco lent it to me.",
-              "why": "Mi becomes me before l'."
-            },
-            {
-              "italian": "Le foto? *Te le ho mandate* su WhatsApp.",
-              "english": "The photos? I sent them to you on WhatsApp.",
-              "why": "Le foto: feminine plural, so mandate."
-            }
-          ]
-        },
-        {
-          "id": "m7-31",
-          "lesson": 23,
-          "title": "With me, for you",
-          "body": "After a preposition, or for emphasis, use the stressed pronouns.",
-          "rows": [
-            [
-              "me",
-              "*me*"
-            ],
-            [
-              "you",
-              "*te*"
-            ],
-            [
-              "him",
-              "*lui*"
-            ],
-            [
-              "her",
-              "*lei*"
-            ],
-            [
-              "you, formal",
-              "*Lei*"
-            ],
-            [
-              "us",
-              "*noi*"
-            ],
-            [
-              "you, plural",
-              "*voi*"
-            ],
-            [
-              "them",
-              "*loro*"
-            ]
-          ],
-          "note": "*A me piace* stresses the person: I like it, whatever others think.",
-          "examples": [
-            {
-              "italian": "Vieni *con me*?",
-              "english": "Are you coming with me?",
-              "why": "Con + me."
-            },
-            {
-              "italian": "Questo regalo è *per te*.",
-              "english": "This present is for you.",
-              "why": "Per + te."
-            },
-            {
-              "italian": "*A me* piace il caffè, *a lui* no.",
-              "english": "I like coffee, he doesn't.",
-              "why": "A me, a lui: the stress is on the people."
-            }
-          ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Piacere",
+      "summary": "Mi piace, gli piace, mi è piaciuto",
+      "topics": [
         {
           "id": "m7-15",
           "lesson": 23,
@@ -5199,7 +5269,14 @@
               "why": "A verb: piaceva. Planes: piacevano."
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "The future",
+      "summary": "Endings, stems, plans, guesses",
+      "topics": [
         {
           "id": "m7-20",
           "lesson": 24,
@@ -5522,48 +5599,6 @@
               "italian": "*Se pioverà*, rimarrò a casa.",
               "english": "If it rains, I'll stay at home.",
               "why": "After se, the present is also common."
-            }
-          ]
-        },
-        {
-          "id": "m7-27",
-          "lesson": 24,
-          "title": "Written accents",
-          "body": "On longer words, an accent means the stress is on the *last syllable*. On short words it separates look-alikes.",
-          "rows": [
-            [
-              "*parlo*",
-              "I speak (PAR-lo)"
-            ],
-            [
-              "*parlò*",
-              "he spoke (par-LÒ)"
-            ],
-            [
-              "*da, dà*",
-              "from, gives"
-            ],
-            [
-              "*perché*",
-              "closed e: é"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "*Sarò* a casa alle otto.",
-              "english": "I'll be at home at eight.",
-              "why": "Say sa-RÒ. Always write this accent."
-            },
-            {
-              "italian": "Marco *parlerà* con il professore.",
-              "english": "Marco will speak to the teacher.",
-              "why": "Say par-le-RÀ."
-            },
-            {
-              "italian": "Marco *dà* il libro *a* Sara.",
-              "english": "Marco gives the book to Sara.",
-              "why": "Dà, with an accent, is from dare."
             }
           ]
         }
@@ -5902,7 +5937,7 @@
             {
               "italian": "Non troppo *piccante*, per favore.",
               "english": "Not too spicy, please.",
-              "why": "Troppo: too, as in Module 6."
+              "why": "Troppo: too."
             }
           ]
         },
@@ -7310,7 +7345,7 @@
             {
               "italian": "— Ha preso qualcosa *dal minibar*?\n— No, niente.",
               "english": "— Did you take anything from the minibar?\n— No, nothing.",
-              "why": "Niente: nothing, as in Module 6."
+              "why": "Niente: nothing."
             },
             {
               "italian": "Posso lasciare i bagagli *fino alle* quattro?",
@@ -7673,7 +7708,7 @@
             {
               "italian": "Domani *sarò* libero tutto il giorno.",
               "english": "Tomorrow I'll be free all day.",
-              "why": "Sarò: future of essere, from Module 7."
+              "why": "Sarò: the future of essere."
             }
           ]
         }
