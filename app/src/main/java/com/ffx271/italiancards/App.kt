@@ -1,7 +1,12 @@
 package com.ffx271.italiancards
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.draw.alpha
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.remember
@@ -43,7 +48,6 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -217,13 +221,10 @@ private fun HomeScreen(
                 Modifier.fillMaxWidth().navigationBarsPadding().padding(vertical = 12.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                ExtendedFloatingActionButton(
-                    onClick = onSurprise,
-                    // Material hides the button's text from screen readers, so the icon carries the label.
-                    icon = { Icon(painterResource(R.drawable.ic_shuffle), contentDescription = "Surprise me") },
-                    text = { Text("Surprise me") },
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                ChoicePill(
+                    onLast = resume?.let { r -> { onResume(r) } },
+                    onNew = firstUnchecked?.let { (_, topic) -> { onFirstUnchecked(topic) } },
+                    onRandom = onSurprise,
                 )
             }
         },
@@ -245,9 +246,6 @@ private fun HomeScreen(
                     )
                     menu()
                 }
-            }
-            if (resume != null || firstUnchecked != null) {
-                item { WhereNextCard(resume, firstUnchecked, onResume, onFirstUnchecked) }
             }
             item(key = "sections") { SectionChoice(situations, onSection) }
             items(course.filter { it.isSituation == situations }, key = { it.id }) { module ->
@@ -278,6 +276,53 @@ private fun SectionChoice(situations: Boolean, onChoose: (Boolean) -> Unit) {
                 shape = SegmentedButtonDefaults.itemShape(i, 2),
             ) { Text(label) }
         }
+    }
+}
+
+/**
+ * Three peer ways into the course, like a music player: resume the last topic seen, skip to the first
+ * unticked one, or shuffle. A choice with nowhere to go (nothing seen yet, everything ticked) is dimmed.
+ */
+@Composable
+private fun ChoicePill(onLast: (() -> Unit)?, onNew: (() -> Unit)?, onRandom: () -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(28.dp),
+        color = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onPrimary,
+        shadowElevation = 6.dp,
+    ) {
+        Row(Modifier.height(56.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            val divider = @Composable {
+                VerticalDivider(Modifier.height(28.dp), color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.35f))
+            }
+            PillChoice(R.drawable.ic_history, "Last", "Last seen", onLast)
+            divider()
+            PillChoice(R.drawable.ic_skip_next, "New", "Something new", onNew)
+            divider()
+            PillChoice(R.drawable.ic_shuffle, "Random", "Surprise me", onRandom)
+        }
+    }
+}
+
+@Composable
+private fun PillChoice(icon: Int, label: String, description: String, onClick: (() -> Unit)?) {
+    val enabled = onClick != null
+    Row(
+        Modifier
+            .height(48.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .clickable(enabled = enabled, role = Role.Button) { onClick?.invoke() }
+            .clearAndSetSemantics {
+                contentDescription = description
+                role = Role.Button
+                if (!enabled) disabled()
+            }
+            .alpha(if (enabled) 1f else 0.38f)
+            .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(icon), contentDescription = null, Modifier.size(20.dp))
+        Text(label, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(start = 6.dp))
     }
 }
 
@@ -345,66 +390,6 @@ private fun AboutRow(label: String, value: String) {
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurface,
         )
-    }
-}
-
-/** One tap back to the card the user was on. */
-/** Two ways back in: the last topic viewed, and the first topic without a tick on this side. */
-@Composable
-private fun WhereNextCard(
-    resume: Resume?,
-    first: Pair<Module, Topic>?,
-    onResume: (Resume) -> Unit,
-    onFirst: (Topic) -> Unit,
-) {
-    Surface(
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
-    ) {
-        Column(Modifier.padding(vertical = 8.dp)) {
-            Text(
-                "Where next?",
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.tertiary,
-                modifier = Modifier.padding(start = 20.dp, top = 6.dp, bottom = 2.dp),
-            )
-            if (resume != null) {
-                WhereNextRow(R.drawable.ic_history, "Last viewed", resume.topic.title, resume.detail) { onResume(resume) }
-            }
-            if (resume != null && first != null) {
-                HorizontalDivider(
-                    Modifier.padding(start = 58.dp, end = 20.dp),
-                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.25f),
-                )
-            }
-            if (first != null) {
-                val (module, topic) = first
-                WhereNextRow(R.drawable.ic_flag, "First unchecked", topic.title, lessonLabel(module, topic)) { onFirst(topic) }
-            }
-        }
-    }
-}
-
-@Composable
-private fun WhereNextRow(icon: Int, label: String, title: String, detail: String, onClick: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 8.dp)
-            .semantics(mergeDescendants = true) {},
-        verticalAlignment = Alignment.Top,
-    ) {
-        Icon(
-            painterResource(icon),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.tertiary,
-            modifier = Modifier.padding(top = 2.dp).size(22.dp),
-        )
-        Column(Modifier.padding(start = 16.dp), Arrangement.spacedBy(2.dp)) {
-            Text(label, style = MaterialTheme.typography.labelMedium)
-            Text(title, style = MaterialTheme.typography.titleLarge)
-            Text(detail, style = MaterialTheme.typography.bodyMedium)
-        }
     }
 }
 
@@ -544,12 +529,15 @@ private fun LessonRow(
                 .semantics { contentDescription = "Done: ${topic.title}" },
             contentAlignment = Alignment.Center,
         ) {
-            Icon(
-                painterResource(if (checked) R.drawable.ic_check_circle else R.drawable.ic_unchecked),
-                contentDescription = null,
-                tint = if (checked) colors.primary else colors.outline,
-                modifier = Modifier.size(24.dp),
-            )
+            // A plain tick when seen, and nothing when not. The space can still be tapped to tick it.
+            if (checked) {
+                Icon(
+                    painterResource(R.drawable.ic_check),
+                    contentDescription = null,
+                    tint = colors.primary,
+                    modifier = Modifier.size(22.dp),
+                )
+            }
         }
     }
 }

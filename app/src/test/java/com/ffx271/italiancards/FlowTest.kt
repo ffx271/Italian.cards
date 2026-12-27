@@ -181,15 +181,13 @@ class FlowTest {
         }
         fun restart() { launch++; compose.waitForIdle() }
 
-        compose.onNodeWithText("Last viewed").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Last seen").assertIsNotEnabled()
         compose.onNodeWithText("More grammar").performClick()
         swipeOn(); card(2)
         val first = course.flatMap { it.topics }.first { it.id == Progress(context).last?.topicId }
         restart()
-        compose.onNodeWithText("Module 5, card 2 of 4").assertIsDisplayed()
-        compose.onNodeWithText(first.title).assertIsDisplayed()
         shot("continue-1")
-        compose.onNodeWithText("Last viewed").performClick()
+        compose.onNodeWithContentDescription("Last seen").performClick()
         card(2)
         compose.onRoot().performTouchInput { swipeRight(width * 0.2f, width * 0.8f) }; compose.waitForIdle()
         card(1)
@@ -198,9 +196,7 @@ class FlowTest {
         // Last viewed always reopens the same topic, even after its last example.
         swipeOn(); swipeOn(); swipeOn(); card(4)
         restart()
-        compose.onNodeWithText("Module 5, card 4 of 4").assertIsDisplayed()
-        shot("continue-2-finished")
-        compose.onNodeWithText("Last viewed").performClick()
+        compose.onNodeWithContentDescription("Last seen").performClick()
         card(4)
         assertEquals(first.id, Progress(context).last?.topicId)
     }
@@ -285,7 +281,7 @@ class FlowTest {
         compose.onNodeWithContentDescription("Back to modules").performClick()
         compose.onNodeWithText("0 of 23").assertIsDisplayed()
         compose.onNodeWithText("10 of 10").assertIsDisplayed()
-        compose.onNodeWithText("Last viewed").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Last seen").assertIsNotEnabled()
         val saved = Progress(context)
         assertEquals(null, saved.last)
         assertEquals(listOf(10, 12, 10, 8, 6, 0, 2) + List(11) { 1 }, course.map(saved::openedIn))
@@ -316,7 +312,7 @@ class FlowTest {
         compose.onNodeWithText("Show").assertIsSelected()
         assertEquals(true, AppSettings(context).showEnglish)
         compose.onNodeWithContentDescription("Back to modules").performClick()
-        compose.onNodeWithText("Last viewed").performClick()
+        compose.onNodeWithContentDescription("Last seen").performClick()
         assertTrue(englishShown())
     }
 
@@ -459,29 +455,30 @@ class FlowTest {
         compose.waitUntil(1000) { back.hasEnabledCallbacks() }
     }
 
-    @Test fun checkingTopicsByHandAndFirstUnchecked() {
+    @Test fun checkingTopicsByHandAndSomethingNew() {
         startApp()
-        // A fresh start offers the very first topic.
+        shot("choices-1-fresh")
         val firstTopic = course[0].topics[0]
-        compose.onNodeWithText("First unchecked").assertIsDisplayed()
-        compose.onNodeWithText(firstTopic.title).assertIsDisplayed()
         compose.onNodeWithContentDescription("Show lessons in Foundations").performClick()
+        // No tick to start with; tapping the space at the end of the row ticks the topic.
+        compose.onNodeWithContentDescription("Done: ${firstTopic.title}").assertIsOff()
         compose.onNodeWithContentDescription("Done: ${firstTopic.title}").performClick()
         compose.onNodeWithContentDescription("Done: ${firstTopic.title}").assertIsOn()
         compose.onNodeWithText("1 of 10").assertIsDisplayed()
-        // First unchecked moves on to topic 2, and opens it.
-        val second = course[0].topics[1]
-        compose.onAllNodesWithText(second.title).assertCountEquals(2)
-        shot("where-next")
-        compose.onNodeWithText("First unchecked").performClick()
+        shot("choices-2-ticked")
+        // Something new skips to the first unticked topic: topic 2.
+        compose.onNodeWithContentDescription("Something new").performClick()
         compose.onNodeWithText("Module 1, topic 2").assertIsDisplayed()
         compose.onNodeWithContentDescription("Back to modules").performClick()
-        // Unticking topic 1 brings it back.
+        // Unticking topic 1 makes it the next new one again.
         compose.onNodeWithContentDescription("Done: ${firstTopic.title}").performClick()
-        compose.onNodeWithContentDescription("Done: ${firstTopic.title}").assertIsOff()
         assertTrue(firstTopic.id !in Progress(context).opened)
-        compose.onNodeWithText("Last viewed").assertIsDisplayed()
-        shot("where-next-2")
+        compose.onNodeWithContentDescription("Something new").performClick()
+        compose.onNodeWithText("Module 1, topic 1").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Back to modules").performClick()
+        // Last seen goes back to topic 1, which was opened last.
+        compose.onNodeWithContentDescription("Last seen").performClick()
+        compose.onNodeWithText("Module 1, topic 1").assertIsDisplayed()
     }
 
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
