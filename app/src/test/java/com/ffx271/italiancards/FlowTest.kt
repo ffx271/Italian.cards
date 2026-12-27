@@ -84,7 +84,7 @@ class FlowTest {
     @Test fun walkThroughATopicAndBack() {
         startApp()
         shot("1-home")
-        compose.onNodeWithText("Modals, reflexives and the perfect").performClick()
+        compose.onNodeWithText("Modals and the past").performClick()
         card(1)
         compose.onNodeWithText("Module 5, topic", substring = true).assertIsDisplayed()
         swipeOn(); card(2)
@@ -183,7 +183,7 @@ class FlowTest {
         fun restart() { launch++; compose.waitForIdle() }
 
         compose.onNodeWithContentDescription("Last seen").assertIsNotEnabled()
-        compose.onNodeWithText("Modals, reflexives and the perfect").performClick()
+        compose.onNodeWithText("Modals and the past").performClick()
         swipeOn(); card(2)
         val first = course.flatMap { it.topics }.first { it.id == Progress(context).last?.topicId }
         restart()
@@ -221,7 +221,7 @@ class FlowTest {
         assertEquals(0, progress.openedIn(module))
         startApp()
         compose.onAllNodesWithText("0 of $size").onFirst().assertExists()
-        compose.onNodeWithText("Modals, reflexives and the perfect").performClick()
+        compose.onNodeWithText("Modals and the past").performClick()
         compose.onNodeWithContentDescription("Back to modules").performClick()
         compose.onNodeWithText("1 of $size").assertIsDisplayed()
         // A whole round, then the first topic of the next one.
@@ -302,7 +302,7 @@ class FlowTest {
         val settings = AppSettings(context)
         assertEquals(false, settings.showEnglish)
         startApp()
-        compose.onNodeWithText("Modals, reflexives and the perfect").performClick()
+        compose.onNodeWithText("Modals and the past").performClick()
         swipeOn()
         compose.onNodeWithText("Example 1 of 3").assertExists()
         val englishShown = { course[4].topics.flatMap { t -> t.examples }.any { e ->

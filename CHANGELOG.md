@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.6 (2026-12-27)
+
+### Changed
+- Grammar is now in twelve modules of at most 12 topics, each about one theme. Old Modules 5–7 become: **Modals and the past**, **Prepositions**, **Merged prepositions**, **Negatives, questions and quantities**, **Object pronouns**, **The imperfect**, **Piacere** and **The future**. **Written accents** moves to Foundations. Ticks and Last seen carry over.
+- Explanations no longer refer to module numbers.
+
 ## 1.0.5 (2026-12-27)
 
 ### Changed
