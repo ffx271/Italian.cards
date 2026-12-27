@@ -2219,7 +2219,7 @@
     {
       "id": 5,
       "title": "More grammar",
-      "summary": "Modals, reflexives, perfect tense",
+      "summary": "Pronouns, modals, reflexives, perfect tense",
       "topics": [
         {
           "id": "m5-1",
@@ -2374,6 +2374,68 @@
               "italian": "*Posso* aprire la finestra?",
               "english": "May I open the window?",
               "why": "Permission: potere."
+            }
+          ]
+        },
+        {
+          "id": "m5-18",
+          "lesson": 15,
+          "title": "Me, you, him, it",
+          "body": "Direct object pronouns stand for the person or thing the verb acts on. They go just before the verb.",
+          "rows": [
+            [
+              "me",
+              "*mi*"
+            ],
+            [
+              "you",
+              "*ti*"
+            ],
+            [
+              "him, it (masculine)",
+              "*lo*"
+            ],
+            [
+              "her, it (feminine)",
+              "*la*"
+            ],
+            [
+              "you, formal",
+              "*La*"
+            ],
+            [
+              "us",
+              "*ci*"
+            ],
+            [
+              "you, plural",
+              "*vi*"
+            ],
+            [
+              "them (masculine or mixed)",
+              "*li*"
+            ],
+            [
+              "them (feminine)",
+              "*le*"
+            ]
+          ],
+          "note": "*Lo* and *la* become *l'* before a vowel: *l'aspetto*. *Non* goes before the pronoun: *non lo so*.",
+          "examples": [
+            {
+              "italian": "— Conosci Marco?\n— Sì, *lo* conosco bene.",
+              "english": "— Do you know Marco?\n— Yes, I know him well.",
+              "why": "Lo stands for Marco: masculine, singular."
+            },
+            {
+              "italian": "La chiave? Non *la* trovo.",
+              "english": "The key? I can't find it.",
+              "why": "La for a feminine thing. Non comes first."
+            },
+            {
+              "italian": "Le scarpe? *Le* prendo. I biglietti? *Li* compro domani.",
+              "english": "The shoes? I'll take them. The tickets? I'll buy them tomorrow.",
+              "why": "Le for feminine plural, li for masculine plural."
             }
           ]
         },
@@ -4641,6 +4703,56 @@
           ]
         },
         {
+          "id": "m7-28",
+          "lesson": 23,
+          "title": "Object pronouns in the past",
+          "body": "With *avere*, *lo* and *la* become *l'*, and the participle agrees with the pronoun.",
+          "rows": [
+            [
+              "him, it (masculine)",
+              "*l'ho visto*"
+            ],
+            [
+              "her, it (feminine)",
+              "*l'ho vista*"
+            ],
+            [
+              "them (masculine)",
+              "*li ho visti*"
+            ],
+            [
+              "them (feminine)",
+              "*le ho viste*"
+            ],
+            [
+              "me",
+              "*mi ha visto*"
+            ],
+            [
+              "you",
+              "*ti ha visto*"
+            ]
+          ],
+          "note": "With *mi*, *ti*, *ci* and *vi*, the participle usually stays in *-o*.",
+          "examples": [
+            {
+              "italian": "Il film? *L'ho visto* ieri.",
+              "english": "The film? I saw it yesterday.",
+              "why": "L' = lo. Visto agrees with il film."
+            },
+            {
+              "italian": "La torta? *L'ho fatta* io.",
+              "english": "The cake? I made it.",
+              "why": "L' = la, so fatta agrees: feminine."
+            },
+            {
+              "italian": "I tuoi amici? *Li ho incontrati* in piazza.",
+              "english": "Your friends? I met them in the square.",
+              "why": "Li: masculine plural, so incontrati."
+            }
+          ]
+        },
+        {
           "id": "m7-13",
           "lesson": 23,
           "title": "Le: them or to her?",
@@ -4733,6 +4845,164 @@
               "italian": "*La chiamo* stasera.",
               "english": "I'll call her tonight.",
               "why": "Chiamare has no a: la."
+            }
+          ]
+        },
+        {
+          "id": "m7-29",
+          "lesson": 23,
+          "title": "Two pronouns: me lo, glielo",
+          "body": "When two pronouns meet, the one meaning *to someone* comes first and changes: mi → *me*, ti → *te*, ci → *ce*, vi → *ve*. Gli and le both become *glie* and join on.",
+          "rows": [
+            [
+              "it to me",
+              "*me lo*"
+            ],
+            [
+              "it to you",
+              "*te lo*"
+            ],
+            [
+              "it to him, her, them",
+              "*glielo*"
+            ],
+            [
+              "it to us",
+              "*ce lo*"
+            ],
+            [
+              "it to you, plural",
+              "*ve lo*"
+            ],
+            [
+              "it (feminine) to her",
+              "*gliela*"
+            ],
+            [
+              "them to him",
+              "*glieli*, *gliele*"
+            ]
+          ],
+          "note": "The second part follows the thing: *lo*, *la*, *li*, *le*. With an infinitive both join on the end: *dirtelo*.",
+          "examples": [
+            {
+              "italian": "Il libro? *Te lo* presto.",
+              "english": "The book? I'll lend it to you.",
+              "why": "Ti becomes te before lo."
+            },
+            {
+              "italian": "La lettera? *Gliela* mando domani.",
+              "english": "The letter? I'll send it to her tomorrow.",
+              "why": "Le + la = gliela."
+            },
+            {
+              "italian": "Posso *dirtelo* domani.",
+              "english": "I can tell you tomorrow.",
+              "why": "Both pronouns join the infinitive: dir + te + lo."
+            }
+          ]
+        },
+        {
+          "id": "m7-30",
+          "lesson": 23,
+          "title": "I sent it to her",
+          "body": "Two pronouns with *avere*: *lo* and *la* become *l'*, and the participle agrees with the thing.",
+          "rows": [
+            [
+              "I sent it to her (masculine thing)",
+              "*gliel'ho mandato*"
+            ],
+            [
+              "I sent it to her (feminine thing)",
+              "*gliel'ho mandata*"
+            ],
+            [
+              "I sent them to him (masculine)",
+              "*glieli ho mandati*"
+            ],
+            [
+              "I sent them to him (feminine)",
+              "*gliele ho mandate*"
+            ],
+            [
+              "he gave it to me",
+              "*me l'ha dato*"
+            ]
+          ],
+          "note": "The person never changes the participle. Only the thing does.",
+          "examples": [
+            {
+              "italian": "— Hai mandato la mail a Giulia?\n— Sì, *gliel'ho mandata* ieri.",
+              "english": "— Did you send the email to Giulia?\n— Yes, I sent it to her yesterday.",
+              "why": "La mail is feminine, so mandata."
+            },
+            {
+              "italian": "Il libro? *Me l'ha prestato* Marco.",
+              "english": "The book? Marco lent it to me.",
+              "why": "Mi becomes me before l'."
+            },
+            {
+              "italian": "Le foto? *Te le ho mandate* su WhatsApp.",
+              "english": "The photos? I sent them to you on WhatsApp.",
+              "why": "Le foto: feminine plural, so mandate."
+            }
+          ]
+        },
+        {
+          "id": "m7-31",
+          "lesson": 23,
+          "title": "With me, for you",
+          "body": "After a preposition, or for emphasis, use the stressed pronouns.",
+          "rows": [
+            [
+              "me",
+              "*me*"
+            ],
+            [
+              "you",
+              "*te*"
+            ],
+            [
+              "him",
+              "*lui*"
+            ],
+            [
+              "her",
+              "*lei*"
+            ],
+            [
+              "you, formal",
+              "*Lei*"
+            ],
+            [
+              "us",
+              "*noi*"
+            ],
+            [
+              "you, plural",
+              "*voi*"
+            ],
+            [
+              "them",
+              "*loro*"
+            ]
+          ],
+          "note": "*A me piace* stresses the person: I like it, whatever others think.",
+          "examples": [
+            {
+              "italian": "Vieni *con me*?",
+              "english": "Are you coming with me?",
+              "why": "Con + me."
+            },
+            {
+              "italian": "Questo regalo è *per te*.",
+              "english": "This present is for you.",
+              "why": "Per + te."
+            },
+            {
+              "italian": "*A me* piace il caffè, *a lui* no.",
+              "english": "I like coffee, he doesn't.",
+              "why": "A me, a lui: the stress is on the people."
             }
           ]
         },
