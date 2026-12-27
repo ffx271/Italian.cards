@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.5 (2026-12-27)
+
+### Changed
+- The **Where next?** card is gone. The front page's floating button is now one pill with three equal choices: **Last** (the last topic seen, on the card you left), **New** (the first unticked topic on this side of the switch) and **Random**. A choice with nowhere to go is dimmed.
+- Topic lists show a plain tick for seen topics and nothing for the rest. Tap the space at the end of a row to tick or untick it.
+
+### Added
+- **Me, you, him, it** (Module 5): direct object pronouns, before *Pronouns with modals*.
+- Module 7: **Object pronouns in the past**, **Two pronouns: me lo, glielo**, **I sent it to her** and **With me, for you** (stressed pronouns).
+
 ## 1.0.4 (2026-12-26)
 
 ### Added
