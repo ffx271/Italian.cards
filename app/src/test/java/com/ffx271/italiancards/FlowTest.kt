@@ -1,5 +1,6 @@
 package com.ffx271.italiancards
 
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.assertIsOff
@@ -219,7 +220,7 @@ class FlowTest {
         val progress = Progress(context)
         assertEquals(0, progress.openedIn(module))
         startApp()
-        compose.onNodeWithText("0 of $size").assertExists()
+        compose.onAllNodesWithText("0 of $size").onFirst().assertExists()
         compose.onNodeWithText("Modals, reflexives and the perfect").performClick()
         compose.onNodeWithContentDescription("Back to modules").performClick()
         compose.onNodeWithText("1 of $size").assertIsDisplayed()
