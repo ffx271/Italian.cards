@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4 (2026-12-26)
+
+### Added
+- A **Where next?** card at the top of the front page, replacing Continue. **Last viewed** reopens the last topic on the card you left, ticked or not. **First unchecked** opens the first topic without a tick on the side of the switch you're on.
+- Tick or untick any topic by hand with the circle beside it in a module's topic list. Counts, First unchecked and the progress in Settings follow.
+
 ## 1.0.3 (2026-12-26)
 
 ### Added
