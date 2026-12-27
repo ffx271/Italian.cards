@@ -84,14 +84,6 @@ jobs:
           path: |
             app/build/screens
             app/build/reports
-      - name: Temporary - screenshots in the log
-        if: always()
-        run: |
-          sudo apt-get install -y -q imagemagick >/dev/null
-          cd app/build/screens
-          montage topics/m5-18.png topics/m7-28.png topics/m7-29.png topics/m7-30.png topics/m7-31.png -resize 330x -tile 5x -geometry +6+6 -background '#88a' flow.jpg
-          echo "@@flow"; base64 -w 4000 flow.jpg; echo "@@end"
-          echo "@@@spoken"; grep -E '^(m5-18|m7-2[89]|m7-3[01]) ' spoken.txt; echo "@@@end"
 
   # Posts signed builds of main for direct download. Only this job can write to the repository.
   release:
