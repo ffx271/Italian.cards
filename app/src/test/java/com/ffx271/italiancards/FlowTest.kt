@@ -1,5 +1,6 @@
 package com.ffx271.italiancards
 
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.assertIsOff
@@ -83,7 +84,7 @@ class FlowTest {
     @Test fun walkThroughATopicAndBack() {
         startApp()
         shot("1-home")
-        compose.onNodeWithText("More grammar").performClick()
+        compose.onNodeWithText("Modals, reflexives and the perfect").performClick()
         card(1)
         compose.onNodeWithText("Module 5, topic", substring = true).assertIsDisplayed()
         swipeOn(); card(2)
@@ -182,7 +183,7 @@ class FlowTest {
         fun restart() { launch++; compose.waitForIdle() }
 
         compose.onNodeWithContentDescription("Last seen").assertIsNotEnabled()
-        compose.onNodeWithText("More grammar").performClick()
+        compose.onNodeWithText("Modals, reflexives and the perfect").performClick()
         swipeOn(); card(2)
         val first = course.flatMap { it.topics }.first { it.id == Progress(context).last?.topicId }
         restart()
@@ -206,9 +207,9 @@ class FlowTest {
         startApp()
         shot("small-home")
         compose.onNodeWithContentDescription("Surprise me").assertIsDisplayed()
-        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Past and future"))
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("The future"))
         shot("small-home-scrolled")
-        compose.onNodeWithText("Past and future").performClick()
+        compose.onNodeWithText("The future").performClick()
         card(1)
         assertTrue(Progress(context).last!!.topicId.startsWith("m7-"))
     }
@@ -219,8 +220,8 @@ class FlowTest {
         val progress = Progress(context)
         assertEquals(0, progress.openedIn(module))
         startApp()
-        compose.onNodeWithText("0 of $size").assertExists()
-        compose.onNodeWithText("More grammar").performClick()
+        compose.onAllNodesWithText("0 of $size").onFirst().assertExists()
+        compose.onNodeWithText("Modals, reflexives and the perfect").performClick()
         compose.onNodeWithContentDescription("Back to modules").performClick()
         compose.onNodeWithText("1 of $size").assertIsDisplayed()
         // A whole round, then the first topic of the next one.
@@ -235,7 +236,7 @@ class FlowTest {
         context.getSharedPreferences("progress", Context.MODE_PRIVATE).edit()
             .putStringSet("seen", setOf("m1-1", "m1-2", "m7-3")).apply()
         assertEquals(2, Progress(context).openedIn(course[0]))
-        assertEquals(1, Progress(context).openedIn(course[6]))
+        assertEquals(1, Progress(context).openedIn(course.first { it.title == "The imperfect" }))
     }
 
     private fun someProgress() = Progress(context).run {
@@ -263,29 +264,31 @@ class FlowTest {
     }
 
     @Test fun resettingOneModuleLeavesTheOthers() {
-        someProgress() // Continue points into module 6.
+        someProgress() // Last seen points into Prepositions (module 6).
+        val prepositions = course[5]
+        val before = course.map(Progress(context)::openedIn)
         startApp()
         openReset()
         shot("reset-1-settings")
         compose.onNodeWithText("Reset progress").performClick()
         compose.onNodeWithText("Reset").assertIsNotEnabled()
-        compose.onNodeWithText("Prepositions and review").performClick()
+        compose.onNodeWithText("Prepositions").performClick()
         captureScreenRoboImage("build/screens/reset-2-dialog.png")
         compose.onNodeWithText("Cancel").performClick()
         assertEquals(4, Progress(context).openedIn(course[5]))
 
         compose.onNodeWithText("Reset progress").performClick()
         compose.onNodeWithText("Reset").assertIsNotEnabled()
-        compose.onNodeWithText("Prepositions and review").performClick()
+        compose.onNodeWithText("Prepositions").performClick()
         compose.onNodeWithText("Reset").performClick()
         compose.onNodeWithContentDescription("Back to modules").performClick()
-        compose.onNodeWithText("0 of 23").assertIsDisplayed()
-        compose.onNodeWithText("10 of 10").assertIsDisplayed()
+        compose.onNodeWithText("0 of ${prepositions.topics.size}").assertIsDisplayed()
+        compose.onNodeWithText("${course[0].topics.size} of ${course[0].topics.size}").assertIsDisplayed()
         compose.onNodeWithContentDescription("Last seen").assertIsNotEnabled()
         val saved = Progress(context)
         assertEquals(null, saved.last)
-        assertEquals(listOf(10, 12, 10, 8, 6, 0, 2) + List(11) { 1 }, course.map(saved::openedIn))
-        assertTrue(saved.seen.none { it.startsWith("m6-") })
+        assertEquals(before.mapIndexed { i, n -> if (i == 5) 0 else n }, course.map(saved::openedIn))
+        assertTrue(saved.seen.none { id -> prepositions.topics.any { it.id == id } })
     }
 
     @Test fun resettingAnotherModuleKeepsContinue() {
@@ -299,7 +302,7 @@ class FlowTest {
         val settings = AppSettings(context)
         assertEquals(false, settings.showEnglish)
         startApp()
-        compose.onNodeWithText("More grammar").performClick()
+        compose.onNodeWithText("Modals, reflexives and the perfect").performClick()
         swipeOn()
         compose.onNodeWithText("Example 1 of 3").assertExists()
         val englishShown = { course[4].topics.flatMap { t -> t.examples }.any { e ->
@@ -338,7 +341,7 @@ class FlowTest {
     }
 
     @Test @Config(qualifiers = SMALL) fun tableListenButtonSmall() {
-        val module = course[5]
+        val module = course.first { m -> m.topics.any { it.title == "Merging da, in and su" } }
         val topic = module.topics.first { it.title == "Merging da, in and su" }
         compose.setContent { ItalianCardsTheme(colors = ColorChoice.Purple) { CardsScreen(module, topic, {}, {}, {}, {}) } }
         shot("table-listen-purple-small")
@@ -464,7 +467,7 @@ class FlowTest {
         compose.onNodeWithContentDescription("Done: ${firstTopic.title}").assertIsOff()
         compose.onNodeWithContentDescription("Done: ${firstTopic.title}").performClick()
         compose.onNodeWithContentDescription("Done: ${firstTopic.title}").assertIsOn()
-        compose.onNodeWithText("1 of 10").assertIsDisplayed()
+        compose.onNodeWithText("1 of ${course[0].topics.size}").assertIsDisplayed()
         shot("choices-2-ticked")
         // Something new skips to the first unticked topic: topic 2.
         compose.onNodeWithContentDescription("Something new").performClick()
@@ -621,6 +624,6 @@ class EveryTopicTest(private val module: Int) {
     companion object {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "module {0}")
-        fun modules() = (0..17).map { arrayOf<Any>(it) }
+        fun modules() = (0..22).map { arrayOf<Any>(it) }
     }
 }
