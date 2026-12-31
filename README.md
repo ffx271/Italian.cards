@@ -9,7 +9,7 @@ Tap **Listen** to hear them in an Italian voice. See [CHANGELOG.md](CHANGELOG.md
 
 ## Install
 
-Open this link on your phone, then open the downloaded file. Allow installs from your browser if asked.
+Open this link on your Android phone or tablet, then open the downloaded file. Allow installs from your browser if asked.
 
 **[Download the latest version](https://github.com/ffx271/Italian.cards/releases/latest/download/italian-cards.apk)**
 

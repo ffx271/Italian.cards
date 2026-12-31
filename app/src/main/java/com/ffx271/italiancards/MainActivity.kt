@@ -20,7 +20,7 @@ class MainActivity : ComponentActivity() {
         val progress = Progress(this)
         setContent {
             val dark = settings.theme.isDark()
-            // Keep the status bar icons readable when the app's theme differs from the phone's.
+            // Keep the status bar icons readable when the app's theme differs from the device's.
             LaunchedEffect(dark) {
                 val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)

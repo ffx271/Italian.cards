@@ -11,7 +11,7 @@ enum class SpeechState { Starting, Ready, Unavailable }
 
 data class VoiceOption(val id: String, val needsInternet: Boolean)
 
-/** Speaks Italian with the phone's own speech engine and remembers the chosen voice. */
+/** Speaks Italian with the device's own speech engine and remembers the chosen voice. */
 class Speaker(context: Context) {
     private val appContext = context.applicationContext
     private val prefs = appContext.getSharedPreferences("speech", Context.MODE_PRIVATE)
@@ -25,7 +25,7 @@ class Speaker(context: Context) {
     var chosenVoice by mutableStateOf(prefs.getString(KEY_VOICE, null))
         private set
 
-    /** Set when the user goes to the phone's speech settings, so the voices are read again on return. */
+    /** Set when the user goes to the device's speech settings, so the voices are read again on return. */
     private var settingsVisited = false
 
     init { connect() }

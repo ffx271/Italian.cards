@@ -9,7 +9,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 enum class ThemeChoice(val label: String) {
     Light("Light"),
     Dark("Dark"),
-    SameAsPhone("Same as phone"),
+    SameAsPhone("Same as device"), // name kept: it is what earlier versions saved
 }
 
 /** Choices made in the menu, remembered between launches. */

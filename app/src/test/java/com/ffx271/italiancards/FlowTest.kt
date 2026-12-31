@@ -134,7 +134,7 @@ class FlowTest {
         val light = background
         compose.onNodeWithContentDescription("Menu").performClick()
         compose.onNodeWithText("Settings").performClick()
-        compose.onNodeWithText("Same as phone").assertIsSelected()
+        compose.onNodeWithText("Same as device").assertIsSelected()
         compose.onNodeWithText("Dark").performClick()
         compose.onNodeWithText("Dark").assertIsSelected()
         captureScreenRoboImage("build/screens/settings-dark.png")
@@ -482,6 +482,28 @@ class FlowTest {
         // Last seen goes back to topic 1, which was opened last.
         compose.onNodeWithContentDescription("Last seen").performClick()
         compose.onNodeWithText("Module 1, topic 1").assertIsDisplayed()
+    }
+
+    @Test @Config(qualifiers = "w800dp-h1280dp-xhdpi") fun tabletPortrait() {
+        someProgress()
+        startApp()
+        shot("tablet-1-home")
+        compose.onNodeWithText("Description").performClick()
+        shot("tablet-2-card")
+        swipeOn()
+        shot("tablet-3-example")
+    }
+
+    @Test @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") fun tabletLandscape() {
+        startApp()
+        shot("tablet-4-home-land")
+        compose.onNodeWithText("Description").performClick()
+        shot("tablet-5-card-land")
+        compose.onNodeWithContentDescription("Back to modules").performClick()
+        compose.onNodeWithContentDescription("Menu").performClick()
+        compose.onNodeWithText("Settings").performClick()
+        compose.onNodeWithText("Same as device").assertExists()
+        shot("tablet-6-settings-land")
     }
 
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
