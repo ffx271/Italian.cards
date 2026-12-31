@@ -4185,35 +4185,31 @@
           "id": "m6-17",
           "lesson": 21,
           "title": "Le ho viste: the final check",
-          "body": "After *le* or *li*, the participle copies the last vowel.",
+          "body": "After *le*, *li*, *la* or *lo*, the participle's ending follows the *pronoun*, not the noun it stands for.",
           "rows": [
             [
-              "*le*",
-              "*-e*",
-              "le chiavi"
+              "le chiavi",
+              "*le ho viste*"
             ],
             [
-              "*li*",
-              "*-i*",
-              "i biglietti"
+              "i biglietti",
+              "*li ho visti*"
             ],
             [
-              "*l'* (la)",
-              "*-a*",
-              "la pizza"
+              "la pizza",
+              "*l'ho vista*"
             ],
             [
-              "*l'* (lo)",
-              "*-o*",
-              "il libro"
+              "il libro",
+              "*l'ho visto*"
             ]
           ],
-          "note": "",
+          "note": "*Chiavi* ends in -i, but it is feminine, so the pronoun is *le* and the participle ends in -e.",
           "examples": [
             {
-              "italian": "Le lettere? *Le* ho *mandate* ai miei nonni.",
-              "english": "The letters? I sent them to my grandparents.",
-              "why": "Le: mandate."
+              "italian": "Le chiavi? *Le* ho *prese* io.",
+              "english": "The keys? I took them.",
+              "why": "Le chiavi is feminine: le, so prese."
             },
             {
               "italian": "Gli studenti? *Li* ho *visti* in biblioteca.",
@@ -4746,6 +4742,44 @@
           ]
         },
         {
+          "id": "m7-7",
+          "lesson": 22,
+          "title": "Scenery or plot?",
+          "body": "Imperfect is the *scenery*. Passato prossimo is the *plot*: what happened.",
+          "rows": [
+            [
+              "scenery",
+              "*sempre, ogni giorno, mentre*"
+            ],
+            [
+              "plot",
+              "*ieri, una volta, all'improvviso, poi*"
+            ],
+            [
+              "whole period",
+              "*è stata bellissima*"
+            ]
+          ],
+          "note": "",
+          "examples": [
+            {
+              "italian": "Quando *ero* piccolo, *sono andato* in Italia una volta.",
+              "english": "When I was little, I went to Italy once.",
+              "why": "Being little is scenery. Going once is plot."
+            },
+            {
+              "italian": "L'estate scorsa *è stata* bellissima.",
+              "english": "Last summer was wonderful.",
+              "why": "The period as a whole, finished: è stata."
+            },
+            {
+              "italian": "L'estate scorsa *faceva* molto caldo.",
+              "english": "Last summer it was very hot.",
+              "why": "Describing what it was like: faceva."
+            }
+          ]
+        },
+        {
           "id": "m7-4",
           "lesson": 22,
           "title": "Imperfect for habits",
@@ -4864,44 +4898,6 @@
               "italian": "Mentre *guardavamo* il film, i bambini *si sono addormentati*.",
               "english": "While we were watching the film, the children fell asleep.",
               "why": "Falling asleep is the event."
-            }
-          ]
-        },
-        {
-          "id": "m7-7",
-          "lesson": 22,
-          "title": "Scenery or plot?",
-          "body": "Imperfect is the *scenery*. Passato prossimo is the *plot*: what happened.",
-          "rows": [
-            [
-              "scenery",
-              "*sempre, ogni giorno, mentre*"
-            ],
-            [
-              "plot",
-              "*ieri, una volta, all'improvviso, poi*"
-            ],
-            [
-              "whole period",
-              "*è stata bellissima*"
-            ]
-          ],
-          "note": "",
-          "examples": [
-            {
-              "italian": "Quando *ero* piccolo, *sono andato* in Italia una volta.",
-              "english": "When I was little, I went to Italy once.",
-              "why": "Being little is scenery. Going once is plot."
-            },
-            {
-              "italian": "L'estate scorsa *è stata* bellissima.",
-              "english": "Last summer was wonderful.",
-              "why": "The period as a whole, finished: è stata."
-            },
-            {
-              "italian": "L'estate scorsa *faceva* molto caldo.",
-              "english": "Last summer it was very hot.",
-              "why": "Describing what it was like: faceva."
             }
           ]
         },
