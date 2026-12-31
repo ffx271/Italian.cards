@@ -5701,8 +5701,8 @@
               "why": "Per quante persone? For how many people?"
             },
             {
-              "italian": "— A nome di chi?\n— *A nome* Shriman.",
-              "english": "— What name is it under?\n— Under Shriman.",
+              "italian": "— A nome di chi?\n— *A nome* Stefano.",
+              "english": "— What name is it under?\n— Under Stefano.",
               "why": "A nome… is how you give the name for a booking."
             },
             {
@@ -5806,8 +5806,8 @@
           "note": "If you'll be late, call ahead so they keep the table.",
           "examples": [
             {
-              "italian": "— Buonasera, *ho una prenotazione* a nome Shriman.\n— Sì, prego, *da questa parte*.",
-              "english": "— Good evening, I have a booking under Shriman.\n— Yes, please, this way.",
+              "italian": "— Buonasera, *ho una prenotazione* a nome Stefano.\n— Sì, prego, *da questa parte*.",
+              "english": "— Good evening, I have a booking under Stefano.\n— Yes, please, this way.",
               "why": "Da questa parte: this way."
             },
             {
@@ -7164,8 +7164,8 @@
           "note": "*Un documento* means any photo ID. For visitors, that's the passport.",
           "examples": [
             {
-              "italian": "Buongiorno, *ho una prenotazione* a nome Shriman.",
-              "english": "Good morning, I have a booking under Shriman.",
+              "italian": "Buongiorno, *ho una prenotazione* a nome Stefano.",
+              "english": "Good morning, I have a booking under Stefano.",
               "why": "The same phrase as at a restaurant."
             },
             {
@@ -7398,8 +7398,8 @@
           "note": "Use *Lei* with strangers and older people. Switch to *tu* when they do.",
           "examples": [
             {
-              "italian": "— *Piacere*, Shriman.\n— Piacere, Giulia.",
-              "english": "— Nice to meet you, I'm Shriman.\n— Nice to meet you, I'm Giulia.",
+              "italian": "— *Piacere*, Stefano.\n— Piacere, Giulia.",
+              "english": "— Nice to meet you, I'm Stefano.\n— Nice to meet you, I'm Giulia.",
               "why": "Just piacere and your name."
             },
             {
