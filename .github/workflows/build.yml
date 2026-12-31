@@ -84,15 +84,6 @@ jobs:
           path: |
             app/build/screens
             app/build/reports
-      - name: Temporary - screenshots in the log
-        if: always()
-        run: |
-          sudo apt-get install -y -q imagemagick >/dev/null
-          cd app/build/screens
-          montage tablet-1-home.png tablet-2-card.png tablet-3-example.png -resize 300x -tile 3x -geometry +6+6 -background '#88a' flow.jpg
-          montage tablet-4-home-land.png tablet-5-card-land.png tablet-6-settings-land.png -resize 480x -tile 3x -geometry +6+6 -background '#88a' flow2.jpg
-          echo "@@flow"; base64 -w 4000 flow.jpg; echo "@@end"
-          echo "@@flow2"; base64 -w 4000 flow2.jpg; echo "@@end"
 
   # Posts signed builds of main for direct download. Only this job can write to the repository.
   release:
