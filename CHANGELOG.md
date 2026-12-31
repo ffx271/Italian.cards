@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.8 (2026-12-31)
+
+### Changed
+- Works on Android tablets as well as phones. On a tablet, the front page, cards and Settings sit in a centered column so tables don't stretch across the screen.
+- The app now says *device* rather than *phone*: the theme choice is **Same as device**, and the voice notes refer to your device's text-to-speech settings.
+- Dialogue examples show one line per speaker, with wrapped text lined up after the dash.
+
 ## 1.0.7 (2026-12-30)
 
 ### Added

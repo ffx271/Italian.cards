@@ -506,6 +506,14 @@ class FlowTest {
         shot("tablet-6-settings-land")
     }
 
+    @Test @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") fun tabletContentIsCentered() {
+        startApp()
+        val row = compose.onNodeWithText("Foundations").fetchSemanticsNode().boundsInRoot
+        val screen = compose.onRoot().fetchSemanticsNode().boundsInRoot
+        // The front page sits in a centered column no wider than MAX_CONTENT_WIDTH.
+        with(compose.density) { assertTrue(row.left > (screen.width - MAX_CONTENT_WIDTH.toPx()) / 2 - 1) }
+    }
+
     @Test fun dialoguesLineUpAfterTheDash() {
         val module = course.first { it.title == "Shops & markets" }
         val topic = module.topics.first { it.title == "At the checkout" }
