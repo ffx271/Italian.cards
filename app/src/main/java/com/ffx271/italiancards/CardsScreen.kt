@@ -57,9 +57,27 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.flow.drop
+
+/**
+ * One line per speaker, each starting with a dash. A line that wraps lines up with the text after the
+ * dash, not under the dash.
+ */
+@Composable
+private fun Dialogue(text: String, style: TextStyle, format: (String) -> AnnotatedString) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.semantics(mergeDescendants = true) {}) {
+        text.lines().forEach { line ->
+            Row {
+                val dash = line.startsWith("— ")
+                if (dash) Text("—", style = style, modifier = Modifier.padding(end = 10.dp))
+                Text(format(if (dash) line.removePrefix("— ") else line), style = style)
+            }
+        }
+    }
+}
 
 /** A round icon button with a small label under it, for the last example card. */
 @Composable
@@ -319,15 +337,23 @@ private fun ExampleCard(
             modifier = Modifier.padding(vertical = 24.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            Text(
-                emphasised(example.italian, SpanStyle(color = colors.tertiary), ITALIAN),
-                // A dialogue runs to several lines, so it gets a smaller size.
-                style = if ('\n' in example.italian) MaterialTheme.typography.headlineSmall
-                else MaterialTheme.typography.displaySmall,
-                fontWeight = FontWeight.Medium,
-            )
+            val mark = SpanStyle(color = colors.tertiary)
+            if ('\n' in example.italian) {
+                // A dialogue runs to several lines, so it gets a smaller size and one line per speaker.
+                Dialogue(example.italian, MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Medium)) {
+                    emphasised(it, mark, ITALIAN)
+                }
+            } else {
+                Text(
+                    emphasised(example.italian, mark, ITALIAN),
+                    style = MaterialTheme.typography.displaySmall,
+                    fontWeight = FontWeight.Medium,
+                )
+            }
             if (LocalShowEnglish.current) {
-                Text(example.english, style = MaterialTheme.typography.titleLarge, color = soft)
+                val style = MaterialTheme.typography.titleLarge.copy(color = soft)
+                if ('\n' in example.english) Dialogue(example.english, style) { AnnotatedString(it) }
+                else Text(example.english, style = style)
             }
             Button(
                 onClick = { onListen(example.spoken) },
