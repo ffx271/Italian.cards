@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.7 (2026-12-30)
+
+### Added
+- **Inside or outside**, a new Café & restaurant scene: where to sit, shade or sun, and why a table can cost more than the counter.
+- Directions: **svoltare**, the verb Google Maps uses for turns (*svolta a destra*).
+
+### Changed
+- *Le ho viste: the final check* now explains that the participle follows the pronoun, not the noun, so *le chiavi* gives *le ho viste*.
+- *Scenery or plot?* moves up to topic 4 of The imperfect.
+- Examples use the name Stefano.
+
 ## 1.0.6 (2026-12-27)
 
 ### Changed

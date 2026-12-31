@@ -5828,6 +5828,69 @@
           ]
         },
         {
+          "id": "s1-8",
+          "lesson": 5,
+          "title": "Inside or outside",
+          "body": "Choosing where to sit. At a bar, sitting at a table often costs more than standing at the counter.",
+          "rows": [
+            [
+              "*dentro*",
+              "inside"
+            ],
+            [
+              "*fuori*",
+              "outside"
+            ],
+            [
+              "*all'aperto*",
+              "outdoors"
+            ],
+            [
+              "*in terrazza*",
+              "on the terrace"
+            ],
+            [
+              "*all'ombra*",
+              "in the shade"
+            ],
+            [
+              "*al sole*",
+              "in the sun"
+            ],
+            [
+              "*al tavolo*",
+              "at a table"
+            ],
+            [
+              "*al banco*",
+              "at the counter"
+            ]
+          ],
+          "note": "Table service can cost noticeably more than standing at the counter. The price list often shows both.",
+          "examples": [
+            {
+              "italian": "— *Dentro o fuori?*\n— *Fuori*, grazie.",
+              "english": "— Inside or outside?\n— Outside, thanks.",
+              "why": "Dentro: inside. Fuori: outside."
+            },
+            {
+              "italian": "C'è un tavolo *all'ombra*?",
+              "english": "Is there a table in the shade?",
+              "why": "All'ombra: in the shade. Al sole: in the sun."
+            },
+            {
+              "italian": "Possiamo spostarci *dentro*? Fa un po' freddo.",
+              "english": "Can we move inside? It's a bit cold.",
+              "why": "Spostarsi: to move. Fa freddo: it's cold."
+            },
+            {
+              "italian": "Il caffè costa di più *al tavolo*?",
+              "english": "Does coffee cost more at a table?",
+              "why": "Di più: more. Al banco: at the counter."
+            }
+          ]
+        },
+        {
           "id": "s1-5",
           "lesson": 5,
           "title": "Ordering a meal",
