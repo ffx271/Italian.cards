@@ -1,6 +1,8 @@
 package com.ffx271.italiancards
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.disabled
@@ -72,8 +74,23 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
+/** The app's screens. On a tablet they sit in a centered column, so cards and tables don't stretch. */
 @Composable
 fun ItalianCardsApp(course: List<Module>, speaker: Speaker, settings: AppSettings, progress: Progress) {
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+            Box(Modifier.widthIn(max = MAX_CONTENT_WIDTH).fillMaxHeight()) {
+                AppScreens(course, speaker, settings, progress)
+            }
+        }
+    }
+}
+
+/** About one and a half phone widths. Phones are narrower, so they are unaffected. */
+val MAX_CONTENT_WIDTH = 640.dp
+
+@Composable
+private fun AppScreens(course: List<Module>, speaker: Speaker, settings: AppSettings, progress: Progress) {
     var topicId by rememberSaveable { mutableStateOf<String?>(null) }
     var startCard by rememberSaveable { mutableStateOf(0) }
     var inSettings by rememberSaveable { mutableStateOf(false) }
