@@ -7040,9 +7040,13 @@
             [
               "*attraversare*",
               "to cross"
+            ],
+            [
+              "*svoltare*",
+              "to turn (maps, sat-navs)"
             ]
           ],
-          "note": "*Vada* is go, *giri* is turn, *prenda* is take.",
+          "note": "*Vada* is go, *giri* is turn, *prenda* is take. Google Maps uses *svoltare*: *svolta a destra*, turn right.",
           "examples": [
             {
               "italian": "Vada *sempre dritto*, poi giri *a destra*.",
@@ -7063,6 +7067,11 @@
               "italian": "Il museo è *all'angolo*, di fronte alla chiesa.",
               "english": "The museum is on the corner, opposite the church.",
               "why": "Di fronte a: opposite."
+            },
+            {
+              "italian": "Tra duecento metri, *svolta a sinistra*.",
+              "english": "In two hundred meters, turn left.",
+              "why": "How Google Maps gives a turn: svolta, from svoltare."
             }
           ]
         },
