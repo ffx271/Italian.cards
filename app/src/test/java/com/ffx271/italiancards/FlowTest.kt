@@ -506,6 +506,26 @@ class FlowTest {
         shot("tablet-6-settings-land")
     }
 
+    @Test fun dialoguesLineUpAfterTheDash() {
+        val module = course.first { it.title == "Shops & markets" }
+        val topic = module.topics.first { it.title == "At the checkout" }
+        compose.setContent {
+            ItalianCardsTheme {
+                CompositionLocalProvider(LocalShowEnglish provides true) {
+                    CardsScreen(module, topic, {}, {}, {}, {}, startCard = 3)
+                }
+            }
+        }
+        shot("dialogue-indent")
+    }
+
+    @Test @Config(qualifiers = SMALL) fun dialoguesOnASmallPhone() {
+        val module = course.first { it.title == "Shops & markets" }
+        val topic = module.topics.first { it.title == "At the checkout" }
+        compose.setContent { ItalianCardsTheme { CardsScreen(module, topic, {}, {}, {}, {}, startCard = 3) } }
+        shot("dialogue-indent-small")
+    }
+
     @Test fun aSavedTopicThatNoLongerExistsIsIgnored() {
         assertEquals(null, findResume(course, LastVisit("gone", 2)))
         assertEquals(null, findResume(course, null))
