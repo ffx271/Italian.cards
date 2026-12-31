@@ -178,19 +178,19 @@ private fun ResetDialog(course: List<Module>, progress: Progress, onDismiss: () 
 
 private const val ALL_MODULES = 0
 
-/** The Italian voices on this phone. Tapping one plays a sample and saves it. */
+/** The Italian voices on this device. Tapping one plays a sample and saves it. */
 @Composable
 fun VoiceChoices(speaker: Speaker) {
     val context = LocalContext.current
     val inset = Modifier.padding(horizontal = 12.dp)
     when {
         speaker.state == SpeechState.Unavailable -> Text(
-            "No Italian voice found. Install Italian voice data in your phone's text-to-speech settings, " +
+            "No Italian voice found. Install Italian voice data in your device's text-to-speech settings, " +
                 "then come back.",
             inset,
         )
         speaker.state == SpeechState.Starting -> Text("Getting the voices ready…", inset)
-        speaker.voices.isEmpty() -> Text("Your phone will use its standard Italian voice.", inset)
+        speaker.voices.isEmpty() -> Text("Your device will use its standard Italian voice.", inset)
         else -> Column {
             Text("Tap a voice to hear it. Your last choice is saved.", inset)
             Column(Modifier.padding(top = 8.dp).selectableGroup()) {
@@ -208,7 +208,7 @@ fun VoiceChoices(speaker: Speaker) {
         }
     }
     Text(
-        "The speech engine, its voices and downloads are set in your phone's text-to-speech settings.",
+        "The speech engine, its voices and downloads are set in your device's text-to-speech settings.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = inset.padding(top = 12.dp),
@@ -226,7 +226,7 @@ fun VoiceChoices(speaker: Speaker) {
 }
 
 /**
- * Opens the phone's text-to-speech settings. Where they live varies (Pixel: Accessibility, Samsung:
+ * Opens the device's text-to-speech settings. Where they live varies (Pixel: Accessibility, Samsung:
  * General management or Accessibility), so this asks Android for the page directly, and falls back to
  * Accessibility, then to Settings itself.
  */

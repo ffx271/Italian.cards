@@ -141,4 +141,4 @@ jobs:
           gh release create build-main italian-cards.apk \
             --target "$GITHUB_SHA" --latest \
             --title "Italian Cards $VERSION (build $GITHUB_RUN_NUMBER)" \
-            --notes "Latest build of main (${GITHUB_SHA::7}). Download italian-cards.apk on your phone and open it. It installs over the previous signed version."
+            --notes "Latest build of main (${GITHUB_SHA::7}). Download italian-cards.apk on your Android phone or tablet and open it. It installs over the previous signed version."
